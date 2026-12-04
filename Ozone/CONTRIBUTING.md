@@ -57,10 +57,8 @@ On Windows:
 Run `build_release.bat`
 
 On Linux (and possibly MacOS, although untested): 
-Run `./build.sh`
-
-To build dependencies on Linux and MacOS:
-Run `./build_deps.sh`
+Run `./build.sh`. It builds the C dependencies first, and only when they are
+missing or their sources changed (`./build_deps.sh force` rebuilds them).
 
 For additional information see the `README.md` file. 
 

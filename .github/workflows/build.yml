@@ -114,10 +114,11 @@ jobs:
       # folder); OzoneUV-cli.exe and tileit-cli.exe are for the command line.
       - name: Release builds (Windows)
         if: runner.os == 'Windows'
-        shell: cmd
         run: |
-          cd Ozone && call build_release.bat || exit /b 1
-          cd ..\TileIT && call build_release.bat || exit /b 1
+          # From bash: the Odin folder added to the PATH above is a bash path,
+          # which cmd only understands when bash starts it.
+          (cd Ozone && cmd.exe //c build_release.bat)
+          (cd TileIT && cmd.exe //c build_release.bat)
 
       - name: Release builds (Linux, macOS)
         if: runner.os != 'Windows'

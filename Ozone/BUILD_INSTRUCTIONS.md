@@ -55,13 +55,14 @@ Linux.
 ```
 git clone https://github.com/LaguzEntertainment/Aftermath.git
 cd Aftermath/Ozone
-./build_deps.sh          # Aftermath's xatlas, ufbx, stb_image; vendor:stb
-./build.sh release       # release/OzoneUV
+./build.sh release       # release/OzoneUV (builds Aftermath's C libraries first)
 ./release/OzoneUV --selftest
 ```
 
 `--selftest` should end with `all passed`. `./build.sh` without `release`
-makes a debug build in `out/`.
+makes a debug build in `out/`. The C libraries (Aftermath's xatlas, ufbx and
+stb_image, and on Linux Odin's vendor:stb) are only rebuilt when they are
+missing or their sources changed; `./build_deps.sh force` rebuilds them.
 
 **Notes:**
 - **Wayland:** OzoneUV's window uses X11, so on a Wayland desktop it runs
@@ -79,7 +80,6 @@ Needs the Odin compiler (`dev-2026-10`) and Xcode's command line tools
 (`xcode-select --install`). Then the same steps as on Linux:
 
 ```
-./build_deps.sh
 ./build.sh release
 ./release/OzoneUV --selftest
 ```

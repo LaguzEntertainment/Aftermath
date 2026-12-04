@@ -1,20 +1,15 @@
 #!/usr/bin/env sh
 # Builds OzoneUV on Linux or macOS: out/OzoneUV (optimised).
-# Needs the Odin compiler and the libraries from build_deps.sh (run it first;
-# this script runs it by itself when lib/*.a are missing).
+# Needs the Odin compiler, a C and C++ compiler and ar: Aftermath's C
+# libraries are brought up to date first (../Aftermath/build_deps.sh only
+# rebuilds what is missing or older than its sources).
 #   ./build.sh            build out/OzoneUV
 #   ./build.sh release    optimised, no asserts, vetted: release/OzoneUV plus
 #                         LICENSE, notices and converters.ini
 set -e
 cd "$(dirname "$0")"
 
-stb_missing=false
-if [ "$(uname -s)" != "Darwin" ] && [ ! -f "${ODIN_ROOT:-$(odin root)}/vendor/stb/lib/stb_image_write.a" ]; then
-	stb_missing=true
-fi
-if [ ! -f lib/xatlas.a ] || [ ! -f lib/ufbx.a ] || [ ! -f lib/ozone_image.a ] || $stb_missing; then
-	sh ./build_deps.sh
-fi
+sh ../Aftermath/build_deps.sh
 
 if [ "$1" = "release" ]; then
 	mkdir -p release

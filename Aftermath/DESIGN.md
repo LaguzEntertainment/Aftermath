@@ -341,5 +341,3 @@ byte-identical:
 ## 13. Open questions
 
 - **Folder names:** keep `Ozone/` (the product is OzoneUV) as it is? A rename would mean changing paths in the docs.
-- **`TileIT/UnwrapIT-design.md`** is the research that led to OzoneUV. Move it
-  into `Ozone/docs/`?

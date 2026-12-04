@@ -365,3 +365,11 @@ self-test passes, the stress test gives one result in 24 runs.
   Windows could then place the window off every screen (seen at -32768,
   32767: running, but invisible). OzoneUV and TileIT use it. Log lines
   start with the seconds since the GUI started.
+
+## 2026-12-04: `build_deps.sh` only rebuilds what changed
+
+`build_deps.sh` rebuilds a C library only when it is missing or one of its
+sources (or the script) is newer (`force` rebuilds all), and it also builds
+Odin's vendor:stb on Linux. OzoneUV's and TileIT's `build.sh` run it before
+every build, so no separate step is needed. CI's Windows release step runs
+the batch files from bash (cmd did not find Odin there).
