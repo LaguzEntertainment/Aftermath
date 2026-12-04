@@ -985,15 +985,15 @@ gui :: proc(initial_file := "", autotest_out := "") {
 	rl.SetTraceLogLevel(.WARNING)
 	ui.log_start()
 	rl.SetConfigFlags({.WINDOW_RESIZABLE, .VSYNC_HINT})
-	ww, wh: i32 = 1440, 900
-	if prefs.window.x >= 640 && prefs.window.y >= 480 do ww, wh = i32(prefs.window.x), i32(prefs.window.y)
-	rl.InitWindow(ww, wh, "TileIT")
+	rl.InitWindow(1440, 900, "TileIT")
 	defer rl.CloseWindow()
+	if prefs.window.x >= 640 && prefs.window.y >= 480 do ui.window_fit(prefs.window.x, prefs.window.y) // the last session's size, on screen
 	rl.SetTargetFPS(60)
 	// Autotests: the real pointer, wherever it is, hovers nothing in the pictures.
 	if autotest_out != "" do rl.SetMouseOffset(-1_000_000, -1_000_000)
 	rl.SetExitKey(.KEY_NULL) // Esc clears the selection instead of quitting
 	theme_problems := strings.clone(gui_theme_start(autotest, prefs))
+	rl.TraceLog(.INFO, "TILEIT: theme, fonts and languages ready")
 	defer delete(theme_problems)
 	defer ui.theme_unload()
 

@@ -9,9 +9,11 @@ package ui
 
 import "base:runtime"
 import "core:c"
+import "core:fmt"
 import "core:os"
 import "core:path/filepath"
 import "core:strings"
+import "core:time"
 import rl "vendor:raylib"
 
 // vsnprintf for raylib's messages (a format and a va_list). Not core:c/libc:
@@ -31,6 +33,7 @@ foreign crt {
 }
 
 @(private = "file") log_file: ^os.File
+@(private = "file") log_t0: time.Tick // lines start with the seconds since log_start
 
 // Where the log goes ("" until log_start found a place for it).
 log_path: string
@@ -47,6 +50,7 @@ log_start :: proc() {
 		return
 	}
 	log_file, log_path = f, path
+	log_t0 = time.tick_now()
 	rl.SetTraceLogLevel(.INFO)
 	rl.SetTraceLogCallback(log_trace)
 }
@@ -67,6 +71,8 @@ log_trace :: proc "c" (level: rl.TraceLogLevel, text: cstring, args: ^c.va_list)
 	n := int(vsnprintf(&buf[0], len(buf) - 1, text, args))
 	n = clamp(n, 0, len(buf) - 2)
 	buf[n] = '\n'
+	stamp: [16]u8
+	os.write_string(log_file, fmt.bprintf(stamp[:], "%7.3f ", time.duration_seconds(time.tick_since(log_t0))))
 	os.write_string(log_file, prefix)
 	os.write(log_file, buf[:n + 1])
 }

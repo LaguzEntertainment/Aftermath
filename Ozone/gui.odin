@@ -1027,10 +1027,7 @@ gui :: proc(initial_file := "", autotest_out := "", autotest_texture := "") {
 	if !autotest {
 		if prefs, ok := gui_prefs_load(); ok {
 			if prefs.window.x >= 1100 && prefs.window.y >= 640 {
-				mon := rl.GetCurrentMonitor()
-				w := min(prefs.window.x, f32(rl.GetMonitorWidth(mon)))
-				h := min(prefs.window.y, f32(rl.GetMonitorHeight(mon)))
-				rl.SetWindowSize(i32(w), i32(h))
+				ui.window_fit(prefs.window.x, prefs.window.y) // at most the monitor's size, on screen
 			}
 			if prefs.panel_w >= 330 do pane_panel_w = prefs.panel_w
 			if prefs.split > 0 && prefs.split < 1 do pane_split = prefs.split

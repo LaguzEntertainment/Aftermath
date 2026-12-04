@@ -359,3 +359,9 @@ self-test passes, the stress test gives one result in 24 runs.
   is not a character). They are drawn as before, as raylib's "?".
 - TileIT resets the mouse cursor each frame: without an input picture a
   slider's I-beam stayed after the mouse left the number box.
+- `ui.window_fit` (new, `window.odin`): the last session's window size, kept
+  a little smaller than the monitor and centred on it. TileIT passed the
+  saved size (a maximized window's inside) straight to `InitWindow`, and
+  Windows could then place the window off every screen (seen at -32768,
+  32767: running, but invisible). OzoneUV and TileIT use it. Log lines
+  start with the seconds since the GUI started.
