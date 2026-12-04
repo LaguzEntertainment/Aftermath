@@ -946,7 +946,10 @@ snap_to_features :: proc(g: ^Graph, tris: []u32, m: mesh.Mesh, hm: ^mesh.Halfedg
 	for &p, i in g.p {
 		if !on_border[i] && g.rank[i] == 0 do continue
 		candidate[i] = true
-		best, best_d := p, limit * limit
+		// Searched within a quad: nearer than that, a border vertex counts as on
+		// the input's border (its loop is no hole to fill); within half a quad
+		// it moves onto it.
+		best, best_d := p, s * s
 		for sg in segs {
 			if sg.border != on_border[i] do continue
 			d := sg.b - sg.a
@@ -955,8 +958,8 @@ snap_to_features :: proc(g: ^Graph, tris: []u32, m: mesh.Mesh, hm: ^mesh.Halfedg
 			q := sg.a + u * d
 			if dq := linalg.dot(q - p, q - p); dq < best_d { best, best_d = q, dq }
 		}
-		p = best
-		if on_border[i] && best_d < limit * limit do on_input_border[i] = true
+		if best_d < limit * limit do p = best
+		if on_border[i] && best_d < s * s do on_input_border[i] = true
 	}
 
 	// Corners: where lines meet or one turns sharply (the rule of fields_make).

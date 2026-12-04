@@ -243,3 +243,36 @@ test_quad_blob :: proc(t: ^testing.T) {
 	testing.expectf(t, c.recut_ok, "not manifold with the quads cut the other way")
 	testing.expectf(t, c.quads >= 5 * c.tris, "%d quads, %d triangles", c.quads, c.tris)
 }
+
+// An open tube, flared, with a wavy hem (a skirt; both ends open): the ends are
+// borders of the input and stay open; only holes extraction makes are filled.
+// (Busy models with many small open pieces are what really test the fill
+// rule: there, border vertices often stay off the border.)
+@(test)
+test_quad_open_tube :: proc(t: ^testing.T) {
+	nu, nv :: 64, 24
+	m: mesh.Mesh
+	defer mesh.destroy(&m)
+	for j in 0 ..= nv do for i in 0 ..< nu {
+		a := 2 * math.PI * f32(i) / nu
+		// Flared, with a wavy hem at the bottom (like a skirt).
+		f := 1 - f32(j) / nv
+		r := 0.5 + 0.25 * f
+		z := 1.5 * f32(j) / nv + 0.08 * f * f * math.sin(6 * a)
+		append(&m.positions, [3]f32{r * math.cos(a), r * math.sin(a), z})
+	}
+	idx :: proc(i, j: int) -> u32 { return u32(j * nu + i % nu) }
+	for j in 0 ..< nv do for i in 0 ..< nu do append(&m.indices, idx(i, j), idx(i + 1, j), idx(i + 1, j + 1), idx(i, j), idx(i + 1, j + 1), idx(i, j + 1))
+	opts := DEFAULT_QUAD
+	opts.target = 0.12
+	out, poly, _, err := quad(m, opts)
+	defer { mesh.destroy(&out); delete(poly) }
+	testing.expect_value(t, err, Error.None)
+	c := check_quads(t, out, poly, opts.target)
+	picture("tube.png", out, poly, {1, -0.4, -0.3})
+	testing.expectf(t, c.manifold, "not manifold: %v", c)
+	hm, _, _ := mesh.halfedge_from_mesh(out, context.temp_allocator)
+	loops := mesh.boundary_loops(&hm, context.temp_allocator)
+	testing.expectf(t, len(loops) == 2, "%d boundary loops, want the tube's two ends", len(loops))
+	for p in out.positions do testing.expectf(t, p.z > -0.08 - 1e-4 && p.z < 1.5 + 1e-4, "vertex %v beyond the tube's ends", p)
+}

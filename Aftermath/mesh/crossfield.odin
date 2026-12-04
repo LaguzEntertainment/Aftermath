@@ -34,6 +34,7 @@ import "aftermath:solve"
 
 FIELD_LAMBDA :: 0.5  // alignment weight against smoothness (the default of cross_field.lambda)
 FIELD_C_MIN :: 0.01  // every face is pulled a little, so the solve never collapses to zero
+FIELD_W_MAX :: 1e4   // largest smoothness weight of an edge (sliver faces are capped here)
 FIELD_DRIFT_COST :: 8 // a seam edge at 45 degrees to the field costs up to 1 + 8 times as much (at Cross field 1)
 
 Cross_Field :: struct {
@@ -101,7 +102,10 @@ cross_field :: proc(m: Mesh, lambda: f64 = FIELD_LAMBDA) -> (field: Cross_Field)
 			// The shared edge's angle in each frame: g's frame turned by
 			// (alpha_f - alpha_g) lines up with f's.
 			phi := 4 * (angle_in(e1[f], e2[f], e) - angle_in(e1[g], e2[g], e))
-			w := linalg.dot(e, e) / max(area[f] + area[g], 1e-30)
+			// Capped: a sliver face (near zero area) would get a weight of 1e20
+			// and more, and conjugate gradients then never converge. Ordinary
+			// triangles weigh about 1; the cap is a triangle angle near 0.006°.
+			w := min(linalg.dot(e, e) / max(area[f] + area[g], 1e-30), FIELD_W_MAX)
 			if f > g do f, g, phi = g, f, -phi
 			// H_ff, H_gg += w; H_fg = -w e^{i phi} as the real block [[a, -b], [b, a]].
 			ca, sb := -w * math.cos(phi), -w * math.sin(phi)
@@ -142,7 +146,7 @@ cross_field :: proc(m: Mesh, lambda: f64 = FIELD_LAMBDA) -> (field: Cross_Field)
 
 	// Every face is pulled towards a target (FIELD_C_MIN), so the system is
 	// well conditioned: conjugate gradients converge in a few hundred steps,
-	// far faster than a direct factorisation on large meshes (waifu026: 1.3 M
+	// far faster than a direct factorisation on large meshes (a 647k-triangle model: 1.3 M
 	// unknowns). The field only needs a few digits.
 	t_solve := time.tick_now()
 	sa := solve.sparse_assemble(2 * nf, trip[:])

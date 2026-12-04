@@ -421,6 +421,28 @@ material and one UV chart, and each of its vertices one UV, so polygons
 stay whole on export. Without it the result is as before (isotropic output
 unchanged).
 
-`mesh`: `Fill_Options.keep_open` (per vertex: loops along marked vertices
-stay open) and `Fill_Report.kept_open`. Fill results are unchanged; a
+`mesh`: `Fill_Options.keep_open` (per vertex: a loop through a marked vertex
+stays open) and `Fill_Report.kept_open`. Fill results are unchanged; a
 printed `Fill_Report` has the new field.
+
+## 2026-12-04: cross fields on meshes with slivers, quads on many-piece models
+
+`mesh.cross_field`: an edge's smoothness weight is capped at `FIELD_W_MAX`
+(1e4; ordinary triangles weigh about 1). A sliver face of near-zero area
+gave weights up to 1e20, and conjugate gradients then ran into their
+5000-step limit without converging (a residual of 1e8): the field was
+noise there and the solve took a minute. Output changes only on meshes
+with such slivers. OzoneUV's golden run: 17 of 18 cases unchanged; the
+clock (a model with slivers) keeps its charts, seams and stretch, its UVs
+within the charts change, and the unwrap takes 22 s instead of 52 s
+(the solve: 655 iterations instead of 5000 unconverged).
+
+`remesh.quad`: a hole is filled only if none of its vertices lies within a
+quad of the input's border (`Fill_Options.keep_open` now keeps a loop open
+if any vertex is marked). On models of many open pieces, border vertices
+often stay off the border, and loops along a skirt's hem or a sleeve were
+filled with sheets spanning the model.
+
+On an 84k-triangle hand-made game character of 199 pieces (hair cards,
+armour plates, open cloth), at a quad size of 0.6 % of its height: 83 s ->
+15 s, 27.4k quads and 3.9k triangles, every open border of the input kept.
