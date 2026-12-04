@@ -54,7 +54,12 @@ jobs:
             tar xzf odin.tar.gz
             bin=$(dirname "$(find . -name odin -type f | head -n 1)")
           fi
-          (cd "$bin" && pwd) >> "$GITHUB_PATH"
+          # On Windows as a Windows path: cmd (the release builds) reads it too.
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            cygpath -w "$(cd "$bin" && pwd)" >> "$GITHUB_PATH"
+          else
+            (cd "$bin" && pwd) >> "$GITHUB_PATH"
+          fi
 
       - name: Odin version
         run: odin version
@@ -115,8 +120,6 @@ jobs:
       - name: Release builds (Windows)
         if: runner.os == 'Windows'
         run: |
-          # From bash: the Odin folder added to the PATH above is a bash path,
-          # which cmd only understands when bash starts it.
           (cd Ozone && cmd.exe //c build_release.bat)
           (cd TileIT && cmd.exe //c build_release.bat)
 
