@@ -4,7 +4,7 @@
 set -e
 cd "$(dirname "$0")"
 FLAGS="-collection:aftermath=. -vet -strict-style"
-for p in par solve mesh spatial graph bitmap bake model model/fbx uv gpu ui; do
+for p in par solve mesh spatial remesh graph bitmap bake model model/fbx uv gpu ui; do
 	echo "== $p"
 	odin test $p $FLAGS -define:ODIN_TEST_LOG_LEVEL=warning || { echo "FAILED: $p"; exit 1; }
 done

@@ -373,3 +373,25 @@ sources (or the script) is newer (`force` rebuilds all), and it also builds
 Odin's vendor:stb on Linux. OzoneUV's and TileIT's `build.sh` run it before
 every build, so no separate step is needed. CI's Windows release step runs
 the batch files from bash (cmd did not find Odin there).
+
+## 2026-12-04: isotropic remeshing
+
+New package `remesh` with `isotropic`: remeshes a manifold mesh towards one
+edge length (Botsch–Kobbelt: split long edges longest first, collapse short
+edges shortest first, flip towards valence 6, relax tangentially and project
+back onto the input). Borders, UV seams, material changes and creases are
+kept as feature lines; crease lines shorter than `crease_min` target
+lengths are dropped as noise. `keep_border` keeps the border's vertices.
+UVs, normals and materials are looked up on the input afterwards, per UV
+chart, so straightened seams don't smear the texture. Deterministic for any
+thread count; `-define:REMESH_CHECK=true` validates the mesh after each
+step.
+
+On a 647k-triangle AI-generated character: 13.5 s at the mean edge length
+(triangles with an angle under 20°: 11.8 % -> 0.23 %; interior vertices
+not of valence 6: 63 % -> 21 %; 99th percentile edge 7.7x -> 1.26x the
+median), 3.9 s at three times that (94k triangles).
+
+`spatial`: `closest_point` (BVH nearest point with barycentric weights;
+optional facing direction and triangle-group filter) and
+`closest_on_triangle`. No tool's output changed.

@@ -168,3 +168,88 @@ occluded :: proc(b: ^Bvh, origin, dir: [3]f32, t_max: f32) -> bool {
 	}
 	return false
 }
+
+// The closest point of triangle `tri` to p, with its barycentric weights
+// (Ericson, "Real-Time Collision Detection", 5.1.5).
+closest_on_triangle :: proc(m: mesh.Mesh, tri: int, p: [3]f32) -> (q: [3]f32, bary: [3]f32) {
+	a, b, c := mesh.corner(m, tri, 0), mesh.corner(m, tri, 1), mesh.corner(m, tri, 2)
+	ab, ac, ap := b - a, c - a, p - a
+	d1, d2 := linalg.dot(ab, ap), linalg.dot(ac, ap)
+	if d1 <= 0 && d2 <= 0 do return a, {1, 0, 0}
+	bp := p - b
+	d3, d4 := linalg.dot(ab, bp), linalg.dot(ac, bp)
+	if d3 >= 0 && d4 <= d3 do return b, {0, 1, 0}
+	vc := d1 * d4 - d3 * d2
+	if vc <= 0 && d1 >= 0 && d3 <= 0 {
+		v := d1 / (d1 - d3)
+		return a + v * ab, {1 - v, v, 0}
+	}
+	cp := p - c
+	d5, d6 := linalg.dot(ab, cp), linalg.dot(ac, cp)
+	if d6 >= 0 && d5 <= d6 do return c, {0, 0, 1}
+	vb := d5 * d2 - d1 * d6
+	if vb <= 0 && d2 >= 0 && d6 <= 0 {
+		w := d2 / (d2 - d6)
+		return a + w * ac, {1 - w, 0, w}
+	}
+	va := d3 * d6 - d5 * d4
+	if va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0 {
+		w := (d4 - d3) / ((d4 - d3) + (d5 - d6))
+		return b + w * (c - b), {0, 1 - w, w}
+	}
+	denom := 1 / (va + vb + vc)
+	v, w := vb * denom, vc * denom
+	return a + ab * v + ac * w, {1 - v - w, v, w}
+}
+
+Closest :: struct {
+	point: [3]f32,
+	bary:  [3]f32, // weights of the triangle's corners 0, 1, 2
+	face:  int,    // -1: none found
+	dist2: f32,    // squared distance
+}
+
+// The closest point of the mesh to p. `facing`: if not zero, triangles whose
+// normal points away from it (dot <= 0) are skipped, so a point near two
+// sheets of a thin part finds the sheet facing the same way. `max_dist2`:
+// nothing farther is looked at. Ties go to the lower triangle in the
+// traversal: the same answer on every run. `group`, `want`: if group is
+// given (one number per triangle), only triangles of group `want` count.
+closest_point :: proc(b: ^Bvh, p: [3]f32, facing := [3]f32{}, max_dist2 := max(f32), group: []i32 = nil, want: i32 = 0) -> (c: Closest) {
+	c.face = -1
+	c.dist2 = max_dist2
+	if len(b.nodes) == 0 do return
+	use_facing := facing != {}
+	box_d2 :: #force_inline proc(n: Bvh_Node, p: [3]f32) -> f32 {
+		d := linalg.max(linalg.max(n.lo - p, p - n.hi), [3]f32{})
+		return linalg.dot(d, d)
+	}
+	stack: [64]i32
+	stack[0] = 0
+	sp := 1
+	for sp > 0 {
+		sp -= 1
+		node := b.nodes[stack[sp]]
+		if box_d2(node, p) >= c.dist2 do continue
+		if node.count == 0 {
+			if sp + 2 > len(stack) do continue
+			l, r := node.first, node.first + 1
+			// The nearer child is looked at first (pushed last).
+			if box_d2(b.nodes[l], p) <= box_d2(b.nodes[r], p) { stack[sp] = r; stack[sp + 1] = l } else { stack[sp] = l; stack[sp + 1] = r }
+			sp += 2
+			continue
+		}
+		for i in node.first ..< node.first + node.count {
+			tri := int(b.order[i])
+			if group != nil && group[tri] != want do continue
+			if use_facing {
+				n := linalg.cross(mesh.corner(b.m, tri, 1) - mesh.corner(b.m, tri, 0), mesh.corner(b.m, tri, 2) - mesh.corner(b.m, tri, 0))
+				if linalg.dot(n, facing) <= 0 do continue
+			}
+			q, bary := closest_on_triangle(b.m, tri, p)
+			d := q - p
+			if d2 := linalg.dot(d, d); d2 < c.dist2 { c = {q, bary, tri, d2} }
+		}
+	}
+	return
+}
