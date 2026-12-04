@@ -1,8 +1,9 @@
 name: build
 
 # The monorepo's CI (Aftermath/DESIGN.md §2): Aftermath's tests, then OzoneUV
-# and TileIT built and run, on Windows, Linux and macOS. Runs on every push to
-# main and by hand (Actions -> build -> Run workflow).
+# and TileIT built and run, on Windows, Linux and macOS, and their release
+# zips as artifacts. Runs on every push to main and by hand (Actions -> build
+# -> Run workflow).
 on:
   push:
     branches: [main]
@@ -32,7 +33,7 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Linux packages
         if: runner.os == 'Linux'
@@ -106,9 +107,34 @@ jobs:
           ./out/tileit${{ matrix.ext }} out/ci.png out/ci_synth.png
           test -s out/ci_synth.png
 
-      - uses: actions/upload-artifact@v4
+      # The release builds, as a user downloads them: each tool's zip with its
+      # programs, licence and notices, named after the commit and the platform
+      # (tools/package_release.sh). On Windows the GUI programs have no
+      # console window (raylib's messages go to a log file in the settings
+      # folder); OzoneUV-cli.exe and tileit-cli.exe are for the command line.
+      - name: Release builds (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          cd Ozone && call build_release.bat || exit /b 1
+          cd ..\TileIT && call build_release.bat || exit /b 1
+
+      - name: Release builds (Linux, macOS)
+        if: runner.os != 'Windows'
+        run: |
+          sh Ozone/build.sh release
+          sh TileIT/build.sh release
+
+      - name: Release zips
+        id: zips
+        run: bash tools/package_release.sh
+
+      - uses: actions/upload-artifact@v7
         with:
-          name: tools-${{ runner.os }}
-          path: |
-            Ozone/out/OzoneUV${{ matrix.ext }}
-            TileIT/out/tileit${{ matrix.ext }}
+          path: ${{ steps.zips.outputs.ozoneuv }}
+          archive: false
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ steps.zips.outputs.tileit }}
+          archive: false

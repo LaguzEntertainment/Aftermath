@@ -193,7 +193,9 @@ Same settings as the GUI. Common options:
 
 `OzoneUV --help` lists them all. In the Windows release, `OzoneUV.exe` is the
 GUI (no console window) and `OzoneUV-cli.exe` the same program for the
-command line and scripts.
+command line and scripts. The GUI's raylib messages (graphics driver,
+fonts, warnings) go to `OzoneUV.log` in the settings folder, rewritten at
+each start.
 
 With UDIM tiles or a fixed density, Save and the command line also write
 `<model>.udim.json`: the tiles in use, whether their numbering has gaps, the

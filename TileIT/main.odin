@@ -980,6 +980,10 @@ gui :: proc(initial_file := "", autotest_out := "") {
 	autotest := autotest_out != ""
 	prefs, _ := gui_prefs_load()
 	if autotest do prefs = {} // autotests: the same pictures whatever was stored
+	// raylib's messages go to the log file (TileIT.log in the settings folder); a
+	// console, if there is one, only hears problems.
+	rl.SetTraceLogLevel(.WARNING)
+	ui.log_start()
 	rl.SetConfigFlags({.WINDOW_RESIZABLE, .VSYNC_HINT})
 	ww, wh: i32 = 1440, 900
 	if prefs.window.x >= 640 && prefs.window.y >= 480 do ww, wh = i32(prefs.window.x), i32(prefs.window.y)
@@ -1115,6 +1119,9 @@ gui :: proc(initial_file := "", autotest_out := "") {
 		panel_area := ui.window_mirror({12, top, panel_w, sh - top - foot - 8})
 		views := ui.window_mirror({12 + panel_w + 18, top, sw - panel_w - 42, sh - top - foot - 8})
 
+		// The arrow unless something below wants another (the input picture, a
+		// slider's number box): without an input nothing else would reset it.
+		rl.SetMouseCursor(.DEFAULT)
 		rl.BeginDrawing()
 		rl.ClearBackground(ui.BLACK)
 

@@ -95,6 +95,8 @@ panel_button :: proc(p: ^Panel, english_label: string, tip: string, enabled := t
 	label := tr(english_label)
 	bw := w > 0 ? w : text_width(label) + 28
 	r := panel_place(p, bw)
+	locked := gui_lock_if_blocked()
+	defer if locked do rl.GuiUnlock()
 	if !enabled do rl.GuiDisable()
 	shape := needs_shaping(label) // raygui draws letter by letter: shaped labels are drawn here
 	hit := rl.GuiButton(r, shape ? "" : strings.clone_to_cstring(display_text(label), context.temp_allocator))
@@ -133,6 +135,8 @@ panel_choice :: proc(p: ^Panel, labels: []string, active: ^i32, tips: []string =
 	if p.used && p.x + total > right + 0.5 && p.x > p.col + 0.5 { p.y += ROW_STEP; p.x = p.col }
 	p.used = true
 	before := active^
+	locked := gui_lock_if_blocked()
+	defer if locked do rl.GuiUnlock()
 	if !enabled do rl.GuiDisable()
 	for english, i in labels {
 		l := tr(english)
@@ -156,6 +160,8 @@ panel_check :: proc(p: ^Panel, english_label: string, value: ^bool, tip: string,
 	label := tr(english_label)
 	box: f32 = 20
 	r := panel_place(p, box + 8 + text_width(label) + 6)
+	locked := gui_lock_if_blocked()
+	defer if locked do rl.GuiUnlock()
 	if !enabled do rl.GuiDisable()
 	if ui_rtl {
 		rl.GuiSetStyle(.CHECKBOX, i32(rl.GuiControlProperty.TEXT_ALIGNMENT), i32(rl.GuiTextAlignment.TEXT_ALIGN_LEFT))
@@ -466,4 +472,14 @@ wrap_text :: proc(text: string, max_w: f32, size: f32, measure: proc(text: strin
 		append(&out, line)
 	}
 	return out[:]
+}
+
+// raygui's controls don't know about the menu: while the mouse belongs to it
+// (ui_mouse_blocked), they are locked, so a click on a menu item doesn't also
+// press the control below it when the button is released. True: unlock after.
+@(private)
+gui_lock_if_blocked :: proc() -> bool {
+	if !ui_mouse_blocked || rl.GuiIsLocked() do return false
+	rl.GuiLock()
+	return true
 }

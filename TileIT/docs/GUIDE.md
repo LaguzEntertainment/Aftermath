@@ -18,7 +18,7 @@ This guide is split into four parts using examples from [Unsplash](https://unspl
 
 ### Open a texture
 
-Start `tileit.exe`. A graphical user interface will pop up, as will a command line. The command line only outputs current debug output. You'll see two large panes: the left one is the input, the
+Start `tileit.exe`. A graphical user interface will pop up. You'll see two large panes: the left one is the input, the
 right one shows the result repeated 3 × 3. If you prefer the Input pane on the right and the result on the left, activate the "Swap Sides" option. 
 ![[TileIT_Opened.png]]
 Above: The user interface of TileIT. 

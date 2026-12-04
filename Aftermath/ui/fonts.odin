@@ -43,8 +43,9 @@ build_ui_font :: proc(main_names, fallback_names: []string, wanted: []rune, size
 	owner := make([]int, len(wanted), context.temp_allocator)
 	opened := make(map[string]int, context.temp_allocator) // fallback path -> files index (-1: doesn't open)
 	for r, i in wanted {
-		owner[i] = 0 // letters no font has: the main font (raylib draws its "?")
-		if stbtt.FindGlyphIndex(&files[0].info, r) != 0 do continue
+		owner[i] = -1 // letters no font has are left out (raylib draws its "?"; asking
+		// for them only got a warning, such as U+FE75, which isn't a letter)
+		if stbtt.FindGlyphIndex(&files[0].info, r) != 0 { owner[i] = 0; continue }
 		for name in fallback_names {
 			k, seen := opened[name]
 			if !seen {

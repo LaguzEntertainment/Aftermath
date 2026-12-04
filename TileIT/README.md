@@ -16,7 +16,8 @@ fixes for common problems.
 
 Needs an Odin compiler (any recent nightly). raylib and stb ship with Odin.
 TileIT uses [Aftermath](../Aftermath/README.md), the library it shares with
-OzoneUV, from the folder next to it (`build_release.bat` passes it for you):
+OzoneUV, from the folder next to it (`build_release.bat` on Windows and `build.sh` on Linux and macOS pass it for
+you):
 
 ```
 odin build . -collection:aftermath=../Aftermath -o:speed
@@ -26,6 +27,8 @@ odin build . -collection:aftermath=../Aftermath -o:speed
 
 **GUI**: run `tileit.exe`, or `tileit.exe some_texture.png` (this also makes
 "Open with…" in Explorer work). Drop files into the window or use **Open…**.
+raylib's messages (graphics driver, fonts, warnings) go to `TileIT.log` in
+the settings folder, rewritten at each start.
 
 Open **one map** and its siblings in the same folder are found by name
 (`Bricks_Color` / `_NormalGL` / `_Roughness` / `_Displacement` / `_AmbientOcclusion`,
@@ -80,7 +83,8 @@ The window works like OzoneUV's (both use Aftermath's `ui` package):
   (`%LOCALAPPDATA%\TileIT` on Windows, `~/.config/TileIT` on Linux,
   `~/Library/Application Support/TileIT` on macOS).
 
-**CLI**:
+**CLI** (on Windows `tileit-cli.exe`, the same program as a console program;
+the release `tileit.exe` opens no console window):
 
 ```
 tileit IN OUT [options]          one texture (its name decides normal/colour/data handling)

@@ -2,7 +2,7 @@
 # output image: the input's SHA-256, then each written image's SHA-256. Compare
 # two runs with Compare-Object or diff: any difference means the output
 # changed (Aftermath/DESIGN.md §7-8).
-#   powershell -File tools\golden_tileit.ps1 -Exe TileIT\release\tileit.exe -Cases golden\tileit_cases.txt -Out golden\tileit-LABEL.txt
+#   powershell -File tools\golden_tileit.ps1 -Exe TileIT\release\tileit-cli.exe -Cases golden\tileit_cases.txt -Out golden\tileit-LABEL.txt
 # A case's input "set:DIR/FILE" tiles the material set (--set) on a copy of
 # DIR's source maps (not the *_tiled ones) in a temporary folder.
 param(

@@ -982,6 +982,7 @@ draw_view_uv :: proc(app: ^App, area: rl.Rectangle) {
 
 gui :: proc(initial_file := "", autotest_out := "", autotest_texture := "") {
 	rl.SetTraceLogLevel(.WARNING)
+	ui.log_start() // raylib's messages: OzoneUV.log in the settings folder
 	rl.SetConfigFlags({.WINDOW_RESIZABLE, .VSYNC_HINT, .MSAA_4X_HINT})
 	rl.InitWindow(1440, 900, "OzoneUV - UV unwrapper")
 	defer rl.CloseWindow()

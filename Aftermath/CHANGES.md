@@ -341,3 +341,21 @@ self-test passes, the stress test gives one result in 24 runs.
 - On Linux and macOS TileIT now reads JPEGs (Aftermath's copy has JPEG;
   raylib's, which shadowed vendor:stb's before, does not). CI builds and
   runs TileIT on macOS without `continue-on-error`.
+
+## 2026-12-04: `ui` log file, menu clicks, missing letters
+
+- `ui.log_start` (new, `logfile.odin`): raylib's messages go to
+  `<settings folder>/<tool>.log`, rewritten at each start, instead of the
+  console. OzoneUV and TileIT call it before opening the window. TileIT's
+  Windows release is now a GUI program without a console window
+  (`tileit.exe`) plus `tileit-cli.exe` for the command line, as OzoneUV's
+  already was.
+- The panel's raygui controls (buttons, choices, check boxes) are locked
+  while the mouse belongs to the menu (`ui_mouse_blocked`): picking a menu
+  item no longer also pressed the control below it when the button was
+  released.
+- `build_ui_font` leaves out letters that no font has instead of asking the
+  main font for them (raylib warned: U+FE75, inside the Arabic forms range,
+  is not a character). They are drawn as before, as raylib's "?".
+- TileIT resets the mouse cursor each frame: without an input picture a
+  slider's I-beam stayed after the mouse left the number box.
