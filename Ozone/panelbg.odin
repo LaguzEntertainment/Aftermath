@@ -6,6 +6,7 @@ package ozone
 // controls stay readable.
 
 import "core:strings"
+import "aftermath:ui"
 import rl "vendor:raylib"
 import "aftermath:bitmap"
 
@@ -50,7 +51,7 @@ panel_bg_draw :: proc(app: ^App, area: rl.Rectangle) {
 	sw, sh := area.width / s, area.height / s
 	src := rl.Rectangle{(tw - sw) / 2, (th - sh) / 2, sw, sh}
 	rl.DrawTexturePro(bg_tex, src, area, {}, 0, rl.WHITE)
-	c := BLACK
+	c := ui.BLACK
 	c.a = u8(clamp(theme.panel_image_dim, 0, 1) * 255)
 	rl.DrawRectangleRec(area, c)
 }

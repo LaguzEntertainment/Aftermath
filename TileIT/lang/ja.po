@@ -1,0 +1,579 @@
+# TileIT: Japanese (complete draft; a native speaker's review is welcome). docs/translating.md says how to change it.
+msgid ""
+msgstr ""
+"Project-Id-Version: TileIT\n"
+"Language: ja\n"
+"X-TileIT-Name: 日本語\n"
+"X-TileIT-Font: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: main.odin:467
+#, c-format
+msgid "Could not load %s (%s)"
+msgstr "%s を読み込めませんでした (%s)"
+
+#: main.odin:481
+msgid "skipped"
+msgstr "スキップ"
+
+#: main.odin:483
+#, c-format
+msgid "%s  %dx%d  %s  seam score %.2f%s  -  press Tile it (or Space)"
+msgstr "%s  %dx%d  %s  継ぎ目スコア %.2f%s  -  「タイル化」を押す (または Space)"
+
+#: main.odin:536 main.odin:741
+msgid "Quick"
+msgstr "高速"
+
+#: main.odin:536
+#, c-format
+msgid "Synth seed %d"
+msgstr "Synth、シード %d"
+
+#: main.odin:536 main.odin:741
+msgid "Synth"
+msgstr "Synth"
+
+#: main.odin:537
+#, c-format
+msgid "%s %.1fs  %d map(s)  %s  seam %.2f -> %.2f  (Ctrl+S: save)"
+msgstr "%s %.1fs  マップ %d 枚  %s  継ぎ目 %.2f -> %.2f  (Ctrl+S: 保存)"
+
+#: main.odin:549
+msgid "Open texture(s) - several maps of one material can be picked together"
+msgstr "テクスチャを開く - 1つの素材の複数マップをまとめて選べます"
+
+#: main.odin:569
+msgid "Save tiled texture - other maps of the set go next to it"
+msgstr "タイル化したテクスチャを保存 - セットの他のマップは隣に保存されます"
+
+#: main.odin:586
+#, c-format
+msgid "Saved %d map(s) to %s"
+msgstr "%d 枚のマップを %s に保存しました"
+
+#: main.odin:587 main.odin:599
+#, c-format
+msgid "Saved %d, FAILED %d map(s) in %s"
+msgstr "%d 枚を保存、%d 枚のマップが失敗 (%s)"
+
+#: main.odin:598
+#, c-format
+msgid "Saved %d map(s) as *_tiled.png in %s"
+msgstr "%d 枚のマップを *_tiled.png として %s に保存しました"
+
+#: main.odin:650
+msgid "The texture as loaded. Drag on it to choose the part to use (Shift: a square), drag the selection to move it, right-click or Esc clears it. The thin outline is the trusted centre; a white one shows what the last result used."
+msgstr "読み込んだままのテクスチャ。上をドラッグして使う部分を選び (Shift: 正方形)、選択範囲をドラッグして移動します。右クリックか Esc で解除。細い枠は信頼する中央部、白い枠は前回の結果が使った範囲です。"
+
+#: main.odin:651
+msgid "The result, repeated as often as Preview says, so you can check the seams. Save it with Ctrl+S."
+msgstr "プレビューで指定した回数だけ繰り返した結果。継ぎ目を確認できます。Ctrl+S で保存。"
+
+#: main.odin:743
+msgid "Quick: smooth the seams only. Fast; good for noise-like textures (sand, gravel, concrete)."
+msgstr "高速: 継ぎ目をなめらかにするだけ。速く、ノイズ状のテクスチャ (砂、砂利、コンクリート) 向き。"
+
+#: main.odin:744
+msgid "Synth: also rebuild the structure across the seams from patches of the texture. Slower; for bricks, planks, stones."
+msgstr "Synth: テクスチャの断片で継ぎ目をまたぐ構造も作り直します。遅めで、レンガ、板、石向き。"
+
+#: main.odin:746
+msgid "Full"
+msgstr "全体"
+
+#: main.odin:746 main.odin:758
+msgid "1K"
+msgstr ""
+
+#: main.odin:746 main.odin:758
+msgid "2K"
+msgstr ""
+
+#: main.odin:746 main.odin:758
+msgid "4K"
+msgstr ""
+
+#: main.odin:748
+msgid "Use the whole image."
+msgstr "画像全体を使います。"
+
+#: main.odin:749
+msgid "Use a centred 1024 x 1024 part (drag it on the input to move it)."
+msgstr "中央の 1024 x 1024 を使います (入力上でドラッグして移動)。"
+
+#: main.odin:750
+msgid "Use a centred 2048 x 2048 part (drag it on the input to move it)."
+msgstr "中央の 2048 x 2048 を使います (入力上でドラッグして移動)。"
+
+#: main.odin:751
+msgid "Use a centred 4096 x 4096 part (drag it on the input to move it)."
+msgstr "中央の 4096 x 4096 を使います (入力上でドラッグして移動)。"
+
+#: main.odin:753 main.odin:801
+msgid "Crop"
+msgstr "切り詰め"
+
+#: main.odin:753
+msgid "Stretch"
+msgstr "伸縮"
+
+#: main.odin:755
+msgid "Fit to whole repeats by cutting the tile down."
+msgstr "タイルを切り詰めて、繰り返しの整数倍に合わせます。"
+
+#: main.odin:756
+msgid "Fit to whole repeats by rescaling the tile slightly (keeps the whole selection)."
+msgstr "タイルを少し拡大縮小して、繰り返しの整数倍に合わせます (選択範囲はすべて残ります)。"
+
+#: main.odin:758
+msgid "Fitted"
+msgstr "合わせた"
+
+#: main.odin:758
+msgid "Input"
+msgstr "入力"
+
+#: main.odin:760
+msgid "The size the fit gave (whole repeats, straightened)."
+msgstr "合わせた結果のサイズ (繰り返しの整数倍、傾き補正済み)。"
+
+#: main.odin:761
+msgid "The size of the selection, or of the whole photo."
+msgstr "選択範囲、または写真全体のサイズ。"
+
+#: main.odin:762
+msgid "1024 x 1024 pixels."
+msgstr "1024 x 1024 ピクセル。"
+
+#: main.odin:763
+msgid "2048 x 2048 pixels."
+msgstr "2048 x 2048 ピクセル。"
+
+#: main.odin:764
+msgid "4096 x 4096 pixels."
+msgstr "4096 x 4096 ピクセル。"
+
+#: main.odin:774
+msgid "FILE"
+msgstr "ファイル"
+
+#: main.odin:775 main.odin:905
+msgid "Tile it"
+msgstr "タイル化"
+
+#: main.odin:775
+msgid "Make the texture tileable with the settings below (Space). Changing a setting afterwards runs it again by itself."
+msgstr "下の設定でテクスチャをタイル可能にします (Space)。後で設定を変えると自動でやり直します。"
+
+#: main.odin:776 main.odin:904
+msgid "Open..."
+msgstr "開く..."
+
+#: main.odin:776
+msgid "Open a texture, or several maps of one material at once (Ctrl+O). Dropping files into the window works too."
+msgstr "テクスチャ、または1つの素材の複数マップをまとめて開きます (Ctrl+O)。ウィンドウへのドロップでも開けます。"
+
+#: main.odin:777 main.odin:906
+msgid "Save all"
+msgstr "すべて保存"
+
+#: main.odin:777 main.odin:906
+msgid "Save"
+msgstr "保存"
+
+#: main.odin:777
+msgid "Save next to the input as <name>_tiled.png (Ctrl+S); for a material set, every map."
+msgstr "入力の隣に <name>_tiled.png として保存します (Ctrl+S)。素材セットならすべてのマップ。"
+
+#: main.odin:778 main.odin:907
+msgid "Save as..."
+msgstr "名前を付けて保存..."
+
+#: main.odin:778 main.odin:907
+msgid "Choose where to save the shown map; the set's other maps go next to it."
+msgstr "表示中のマップの保存先を選びます。セットの他のマップは隣に保存されます。"
+
+#: main.odin:780
+msgid "TILING"
+msgstr "タイル化"
+
+#: main.odin:781
+msgid "How the seams are made to disappear."
+msgstr "継ぎ目を消す方法。"
+
+#: main.odin:782
+msgid "Method"
+msgstr "方式"
+
+#: main.odin:787
+msgid "Synth only"
+msgstr "Synth のみ"
+
+#: main.odin:788
+msgid "Synth: how wide the rebuilt band along each seam is, as a share of the short side."
+msgstr "Synth: 各継ぎ目に沿って作り直す帯の幅 (短辺に対する割合)。"
+
+#: main.odin:789
+msgid "Band"
+msgstr "帯"
+
+#: main.odin:791
+msgid "Synth: which random patches fill the seams. The same seed gives the same result; type one to get a result back."
+msgstr "Synth: 継ぎ目を埋めるランダムな断片の選び方。同じシードなら同じ結果になります。入力すれば結果を再現できます。"
+
+#: main.odin:792
+msgid "Seed"
+msgstr "シード"
+
+#: main.odin:796
+msgid "New seed"
+msgstr "新しいシード"
+
+#: main.odin:796
+msgid "Synth: try another random fill."
+msgstr "Synth: 別のランダムな埋め方を試します。"
+
+#: main.odin:799
+msgid "FIT"
+msgstr "合わせ"
+
+#: main.odin:800
+msgid "Which part of the photo is used. Drag on the input to choose any part."
+msgstr "写真のどの部分を使うか。入力上をドラッグすると任意の部分を選べます。"
+
+#: main.odin:824
+msgid "Find a regular repeat (bricks, tiles, planks) and fit the tile to whole repeats, so the pattern runs on across the seams."
+msgstr "規則的な繰り返し (レンガ、タイル、板) を見つけ、タイルを繰り返しの整数倍に合わせて、模様が継ぎ目をまたいで続くようにします。"
+
+#: main.odin:825
+msgid "Repeat"
+msgstr "繰り返し"
+
+#: main.odin:826
+msgid "Fit to repeat"
+msgstr "繰り返しに合わせる"
+
+#: main.odin:828
+msgid "Fit to repeat is off"
+msgstr "「繰り返しに合わせる」がオフです"
+
+#: main.odin:834
+msgid "Rotate out a slight tilt (0.3 to 15 degrees) before tiling, so rows and joints run straight."
+msgstr "タイル化の前にわずかな傾き (0.3〜15 度) を補正し、列や目地をまっすぐにします。"
+
+#: main.odin:835
+msgid "Tilt"
+msgstr "傾き"
+
+#: main.odin:836
+msgid "Straighten"
+msgstr "傾き補正"
+
+#: main.odin:837
+msgid "The middle part of the selection that is trusted: the repeat is measured there, and Synth copies only from there (the thin outline on the input)."
+msgstr "選択範囲のうち信頼する中央部: 繰り返しはここで測り、Synth はここからだけコピーします (入力上の細い枠)。"
+
+#: main.odin:838
+msgid "Trusted centre"
+msgstr "信頼する中央部"
+
+#: main.odin:841
+msgid "TONE"
+msgstr "トーン"
+
+#: main.odin:842
+msgid "Even out the lighting: a vignette or a soft shadow would otherwise repeat visibly in every tile."
+msgstr "照明を均一にします。ビネットややわらかい影は、そのままだと各タイルで目立って繰り返されます。"
+
+#: main.odin:843
+msgid "Flatten"
+msgstr "平坦化"
+
+#: main.odin:845
+msgid "Even out local contrast, so busy and calm areas look alike across the tile."
+msgstr "局所コントラストを均一にし、にぎやかな所と穏やかな所がタイル全体で同じように見えるようにします。"
+
+#: main.odin:846
+msgid "Even contrast"
+msgstr "コントラスト"
+
+#: main.odin:848
+msgid "How large the areas are that Flatten and Even contrast look at, as a share of the short side."
+msgstr "平坦化とコントラストが見る領域の大きさ (短辺に対する割合)。"
+
+#: main.odin:849
+msgid "Scale"
+msgstr "スケール"
+
+#: main.odin:852 main.odin:1128
+msgid "OUTPUT"
+msgstr "出力"
+
+#: main.odin:853
+msgid "The size of the saved tile."
+msgstr "保存するタイルのサイズ。"
+
+#: main.odin:854
+msgid "Size"
+msgstr "サイズ"
+
+#: main.odin:859
+msgid "VIEW"
+msgstr "表示"
+
+#: main.odin:860
+msgid "How many copies of the result are shown per side, to check the seams."
+msgstr "継ぎ目を確かめるため、結果を1辺に何枚並べて表示するか。"
+
+#: main.odin:861
+msgid "Preview"
+msgstr "プレビュー"
+
+#: main.odin:864
+msgid "How the two panes show the pictures."
+msgstr "2つのペインでの画像の見せ方。"
+
+#: main.odin:865
+msgid "Show"
+msgstr "見せ方"
+
+#: main.odin:866
+msgid "Tile input too"
+msgstr "入力もタイル表示"
+
+#: main.odin:866
+msgid "Show the input repeated the same way, to compare it with the result."
+msgstr "入力も同じように繰り返して表示し、結果と比べられるようにします。"
+
+#: main.odin:867
+msgid "Swap sides"
+msgstr "左右を入れ替え"
+
+#: main.odin:867 main.odin:916
+msgid "Show the result first and the input second."
+msgstr "結果を先に、入力を後に表示します。"
+
+#: main.odin:869
+msgid "Which map of the material set the panes show (Tab, or the keys 1 to 9)."
+msgstr "素材セットのどのマップをペインに表示するか (Tab、または 1〜9 キー)。"
+
+#: main.odin:870
+msgid "Map"
+msgstr "マップ"
+
+#: main.odin:879
+#, c-format
+msgid "Selection %d x %d at %d, %d (right-click on the input clears it)"
+msgstr "選択範囲 %d x %d、位置 %d, %d (入力を右クリックで解除)"
+
+#: main.odin:882
+msgid "Drag on the input to use only part of it."
+msgstr "入力上をドラッグすると、その一部だけを使えます。"
+
+#: main.odin:904
+msgid "Open a texture, or several maps of one material at once."
+msgstr "テクスチャ、または1つの素材の複数マップをまとめて開きます。"
+
+#: main.odin:905
+msgid "Make the texture tileable with the panel's settings."
+msgstr "パネルの設定でテクスチャをタイル可能にします。"
+
+#: main.odin:906
+msgid "Save next to the input as <name>_tiled.png (every map of a set)."
+msgstr "入力の隣に <name>_tiled.png として保存します (セットのすべてのマップ)。"
+
+#: main.odin:909
+msgid "Quit"
+msgstr "終了"
+
+#: main.odin:916
+msgid "Swap input and output"
+msgstr "入力と出力を入れ替え"
+
+#: main.odin:920 ui/themefile.odin:74
+msgid "File"
+msgstr "ファイル"
+
+#: main.odin:921
+msgid "Theme"
+msgstr "テーマ"
+
+#: main.odin:922
+msgid "Language"
+msgstr "言語"
+
+#: main.odin:923
+msgid "Layout"
+msgstr "レイアウト"
+
+#: main.odin:999
+msgid "Drop a texture, or several maps of one material, into the window"
+msgstr "テクスチャ、または1つの素材の複数マップをウィンドウにドロップしてください"
+
+#: main.odin:1000 ui/menubar.odin:153 ui/menubar.odin:154 ui/menubar.odin:156
+#, c-format
+msgid "Theme: %s"
+msgstr "テーマ: %s"
+
+#: main.odin:1081
+#, c-format
+msgid "Will load %s when the current run finishes"
+msgstr "現在の処理が終わったら %s を読み込みます"
+
+#: main.odin:1126
+msgid "INPUT"
+msgstr "入力"
+
+#: main.odin:1126
+msgid "Drop a texture or material set here"
+msgstr "テクスチャか素材セットをここにドロップ"
+
+#: main.odin:1128
+msgid "Press \"Tile it\" (or Space)"
+msgstr "「タイル化」を押す (または Space)"
+
+#: main.odin:1135
+msgid "Working..."
+msgstr "処理中..."
+
+#: main.odin:1135
+msgid "Rebuilding seams..."
+msgstr "継ぎ目を作り直しています..."
+
+#: ui/layout.odin:14
+msgid "Mirror layout: automatic (by language)"
+msgstr "左右反転レイアウト: 自動 (言語に合わせる)"
+
+#: ui/layout.odin:14
+msgid "Left to right"
+msgstr "左から右"
+
+#: ui/layout.odin:14
+msgid "Right to left (mirrored)"
+msgstr "右から左 (反転)"
+
+#: ui/layout.odin:16
+msgid "Lay the window out from the right for a right-to-left language (Arabic, Hebrew), from the left otherwise."
+msgstr "右から左に書く言語 (アラビア語、ヘブライ語) ではウィンドウを右から、それ以外では左から配置します。"
+
+#: ui/layout.odin:17
+msgid "Always lay the window out from the left."
+msgstr "常にウィンドウを左から配置します。"
+
+#: ui/layout.odin:18
+msgid "Always lay the window out from the right, mirrored."
+msgstr "常にウィンドウを右から、反転して配置します。"
+
+#: ui/menubar.odin:71 ui/themefile.odin:74
+msgid "Dark"
+msgstr "ダーク"
+
+#: ui/menubar.odin:71
+msgid "The built-in dark theme."
+msgstr "組み込みのダークテーマ。"
+
+#: ui/menubar.odin:72 ui/themefile.odin:74
+msgid "Light"
+msgstr "ライト"
+
+#: ui/menubar.odin:72
+msgid "The built-in light theme."
+msgstr "組み込みのライトテーマ。"
+
+#: ui/menubar.odin:75
+msgid "A theme file: colours and sizes over the dark or light theme."
+msgstr "テーマファイル: ダークまたはライトテーマに重ねる色とサイズ。"
+
+#: ui/menubar.odin:76
+msgid "File (theme.ini)"
+msgstr "ファイル (theme.ini)"
+
+#: ui/menubar.odin:85
+msgid "Load theme file..."
+msgstr "テーマファイルを読み込む..."
+
+#: ui/menubar.odin:85
+msgid "Use a theme file from anywhere (.ini)."
+msgstr "任意の場所のテーマファイルを使います (.ini)。"
+
+#: ui/menubar.odin:86
+msgid "Open themes folder"
+msgstr "テーマフォルダーを開く"
+
+#: ui/menubar.odin:86
+msgid "Opens the folder for your theme files, with an example to copy. Each .ini there shows in this menu."
+msgstr "自分のテーマファイル用のフォルダーを、コピー用の例付きで開きます。そこにある .ini はこのメニューに表示されます。"
+
+#: ui/menubar.odin:93
+msgid "English"
+msgstr ""
+
+#: ui/menubar.odin:95
+msgid "Add a language..."
+msgstr "言語を追加..."
+
+#: ui/menubar.odin:95
+msgid "Makes a new language file from the template and opens its folder."
+msgstr "テンプレートから新しい言語ファイルを作り、そのフォルダーを開きます。"
+
+#: ui/menubar.odin:132
+#, c-format
+msgid "Themes folder: %s. Each .ini there shows in the Theme menu; my_theme.ini is the Dark theme with every key, to copy and change."
+msgstr "テーマフォルダー: %s。そこにある .ini はテーマメニューに表示されます。my_theme.ini は全キー入りのダークテーマで、コピーして変更できます。"
+
+#: ui/menubar.odin:133
+msgid "Couldn't make the themes folder in the settings folder."
+msgstr "設定フォルダーにテーマフォルダーを作れませんでした。"
+
+#: ui/menubar.odin:138
+#, c-format
+msgid "A new language: %s is opened. Rename it to <code>.po (pt_BR.po...), fill in its name and translations; it then shows in this menu. docs/translating.md has the details."
+msgstr "新しい言語: %s を開きました。<code>.po (pt_BR.po...) に名前を変え、言語名と訳を入力すると、このメニューに表示されます。詳しくは docs/translating.md を参照してください。"
+
+#: ui/menubar.odin:139
+msgid "Couldn't make a language file in the settings folder."
+msgstr "設定フォルダーに言語ファイルを作れませんでした。"
+
+#: ui/menubar.odin:172 ui/menubar.odin:173
+#, c-format
+msgid "Language: %s"
+msgstr "言語: %s"
+
+#: ui/panel.odin:237 ui/panel.odin:250
+msgid "Click the number to type one."
+msgstr "数字をクリックして入力できます。"
+
+#: ui/panel.odin:407
+msgid "Off"
+msgstr "オフ"
+
+#: bitmap/tile_material.odin:29
+msgid "Albedo"
+msgstr "アルベド"
+
+#: bitmap/tile_material.odin:30
+msgid "Normal"
+msgstr "法線"
+
+#: bitmap/tile_material.odin:31
+msgid "Roughness"
+msgstr "粗さ"
+
+#: bitmap/tile_material.odin:32
+msgid "Metallic"
+msgstr "メタリック"
+
+#: bitmap/tile_material.odin:33
+msgid "Height"
+msgstr "高さ"
+
+#: bitmap/tile_material.odin:34
+msgid "AO"
+msgstr "AO"
+
+#: bitmap/tile_material.odin:35
+msgid "Other"
+msgstr "その他"

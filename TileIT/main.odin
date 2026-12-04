@@ -13,6 +13,7 @@ import rl "vendor:raylib"
 import rlgl "vendor:raylib/rlgl"
 import "aftermath:bitmap"
 import "aftermath:platform"
+import "aftermath:ui"
 
 main :: proc() {
 	args := os.args[1:]
@@ -370,8 +371,11 @@ selftest :: proc() -> int {
 }
 
 // ---------------------------------------------------------------------------
-// GUI: two panes, drop a texture (or a whole material set) in, "Tile it",
-// see the result tiled.
+// GUI: the settings panel on the left (on the right in a right-to-left
+// layout), the input and the tiled output side by side, the menu bar on
+// top and the status line below. Drop a texture (or a whole material set)
+// in, "Tile it", see the result tiled. Every control has a tooltip; the
+// look, the language and the layout come from Aftermath's ui, as in OzoneUV.
 
 // A GPU texture showing one image; the image itself lives elsewhere.
 Pane :: struct {
@@ -408,8 +412,8 @@ Job :: struct {
 
 App :: struct {
 	set:           [dynamic]bitmap.Material_Map, // inputs: albedo, normal, ...
-	results:       []bitmap.Float_Image,               // outputs, same order; nil until tiled
-	sel:           int,                   // which map the panes show
+	results:       []bitmap.Float_Image, // outputs, same order; nil until tiled
+	sel:           int, // which map the panes show
 	input, output: Pane,
 	params:        bitmap.Tile_Params,
 	last_params:   bitmap.Tile_Params,
@@ -417,19 +421,25 @@ App :: struct {
 	tile_input:    bool,
 	swap:          bool,
 	job:           ^Job,
-	rerun:         bool,     // params changed while a job was running
+	rerun:         bool, // params changed while a job was running
 	pending_drop:  []string, // files dropped while a job was running
 	status:        string,
 	info:          bitmap.Tile_Info, // crop/repeat decision of the last result
 	drag:          enum { None, Creating, Moving }, // selection on the input pane
-	drag_from:     [2]int,    // Creating: start corner; Moving: grab offset (image px)
-	seed_text:     i32,       // value shown in the seed box (applied when editing ends)
-	seed_editing:  bool,      // typing in the seed box: global shortcuts are off
+	drag_from:     [2]int, // Creating: start corner; Moving: grab offset (image px)
+	panel_scroll:  f32, // how far the settings panel is scrolled down
+	panel_h:       f32, // the panel's content height (last frame)
 }
 
+// The status line: translated (tr); the arguments as they are. A
+// translation may pick its arguments by number (%[0]d) and leave one out:
+// the note fmt adds for an unused argument is dropped then.
 set_status :: proc(app: ^App, format: string, args: ..any) {
 	delete(app.status)
-	app.status = fmt.aprintf(format, ..args)
+	f := tr(format)
+	s := fmt.tprintf(f, ..args)
+	if f != format do if i := strings.index(s, "%!(EXTRA"); i >= 0 do s = s[:i]
+	app.status = strings.clone(s)
 }
 
 clear_results :: proc(app: ^App) {
@@ -467,8 +477,8 @@ load_input :: proc(app: ^App, paths: []string) {
 	show_selected(app)
 
 	kinds := make([dynamic]string, context.temp_allocator)
-	for m in app.set do append(&kinds, bitmap.MAP_KIND_NAMES[m.kind])
-	extra := len(skipped) > 0 ? fmt.tprintf("  (skipped: %s)", strings.join(skipped[:], ", ", context.temp_allocator)) : ""
+	for m in app.set do append(&kinds, tr(bitmap.MAP_KIND_NAMES[m.kind]))
+	extra := len(skipped) > 0 ? fmt.tprintf("  (%s: %s)", tr("skipped"), strings.join(skipped[:], ", ", context.temp_allocator)) : ""
 	base, _, _ := bitmap.classify_name(app.set[0].path)
 	set_status(app, "%s  %dx%d  %s  seam score %.2f%s  -  press Tile it (or Space)",
 		base, app.set[0].img.w, app.set[0].img.h, strings.join(kinds[:], ", ", context.temp_allocator),
@@ -523,7 +533,7 @@ poll_job :: proc(app: ^App) {
 	src := app.set[app.sel].img
 	// The seed only matters when Synth actually rebuilt a seam; say which one
 	// it was then, so a result can be reproduced.
-	mode := job.params.mode == .Quick ? "Quick" : job.info.synth_ran ? fmt.tprintf("Synth seed %d", job.params.seed) : "Synth"
+	mode := job.params.mode == .Quick ? tr("Quick") : job.info.synth_ran ? fmt.tprintf(tr("Synth seed %d"), job.params.seed) : tr("Synth")
 	set_status(app, "%s %.1fs  %d map(s)  %s  seam %.2f -> %.2f  (Ctrl+S: save)",
 		mode, job.ms / 1000, len(app.set),
 		bitmap.describe_info(job.info, src.w, src.h), bitmap.seam_score(src), bitmap.seam_score(app.results[app.sel]))
@@ -534,12 +544,33 @@ poll_job :: proc(app: ^App) {
 OPEN_FILTER :: "Images (png, jpg, tga, bmp, psd, hdr)\x00*.png;*.jpg;*.jpeg;*.tga;*.bmp;*.psd;*.hdr\x00All files\x00*.*\x00"
 SAVE_FILTER :: "PNG image\x00*.png\x00"
 
+// File > Open: one texture, or several maps of one material.
+open_dialog :: proc(app: ^App) {
+	paths, ok := platform.open_files_dialog(rl.GetWindowHandle(), OPEN_FILTER, tr("Open texture(s) - several maps of one material can be picked together"))
+	if !ok {
+		if why := platform.dialog_unavailable(); why != "" do set_status(app, "%s", why)
+		return
+	}
+	if app.job != nil {
+		for p in app.pending_drop do delete(p)
+		delete(app.pending_drop)
+		app.pending_drop = paths[:]
+	} else {
+		load_input(app, paths[:])
+		for p in paths do delete(p)
+		delete(paths)
+	}
+}
+
 // Asks for a file name for the shown map; the other maps of the set are saved
 // into the same folder as <their name>_tiled.png.
 save_output_as :: proc(app: ^App) {
 	if app.results == nil do return
-	path, ok := platform.save_file_dialog(rl.GetWindowHandle(), bitmap.tiled_path(app.set[app.sel].path, context.temp_allocator), SAVE_FILTER, "png", "Save tiled texture - other maps of the set go next to it")
-	if !ok do return
+	path, ok := platform.save_file_dialog(rl.GetWindowHandle(), bitmap.tiled_path(app.set[app.sel].path, context.temp_allocator), SAVE_FILTER, "png", tr("Save tiled texture - other maps of the set go next to it"))
+	if !ok {
+		if why := platform.dialog_unavailable(); why != "" do set_status(app, "%s", why)
+		return
+	}
 	defer delete(path)
 	dir := filepath.dir(path)
 	saved, failed := 0, 0
@@ -568,43 +599,426 @@ save_output :: proc(app: ^App) {
 	else do set_status(app, "Saved %d, FAILED %d map(s) in %s", saved, failed, dir)
 }
 
-draw_pane :: proc(p: ^Pane, area: rl.Rectangle, tiles: int, hint: cstring) {
-	rl.DrawRectangleRec(area, PANEL)
-	rl.DrawRectangleLinesEx(area, 1, AMBER_DARK)
+// ---------------------------------------------------------------------------
+// Panes
+
+// The part of a pane below its title row, where the picture goes.
+pane_picture_area :: proc(area: rl.Rectangle) -> rl.Rectangle {
+	th := ui.SMALL_SIZE + 14
+	return {area.x, area.y + th, area.width, area.height - th}
+}
+
+// Where a picture of iw x ih pixels sits in a pane (fitted, 12 px margin).
+pane_fit :: proc(area: rl.Rectangle, iw, ih: f32) -> (dest: rl.Rectangle, scale: f32) {
+	a := pane_picture_area(area)
+	pad: f32 = 12
+	s := min((a.width - 2 * pad) / iw, (a.height - 2 * pad) / ih)
+	dw, dh := iw * s, ih * s
+	return {a.x + (a.width - dw) / 2, a.y + (a.height - dh) / 2, dw, dh}, s
+}
+
+// A pane: its title (and the map's file name), the picture tiled `tiles`
+// times per side, or a hint when empty. Its tooltip covers the whole pane.
+draw_pane :: proc(p: ^Pane, area: rl.Rectangle, tiles: int, title, name, hint, tip: string) {
+	rl.DrawRectangleRec(area, ui.PANEL)
+	rl.DrawRectangleLinesEx(area, 1, ui.ACCENT_DARK)
+	t := tr(title)
+	ty := area.y + 8
+	if ui.ui_rtl {
+		tw := text_width(t, ui.SMALL_SIZE)
+		draw_text(t, area.x + area.width - 10 - tw, ty, ui.SMALL_SIZE, ui.ACCENT_MID)
+		if name != "" do draw_text(name, area.x + area.width - 10 - tw - 24 - text_width(name, ui.SMALL_SIZE), ty, ui.SMALL_SIZE, ui.ACCENT_DIM)
+	} else {
+		draw_text(t, area.x + 10, ty, ui.SMALL_SIZE, ui.ACCENT_MID)
+		if name != "" do draw_text(name, area.x + 10 + text_width(t, ui.SMALL_SIZE) + 24, ty, ui.SMALL_SIZE, ui.ACCENT_DIM)
+	}
+	if !ui.ui_mouse_blocked do ui_tip(area, tip)
 	if !p.loaded {
-		draw_text_centred(string(hint), area.x + area.width / 2, area.y + area.height / 2, 20, AMBER_MID)
+		if hint != "" {
+			a := pane_picture_area(area)
+			lines := ui.wrap_text(tr(hint), a.width - 40, 20)
+			y := a.y + a.height / 2 - f32(len(lines)) * 13
+			for l in lines { draw_text_centred(l, a.x + a.width / 2, y, 20, ui.ACCENT_MID); y += 26 }
+		}
 		return
 	}
 	iw, ih := f32(p.w * tiles), f32(p.h * tiles)
-	pad: f32 = 12
-	s := min((area.width - 2 * pad) / iw, (area.height - 2 * pad) / ih)
-	dw, dh := iw * s, ih * s
-	dest := rl.Rectangle{area.x + (area.width - dw) / 2, area.y + (area.height - dh) / 2, dw, dh}
+	dest, _ := pane_fit(area, iw, ih)
 	rl.DrawTexturePro(p.tex, {0, 0, iw, ih}, dest, {}, 0, rl.WHITE)
 }
 
+INPUT_TIP :: "The texture as loaded. Drag on it to choose the part to use (Shift: a square), drag the selection to move it, right-click or Esc clears it. The thin outline is the trusted centre; a white one shows what the last result used."
+OUTPUT_TIP :: "The result, repeated as often as Preview says, so you can check the seams. Save it with Ctrl+S."
+
+// The selection on the input pane: drag to draw, drag inside to move,
+// right-click clears; then its overlays.
+input_selection :: proc(app: ^App, in_rect: rl.Rectangle) {
+	iw, ih := f32(app.input.w), f32(app.input.h)
+	img_rect, sc := pane_fit(in_rect, iw, ih)
+	ox, oy := img_rect.x, img_rect.y
+	to_screen :: proc(r: [4]int, ox, oy, sc: f32) -> rl.Rectangle {
+		return {ox + f32(r[0]) * sc, oy + f32(r[1]) * sc, f32(r[2]) * sc, f32(r[3]) * sc}
+	}
+
+	mouse := rl.GetMousePosition()
+	mx := clamp(int((mouse.x - ox) / sc), 0, app.input.w)
+	my := clamp(int((mouse.y - oy) / sc), 0, app.input.h)
+	has_sel := app.params.region[2] > 0
+	sel_screen := to_screen(app.params.region, ox, oy, sc)
+	over_img := !ui.ui_mouse_blocked && rl.CheckCollisionPointRec(mouse, img_rect)
+	over_sel := has_sel && over_img && rl.CheckCollisionPointRec(mouse, sel_screen)
+	if rl.IsMouseButtonPressed(.LEFT) && over_img {
+		if over_sel {
+			app.drag = .Moving
+			app.drag_from = {mx - app.params.region[0], my - app.params.region[1]}
+		} else {
+			app.drag = .Creating
+			app.drag_from = {mx, my}
+		}
+	}
+	if app.drag != .None && rl.IsMouseButtonDown(.LEFT) {
+		switch app.drag {
+		case .Creating:
+			x0, y0 := min(app.drag_from.x, mx), min(app.drag_from.y, my)
+			w_, h_ := abs(mx - app.drag_from.x), abs(my - app.drag_from.y)
+			if rl.IsKeyDown(.LEFT_SHIFT) || rl.IsKeyDown(.RIGHT_SHIFT) {
+				// Square, growing from the start corner.
+				s := max(w_, h_)
+				w_, h_ = s, s
+				x0 = mx < app.drag_from.x ? app.drag_from.x - s : app.drag_from.x
+				y0 = my < app.drag_from.y ? app.drag_from.y - s : app.drag_from.y
+				x0, y0 = clamp(x0, 0, app.input.w), clamp(y0, 0, app.input.h)
+				w_, h_ = min(w_, app.input.w - x0), min(h_, app.input.h - y0)
+			}
+			app.params.region = {x0, y0, w_, h_}
+		case .Moving:
+			r := app.params.region
+			r[0] = clamp(mx - app.drag_from.x, 0, app.input.w - r[2])
+			r[1] = clamp(my - app.drag_from.y, 0, app.input.h - r[3])
+			app.params.region = r
+		case .None:
+		}
+	}
+	if app.drag != .None && rl.IsMouseButtonReleased(.LEFT) {
+		// A plain click (no real drag) outside the selection clears it.
+		if app.drag == .Creating && (app.params.region[2] < 16 || app.params.region[3] < 16) {
+			app.params.region = {}
+		}
+		app.drag = .None
+	}
+	if over_img && rl.IsMouseButtonPressed(.RIGHT) do app.params.region = {}
+	if !ui.ui_typing() && rl.IsKeyPressed(.ESCAPE) && app.params.region[2] > 0 do app.params.region = {}
+	if !ui.ui_mouse_blocked do rl.SetMouseCursor(app.drag == .Moving || (app.drag == .None && over_sel) ? .RESIZE_ALL : over_img ? .CROSSHAIR : .DEFAULT)
+
+	// Overlays.
+	has_sel = app.params.region[2] > 0
+	used := has_sel ? app.params.region : [4]int{0, 0, app.input.w, app.input.h}
+	if has_sel {
+		// Dim everything outside the selection.
+		s := to_screen(used, ox, oy, sc)
+		dim := rl.Color{0, 0, 0, 165}
+		rl.DrawRectangleRec({img_rect.x, img_rect.y, img_rect.width, s.y - img_rect.y}, dim)
+		rl.DrawRectangleRec({img_rect.x, s.y + s.height, img_rect.width, img_rect.y + img_rect.height - s.y - s.height}, dim)
+		rl.DrawRectangleRec({img_rect.x, s.y, s.x - img_rect.x, s.height}, dim)
+		rl.DrawRectangleRec({s.x + s.width, s.y, img_rect.x + img_rect.width - s.x - s.width, s.height}, dim)
+		rl.DrawRectangleLinesEx(s, 2, ui.ACCENT) // your selection
+	}
+	// Trusted centre of the used part: thin outline.
+	cw, ch := f32(used[2]) * app.params.center, f32(used[3]) * app.params.center
+	cx0 := f32(used[0]) + (f32(used[2]) - cw) / 2
+	cy0 := f32(used[1]) + (f32(used[3]) - ch) / 2
+	rl.DrawRectangleLinesEx({ox + cx0 * sc, oy + cy0 * sc, cw * sc, ch * sc}, 1, ui.ACCENT_DIM)
+	// Region the last result was made from (selection + whole repeats).
+	if app.results != nil && (app.info.crop_w != app.input.w || app.info.crop_h != app.input.h) {
+		r := [4]int{app.info.crop_x, app.info.crop_y, app.info.crop_w, app.info.crop_h}
+		rl.DrawRectangleLinesEx(to_screen(r, ox, oy, sc), 2, ui.WHITE) // what was actually used
+	}
+}
+
+// ---------------------------------------------------------------------------
+// The settings panel
+
+MODE_LABELS := []string{"Quick", "Synth"}
+MODE_TIPS := []string{
+	"Quick: smooth the seams only. Fast; good for noise-like textures (sand, gravel, concrete).",
+	"Synth: also rebuild the structure across the seams from patches of the texture. Slower; for bricks, planks, stones.",
+}
+CROP_LABELS := []string{"Full", "1K", "2K", "4K"}
+CROP_TIPS := []string{
+	"Use the whole image.",
+	"Use a centred 1024 x 1024 part (drag it on the input to move it).",
+	"Use a centred 2048 x 2048 part (drag it on the input to move it).",
+	"Use a centred 4096 x 4096 part (drag it on the input to move it).",
+}
+FIT_LABELS := []string{"Crop", "Stretch"}
+FIT_TIPS := []string{
+	"Fit to whole repeats by cutting the tile down.",
+	"Fit to whole repeats by rescaling the tile slightly (keeps the whole selection).",
+}
+SIZE_LABELS := []string{"Fitted", "Input", "1K", "2K", "4K"}
+SIZE_TIPS := []string{
+	"The size the fit gave (whole repeats, straightened).",
+	"The size of the selection, or of the whole photo.",
+	"1024 x 1024 pixels.",
+	"2048 x 2048 pixels.",
+	"4096 x 4096 pixels.",
+}
+
+// Every setting, with a tooltip each. Returns the content's height.
+settings_panel :: proc(app: ^App, x, y, w: f32) -> f32 {
+	p := panel_begin(x, y, w)
+	has_input := len(app.set) > 0
+	synth := app.params.mode == .Synth
+	ui.ui_why = ""
+
+	panel_section(&p, "FILE")
+	if panel_button(&p, "Tile it", "Make the texture tileable with the settings below (Space). Changing a setting afterwards runs it again by itself.", has_input) do start_job(app)
+	if panel_button(&p, "Open...", "Open a texture, or several maps of one material at once (Ctrl+O). Dropping files into the window works too.") do open_dialog(app)
+	if panel_button(&p, len(app.set) > 1 ? "Save all" : "Save", "Save next to the input as <name>_tiled.png (Ctrl+S); for a material set, every map.", app.results != nil) do save_output(app)
+	if panel_button(&p, "Save as...", "Choose where to save the shown map; the set's other maps go next to it.", app.results != nil) do save_output_as(app)
+
+	panel_section(&p, "TILING")
+	METHOD_TIP :: "How the seams are made to disappear."
+	panel_field(&p, "Method", METHOD_TIP)
+	mode := i32(app.params.mode)
+	panel_choice(&p, MODE_LABELS, &mode, MODE_TIPS)
+	app.params.mode = bitmap.Mode(mode)
+	synth = app.params.mode == .Synth
+	ui.ui_why = "Synth only"
+	BAND_TIP :: "Synth: how wide the rebuilt band along each seam is, as a share of the short side."
+	panel_field(&p, "Band", BAND_TIP, synth)
+	panel_slider(&p, &app.params.band, 0.02, 0.2, fmt.tprintf("%.2f", app.params.band), BAND_TIP, synth, step = 0.01)
+	SEED_TIP :: "Synth: which random patches fill the seams. The same seed gives the same result; type one to get a result back."
+	panel_field(&p, "Seed", SEED_TIP, synth)
+	seed := f32(min(app.params.seed, 9_999_999))
+	panel_number(&p, &seed, 0, 9_999_999, fmt.tprintf("%d", app.params.seed), SEED_TIP, synth, "00000000", 1)
+	if u32(seed) != min(app.params.seed, 9_999_999) do app.params.seed = u32(seed)
+	if panel_button(&p, "New seed", "Synth: try another random fill.", synth) do app.params.seed += 1
+	ui.ui_why = ""
+
+	panel_section(&p, "FIT")
+	CROP_TIP :: "Which part of the photo is used. Drag on the input to choose any part."
+	panel_field(&p, "Crop", CROP_TIP, has_input)
+	{
+		// Presets make a centred square selection of that size (which can
+		// then be dragged around); Full clears the selection.
+		sizes := [4]int{0, 1024, 2048, 4096}
+		current: i32 = -1
+		reg := app.params.region
+		if reg[2] == 0 do current = 0
+		else if has_input {
+			img := app.set[0].img
+			for s, i in sizes[1:] do if reg[2] == min(s, img.w) && reg[3] == min(s, img.h) do current = i32(i + 1)
+		}
+		picked := current
+		if panel_choice(&p, CROP_LABELS, &picked, CROP_TIPS, has_input) && has_input {
+			img := app.set[0].img
+			if picked == 0 do app.params.region = {}
+			else {
+				s := sizes[picked]
+				cw, ch := min(s, img.w), min(s, img.h)
+				app.params.region = {(img.w - cw) / 2, (img.h - ch) / 2, cw, ch}
+			}
+		}
+	}
+	REPEAT_TIP :: "Find a regular repeat (bricks, tiles, planks) and fit the tile to whole repeats, so the pattern runs on across the seams."
+	panel_field(&p, "Repeat", REPEAT_TIP)
+	panel_check(&p, "Fit to repeat", &app.params.fit_repeat, REPEAT_TIP)
+	{
+		ui.ui_why = "Fit to repeat is off"
+		fit := i32(app.params.stretch ? 1 : 0)
+		panel_choice(&p, FIT_LABELS, &fit, FIT_TIPS, app.params.fit_repeat)
+		app.params.stretch = fit == 1
+		ui.ui_why = ""
+	}
+	TILT_TIP :: "Rotate out a slight tilt (0.3 to 15 degrees) before tiling, so rows and joints run straight."
+	panel_field(&p, "Tilt", TILT_TIP)
+	panel_check(&p, "Straighten", &app.params.straighten, TILT_TIP)
+	CENTRE_TIP :: "The middle part of the selection that is trusted: the repeat is measured there, and Synth copies only from there (the thin outline on the input)."
+	panel_field(&p, "Trusted centre", CENTRE_TIP)
+	panel_slider(&p, &app.params.center, 0.4, 1, fmt.tprintf("%d%%", int(app.params.center * 100 + 0.5)), CENTRE_TIP, widest = "100%", step = 0.05, scale = 100)
+
+	panel_section(&p, "TONE")
+	FLATTEN_TIP :: "Even out the lighting: a vignette or a soft shadow would otherwise repeat visibly in every tile."
+	panel_field(&p, "Flatten", FLATTEN_TIP)
+	panel_slider(&p, &app.params.flatten, 0, 1, fmt.tprintf("%.2f", app.params.flatten), FLATTEN_TIP, step = 0.01)
+	EVEN_TIP :: "Even out local contrast, so busy and calm areas look alike across the tile."
+	panel_field(&p, "Even contrast", EVEN_TIP)
+	panel_slider(&p, &app.params.even, 0, 1, fmt.tprintf("%.2f", app.params.even), EVEN_TIP, step = 0.01)
+	SCALE_TIP :: "How large the areas are that Flatten and Even contrast look at, as a share of the short side."
+	panel_field(&p, "Scale", SCALE_TIP)
+	panel_slider(&p, &app.params.flatten_scale, 0.02, 0.5, fmt.tprintf("%.2f", app.params.flatten_scale), SCALE_TIP, step = 0.01)
+
+	panel_section(&p, "OUTPUT")
+	SIZE_TIP :: "The size of the saved tile."
+	panel_field(&p, "Size", SIZE_TIP)
+	size := i32(app.params.out_size)
+	panel_choice(&p, SIZE_LABELS, &size, SIZE_TIPS)
+	app.params.out_size = bitmap.Out_Size(size)
+
+	panel_section(&p, "VIEW")
+	PREVIEW_TIP :: "How many copies of the result are shown per side, to check the seams."
+	panel_field(&p, "Preview", PREVIEW_TIP)
+	n := int(app.tiles)
+	panel_slider(&p, &app.tiles, 1, 6, fmt.tprintf("%dx%d", n, n), PREVIEW_TIP, widest = "6x6", step = 1)
+	SHOW_TIP :: "How the two panes show the pictures."
+	panel_field(&p, "Show", SHOW_TIP)
+	panel_check(&p, "Tile input too", &app.tile_input, "Show the input repeated the same way, to compare it with the result.")
+	panel_check(&p, "Swap sides", &app.swap, "Show the result first and the input second.")
+	if len(app.set) > 1 {
+		MAP_TIP :: "Which map of the material set the panes show (Tab, or the keys 1 to 9)."
+		panel_field(&p, "Map", MAP_TIP)
+		names := make([dynamic]string, context.temp_allocator)
+		tips := make([dynamic]string, context.temp_allocator)
+		for m in app.set { append(&names, bitmap.MAP_KIND_NAMES[m.kind]); append(&tips, MAP_TIP) }
+		sel := i32(app.sel)
+		if panel_choice(&p, names[:], &sel, tips[:]) { app.sel = int(sel); show_selected(app) }
+	}
+
+	if app.params.region[2] > 0 {
+		panel_note(&p, fmt.tprintf(tr("Selection %d x %d at %d, %d (right-click on the input clears it)"),
+			app.params.region[2], app.params.region[3], app.params.region[0], app.params.region[1]))
+	} else if app.input.loaded {
+		panel_note(&p, "Drag on the input to use only part of it.")
+	}
+	return panel_end(&p) - y
+}
+
+// ---------------------------------------------------------------------------
+// The menu bar
+
+@(private = "file")
+Menu_Action :: enum { None, Tile, Open, Save, Save_As, Quit, Swap }
+
+menu_quit: bool // File > Quit was chosen
+
+@(private = "file")
+item :: proc(label: string, action: Menu_Action, enabled := true, shortcut := "", tip := "") -> ui.Menu_Item {
+	return {label = label, action = int(action), enabled = enabled, shortcut = shortcut, tip = tip}
+}
+
+@(private = "file")
+menus :: proc(app: ^App) -> []ui.Menu {
+	file := make([dynamic]ui.Menu_Item, context.temp_allocator)
+	append(&file,
+		item("Open...", .Open, shortcut = "Ctrl+O", tip = "Open a texture, or several maps of one material at once."),
+		item("Tile it", .Tile, len(app.set) > 0, shortcut = "Space", tip = "Make the texture tileable with the panel's settings."),
+		item(len(app.set) > 1 ? "Save all" : "Save", .Save, app.results != nil, shortcut = "Ctrl+S", tip = "Save next to the input as <name>_tiled.png (every map of a set)."),
+		item("Save as...", .Save_As, app.results != nil, tip = "Choose where to save the shown map; the set's other maps go next to it."),
+		ui.Menu_Item{separator = true},
+		item("Quit", .Quit))
+	themes := make([dynamic]ui.Menu_Item, context.temp_allocator)
+	ui.theme_menu_items(&themes)
+	languages := make([dynamic]ui.Menu_Item, context.temp_allocator)
+	ui.language_menu_items(&languages)
+	layout := make([dynamic]ui.Menu_Item, context.temp_allocator)
+	ui.mirror_menu_items(&layout)
+	swap := item("Swap input and output", .Swap, tip = "Show the result first and the input second.")
+	swap.check, swap.checked = true, app.swap
+	append(&layout, ui.Menu_Item{separator = true}, swap)
+	out := make([]ui.Menu, 4, context.temp_allocator)
+	out[0] = {title = "File", items = file[:]}
+	out[1] = {title = "Theme", items = themes[:], opened = ui.theme_scan} // theme files added meanwhile show up
+	out[2] = {title = "Language", items = languages[:], opened = ui.lang_scan} // and language files
+	out[3] = {title = "Layout", items = layout[:]}
+	return out
+}
+
+// Start of a frame: opens / closes menus and runs the chosen item. busy:
+// a menu was open or opened this frame (the keyboard shortcuts wait).
+menu_frame :: proc(app: ^App) -> (busy: bool) {
+	chosen: ui.Menu_Item
+	picked: bool
+	chosen, picked, busy = ui.menu_frame(menus(app))
+	if !picked do return
+	if chosen.action < 0 {
+		r := ui.menu_shared_action(chosen)
+		if r.status != "" do set_status(app, r.status, r.arg)
+		return
+	}
+	switch Menu_Action(chosen.action) {
+	case .None:
+	case .Tile: start_job(app)
+	case .Open: open_dialog(app)
+	case .Save: save_output(app)
+	case .Save_As: save_output_as(app)
+	case .Quit: menu_quit = true
+	case .Swap: app.swap = !app.swap
+	}
+	return
+}
+
+menu_draw :: proc(app: ^App) { ui.menu_draw(menus(app)) }
+
+// ---------------------------------------------------------------------------
+
+// The theme and the language at start: the stored ones (or the theme file
+// if there is one). Autotests: Dark and English, or TILEIT_THEME=light|file
+// and TILEIT_LANG=<code>. Returns what was wrong ("" if nothing).
+gui_theme_start :: proc(autotest: bool, prefs: Gui_Prefs) -> string {
+	choice := ui.Theme_Choice.Dark
+	lang := prefs.language
+	if autotest {
+		switch os.get_env("TILEIT_THEME", context.temp_allocator) {
+		case "light": choice = .Light
+		case "file": choice = .File
+		}
+		lang = os.get_env("TILEIT_LANG", context.temp_allocator)
+	} else {
+		if prefs.theme_file != "" do ui.theme_path = strings.clone(prefs.theme_file)
+		choice = ui.theme_startup_choice(prefs.theme)
+	}
+	// The language first: the theme's font is loaded with its letters.
+	ui.lang_scan()
+	lang_problem := ui.lang_set(lang)
+	problems := ui.theme_choose(choice)
+	if lang_problem != "" do return problems == "" ? lang_problem : strings.concatenate({problems, "; ", lang_problem}, context.temp_allocator)
+	return problems
+}
+
 gui :: proc(initial_file := "", autotest_out := "") {
+	autotest := autotest_out != ""
+	prefs, _ := gui_prefs_load()
+	if autotest do prefs = {} // autotests: the same pictures whatever was stored
 	rl.SetConfigFlags({.WINDOW_RESIZABLE, .VSYNC_HINT})
-	rl.InitWindow(1440, 900, "tileit")
+	ww, wh: i32 = 1440, 900
+	if prefs.window.x >= 640 && prefs.window.y >= 480 do ww, wh = i32(prefs.window.x), i32(prefs.window.y)
+	rl.InitWindow(ww, wh, "TileIT")
 	defer rl.CloseWindow()
 	rl.SetTargetFPS(60)
+	// Autotests: the real pointer, wherever it is, hovers nothing in the pictures.
+	if autotest_out != "" do rl.SetMouseOffset(-1_000_000, -1_000_000)
 	rl.SetExitKey(.KEY_NULL) // Esc clears the selection instead of quitting
-	theme_apply()
-	defer theme_unload()
+	theme_problems := strings.clone(gui_theme_start(autotest, prefs))
+	defer delete(theme_problems)
+	defer ui.theme_unload()
 
 	app := App{params = bitmap.DEFAULT_PARAMS, tiles = 3}
+	if prefs.tiles >= 1 && prefs.tiles <= 6 do app.tiles = prefs.tiles
+	app.swap = prefs.swap == 2
+	app.tile_input = prefs.tile_input == 2
+	if prefs.mirror >= 1 && prefs.mirror <= 3 do ui.mirror_mode = ui.Mirror_Mode(prefs.mirror - 1)
 	set_status(&app, "Drop a texture, or several maps of one material, into the window")
+	if theme_problems != "" do set_status(&app, "Theme: %s", theme_problems)
 	defer if app.job != nil do thread.join(app.job.thread) // let a running job finish before exit
+	defer if !autotest do gui_prefs_save({
+		window = {f32(rl.GetScreenWidth()), f32(rl.GetScreenHeight())},
+		theme = f32(ui.theme_choice) + 1, language = ui.lang_code, theme_file = ui.theme_path,
+		mirror = f32(ui.mirror_mode) + 1, tiles = app.tiles, swap = app.swap ? 2 : 1, tile_input = app.tile_input ? 2 : 1,
+	})
 	if initial_file != "" do load_input(&app, {initial_file})
 
 	// Autotest: start a job, capture mid-run, capture the result, switch to
-	// the second map and capture again, quit.
-	autotest := autotest_out != ""
+	// the second map and capture again, quit. Before the start, TILEIT_MENU=i
+	// opens menu i (0 File, 1 Theme, 2 Language, 3 Layout), TILEIT_TIPAT="x y"
+	// shows the tooltips as if the mouse rested there, TILEIT_MIRROR=on|off
+	// sets the layout's direction and TILEIT_WINDOW="w h" the window's size.
 	autotest_stem := strings.trim_suffix(autotest_out, ".png")
 	frame, phase := 0, 0
 
 	for !rl.WindowShouldClose() {
 		free_all(context.temp_allocator)
+		ui.ui_mirror_update()
 		poll_job(&app)
 
 		shot: cstring
@@ -612,6 +1026,23 @@ gui :: proc(initial_file := "", autotest_out := "") {
 		if autotest {
 			frame += 1
 			switch {
+			case phase == 0 && frame == 2:
+				if mo := os.get_env("TILEIT_MENU", context.temp_allocator); mo != "" { v, _ := strconv.parse_int(mo); ui.menu_show(v) }
+				ui.tip_mouse_at = [2]f32{-1e6, -1e6} // no tooltip from wherever the real mouse is
+				if at := os.get_env("TILEIT_TIPAT", context.temp_allocator); at != "" {
+					v: [2]f32
+					for s, i in strings.fields(at, context.temp_allocator) do if i < 2 { x, _ := strconv.parse_f32(s); v[i] = x }
+					ui.tip_mouse_at = v
+				}
+				switch os.get_env("TILEIT_MIRROR", context.temp_allocator) {
+				case "on": ui.mirror_mode = .On
+				case "off": ui.mirror_mode = .Off
+				}
+				if ws := os.get_env("TILEIT_WINDOW", context.temp_allocator); ws != "" {
+					v: [2]f32
+					for s, i in strings.fields(ws, context.temp_allocator) do if i < 2 { x, _ := strconv.parse_f32(s); v[i] = x }
+					rl.SetWindowSize(i32(v[0]), i32(v[1]))
+				}
 			case phase == 0 && frame == 3 && len(app.set) > 0:
 				// Exercise the selection path: an off-centre selection.
 				img := app.set[0].img
@@ -621,18 +1052,24 @@ gui :: proc(initial_file := "", autotest_out := "") {
 			case phase == 1 && app.job != nil && sync.atomic_load(&bitmap.synth_progress) > 0.2:
 				shot = fmt.ctprintf("%s_running.png", autotest_stem); phase = 2
 			case phase >= 1 && phase <= 2 && app.job == nil && app.results != nil:
+				phase = 3; frame = 0
+			case phase == 3 && frame >= 40:
+				// The result, after a pause long enough for a tooltip to show.
 				shot = strings.clone_to_cstring(autotest_out, context.temp_allocator)
-				phase = 3
+				phase = 4
 				if len(app.set) < 2 do quit = true
-			case phase == 3:
-				app.sel = (app.sel + 1) % len(app.set); show_selected(&app); phase = 4
+			case phase == 4:
+				app.sel = (app.sel + 1) % len(app.set); show_selected(&app); phase = 5
 				// Also show disabled controls in the second capture.
 				app.params.mode = .Quick
 				app.params.fit_repeat = false
-			case phase == 4:
+			case phase == 5:
 				shot = fmt.ctprintf("%s_map2.png", autotest_stem); quit = true
 			}
 		}
+
+		menu_busy := menu_frame(&app)
+		if menu_quit do break
 
 		if rl.IsFileDropped() {
 			files := rl.LoadDroppedFiles()
@@ -653,12 +1090,13 @@ gui :: proc(initial_file := "", autotest_out := "") {
 			rl.UnloadDroppedFiles(files)
 		}
 
-		// Keyboard shortcuts - not while typing in the seed box, where digits,
-		// Enter and Esc belong to the box.
-		keys := !app.seed_editing
+		// Keyboard shortcuts - not while a menu is open or a number is typed
+		// into a box, where digits, Enter and Esc belong to the box.
+		keys := !menu_busy && !ui.ui_typing()
 		ctrl := rl.IsKeyDown(.LEFT_CONTROL) || rl.IsKeyDown(.RIGHT_CONTROL)
 		if keys && (rl.IsKeyPressed(.SPACE) || rl.IsKeyPressed(.ENTER)) do start_job(&app)
 		if keys && ctrl && rl.IsKeyPressed(.S) do save_output(&app)
+		if keys && ctrl && rl.IsKeyPressed(.O) do open_dialog(&app)
 		// Tab / number keys switch the map shown.
 		if keys && len(app.set) > 1 {
 			if rl.IsKeyPressed(.TAB) { app.sel = (app.sel + 1) % len(app.set); show_selected(&app) }
@@ -668,235 +1106,68 @@ gui :: proc(initial_file := "", autotest_out := "") {
 		}
 
 		// Re-run automatically once a control is released.
-		if app.results != nil && app.job == nil && app.params != app.last_params && !rl.IsMouseButtonDown(.LEFT) do start_job(&app)
+		if app.results != nil && app.job == nil && app.params != app.last_params && !rl.IsMouseButtonDown(.LEFT) && !ui.ui_typing() do start_job(&app)
 
 		sw, sh := f32(rl.GetScreenWidth()), f32(rl.GetScreenHeight())
-		bar: f32 = 12 + 4 * (ROW_H + 8) + 6
+		top := ui.menu_bar_h() + 10
 		foot: f32 = 34
+		panel_w := clamp(theme.panel_width, 300, sw * 0.5)
+		panel_area := ui.window_mirror({12, top, panel_w, sh - top - foot - 8})
+		views := ui.window_mirror({12 + panel_w + 18, top, sw - panel_w - 42, sh - top - foot - 8})
 
 		rl.BeginDrawing()
-		rl.ClearBackground(BLACK)
+		rl.ClearBackground(ui.BLACK)
 
-		// FILE: files and algorithm.
-		r := row_start(12, "FILE")
-		if row_button(&r, "Tile it", len(app.set) > 0) do start_job(&app)
-		if row_button(&r, "Open...") {
-			if paths, ok := platform.open_files_dialog(rl.GetWindowHandle(), OPEN_FILTER, "Open texture(s) - several maps of one material can be picked together"); ok {
-				if app.job != nil {
-					for p in app.pending_drop do delete(p)
-					delete(app.pending_drop)
-					app.pending_drop = paths[:]
-				} else {
-					load_input(&app, paths[:])
-					for p in paths do delete(p)
-					delete(paths)
-				}
-			}
-		}
-		if row_button(&r, len(app.set) > 1 ? "Save all" : "Save", app.results != nil) do save_output(&app)
-		if row_button(&r, "Save as...", app.results != nil) do save_output_as(&app)
-		row_space(&r, 24)
-		mode := i32(app.params.mode)
-		row_choice(&r, {"Quick", "Synth"}, &mode)
-		app.params.mode = bitmap.Mode(mode)
-		synth := app.params.mode == .Synth
-		row_slider(&r, "Band", fmt.tprintf("%.2f", app.params.band), &app.params.band, 0.02, 0.2, 120, synth)
-		// Seed: shows the current one; type your own and press Enter.
-		if !app.seed_editing do app.seed_text = i32(app.params.seed)
-		if row_value(&r, "Seed", &app.seed_text, 0, 99_999_999, &app.seed_editing, 120, synth) {
-			app.params.seed = u32(max(app.seed_text, 0))
-		}
-		if row_button(&r, "New seed", synth && !app.seed_editing) do app.params.seed += 1
-
-		// VIEW: preview options and the map switcher.
-		r = row_start(12 + (ROW_H + 8), "VIEW")
-		row_slider(&r, "Preview", fmt.tprintf("%dx%d", int(app.tiles), int(app.tiles)), &app.tiles, 1, 6, 120)
-		app.tiles = math.round(app.tiles)
-		row_check(&r, "Swap sides", &app.swap)
-		row_check(&r, "Tile input too", &app.tile_input)
-		row_space(&r, 14)
-		row_label(&r, "Output", AMBER)
-		{
-			size := i32(app.params.out_size)
-			row_choice(&r, {"Fitted", "Input", "1K", "2K", "4K"}, &size)
-			app.params.out_size = bitmap.Out_Size(size)
-		}
-		if len(app.set) > 1 {
-			row_space(&r, 14)
-			names := make([dynamic]string, context.temp_allocator)
-			for m in app.set do append(&names, bitmap.MAP_KIND_NAMES[m.kind])
-			sel := i32(app.sel)
-			if row_choice(&r, names[:], &sel) { app.sel = int(sel); show_selected(&app) }
-		}
-
-		// FIT: what part of the photo is used, and how it is fitted.
-		r = row_start(12 + 2 * (ROW_H + 8), "FIT")
-		{
-			// Presets make a centred square selection of that size (which can
-			// then be dragged around); Full clears the selection.
-			sizes := [4]int{0, 1024, 2048, 4096}
-			current: i32 = -1
-			reg := app.params.region
-			if reg[2] == 0 do current = 0
-			else if len(app.set) > 0 {
-				img := app.set[0].img
-				for s, i in sizes[1:] do if reg[2] == min(s, img.w) && reg[3] == min(s, img.h) do current = i32(i + 1)
-			}
-			picked := current
-			row_label(&r, "Crop")
-			if row_choice(&r, {"Full", "1K", "2K", "4K"}, &picked, len(app.set) > 0) {
-				img := app.set[0].img
-				if picked == 0 do app.params.region = {}
-				else {
-					s := sizes[picked]
-					cw, ch := min(s, img.w), min(s, img.h)
-					app.params.region = {(img.w - cw) / 2, (img.h - ch) / 2, cw, ch}
-				}
-			}
-		}
-		row_space(&r, 10)
-		row_check(&r, "Fit to repeat", &app.params.fit_repeat)
-		{
-			fit := i32(app.params.stretch ? 1 : 0)
-			row_choice(&r, {"Crop", "Stretch"}, &fit, app.params.fit_repeat)
-			app.params.stretch = fit == 1
-		}
-		row_space(&r, 10)
-		row_check(&r, "Straighten", &app.params.straighten)
-		row_slider(&r, "Trusted centre", fmt.tprintf("%d%%", int(app.params.center * 100 + 0.5)), &app.params.center, 0.4, 1, 120)
-		app.params.center = math.round(app.params.center * 20) / 20 // 5% steps
-
-		// TONE: colour evening, and the selection readout.
-		r = row_start(12 + 3 * (ROW_H + 8), "TONE")
-		row_slider(&r, "Flatten", fmt.tprintf("%.2f", app.params.flatten), &app.params.flatten, 0, 1, 120)
-		row_slider(&r, "Even contrast", fmt.tprintf("%.2f", app.params.even), &app.params.even, 0, 1, 120)
-		row_slider(&r, "Scale", fmt.tprintf("%.2f", app.params.flatten_scale), &app.params.flatten_scale, 0.02, 0.5, 120)
-		row_space(&r, 10)
-		if app.params.region[2] > 0 {
-			row_label(&r, fmt.tprintf("Selection %d x %d at %d,%d   right-click clears",
-				app.params.region[2], app.params.region[3], app.params.region[0], app.params.region[1]))
-		} else if app.input.loaded {
-			row_label(&r, "Drag on the input to select a part")
-		}
-		// Separator between toolbar and panes.
-		rl.DrawRectangleRec({12, bar - 8, sw - 24, 1}, AMBER_DARK)
-
-		// Panes
-		half := (sw - 36) / 2
-		left := rl.Rectangle{12, bar, half, sh - bar - foot - 8}
-		right := rl.Rectangle{24 + half, bar, half, sh - bar - foot - 8}
-		in_rect, out_rect := left, right
-		if app.swap do in_rect, out_rect = right, left
-		draw_pane(&app.input, in_rect, app.tile_input ? int(app.tiles) : 1, "Drop a texture or material set here")
-		if app.input.loaded && !app.tile_input {
-			// Where the image sits in its pane (same fit as draw_pane).
-			iw, ih := f32(app.input.w), f32(app.input.h)
-			sc := min((in_rect.width - 24) / iw, (in_rect.height - 24) / ih)
-			ox := in_rect.x + (in_rect.width - iw * sc) / 2
-			oy := in_rect.y + (in_rect.height - ih * sc) / 2
-			img_rect := rl.Rectangle{ox, oy, iw * sc, ih * sc}
-			to_screen :: proc(r: [4]int, ox, oy, sc: f32) -> rl.Rectangle {
-				return {ox + f32(r[0]) * sc, oy + f32(r[1]) * sc, f32(r[2]) * sc, f32(r[3]) * sc}
-			}
-
-			// --- Selection: drag to draw, drag inside to move, right-click clears.
-			mouse := rl.GetMousePosition()
-			mx := clamp(int((mouse.x - ox) / sc), 0, app.input.w)
-			my := clamp(int((mouse.y - oy) / sc), 0, app.input.h)
-			has_sel := app.params.region[2] > 0
-			sel_screen := to_screen(app.params.region, ox, oy, sc)
-			over_img := rl.CheckCollisionPointRec(mouse, img_rect)
-			over_sel := has_sel && rl.CheckCollisionPointRec(mouse, sel_screen)
-			if rl.IsMouseButtonPressed(.LEFT) && over_img {
-				if over_sel {
-					app.drag = .Moving
-					app.drag_from = {mx - app.params.region[0], my - app.params.region[1]}
-				} else {
-					app.drag = .Creating
-					app.drag_from = {mx, my}
-				}
-			}
-			if app.drag != .None && rl.IsMouseButtonDown(.LEFT) {
-				switch app.drag {
-				case .Creating:
-					x0, y0 := min(app.drag_from.x, mx), min(app.drag_from.y, my)
-					w_, h_ := abs(mx - app.drag_from.x), abs(my - app.drag_from.y)
-					if rl.IsKeyDown(.LEFT_SHIFT) || rl.IsKeyDown(.RIGHT_SHIFT) {
-						// Square, growing from the start corner.
-						s := max(w_, h_)
-						w_, h_ = s, s
-						x0 = mx < app.drag_from.x ? app.drag_from.x - s : app.drag_from.x
-						y0 = my < app.drag_from.y ? app.drag_from.y - s : app.drag_from.y
-						x0, y0 = clamp(x0, 0, app.input.w), clamp(y0, 0, app.input.h)
-						w_, h_ = min(w_, app.input.w - x0), min(h_, app.input.h - y0)
-					}
-					app.params.region = {x0, y0, w_, h_}
-				case .Moving:
-					r := app.params.region
-					r[0] = clamp(mx - app.drag_from.x, 0, app.input.w - r[2])
-					r[1] = clamp(my - app.drag_from.y, 0, app.input.h - r[3])
-					app.params.region = r
-				case .None:
-				}
-			}
-			if app.drag != .None && rl.IsMouseButtonReleased(.LEFT) {
-				// A plain click (no real drag) outside the selection clears it.
-				if app.drag == .Creating && (app.params.region[2] < 16 || app.params.region[3] < 16) {
-					app.params.region = {}
-				}
-				app.drag = .None
-			}
-			if over_img && rl.IsMouseButtonPressed(.RIGHT) do app.params.region = {}
-			if !app.seed_editing && rl.IsKeyPressed(.ESCAPE) && app.params.region[2] > 0 do app.params.region = {}
-			rl.SetMouseCursor(app.drag == .Moving || (app.drag == .None && over_sel) ? .RESIZE_ALL : over_img ? .CROSSHAIR : .DEFAULT)
-
-			// --- Overlays.
-			has_sel = app.params.region[2] > 0
-			used := has_sel ? app.params.region : [4]int{0, 0, app.input.w, app.input.h}
-			if has_sel {
-				// Dim everything outside the selection.
-				s := to_screen(used, ox, oy, sc)
-				dim := rl.Color{0, 0, 0, 165}
-				rl.DrawRectangleRec({img_rect.x, img_rect.y, img_rect.width, s.y - img_rect.y}, dim)
-				rl.DrawRectangleRec({img_rect.x, s.y + s.height, img_rect.width, img_rect.y + img_rect.height - s.y - s.height}, dim)
-				rl.DrawRectangleRec({img_rect.x, s.y, s.x - img_rect.x, s.height}, dim)
-				rl.DrawRectangleRec({s.x + s.width, s.y, img_rect.x + img_rect.width - s.x - s.width, s.height}, dim)
-				rl.DrawRectangleLinesEx(s, 2, AMBER) // your selection
-			}
-			// Trusted centre of the used part: thin outline.
-			cw, ch := f32(used[2]) * app.params.center, f32(used[3]) * app.params.center
-			cx0 := f32(used[0]) + (f32(used[2]) - cw) / 2
-			cy0 := f32(used[1]) + (f32(used[3]) - ch) / 2
-			rl.DrawRectangleLinesEx({ox + cx0 * sc, oy + cy0 * sc, cw * sc, ch * sc}, 1, AMBER_DIM)
-			// Region the last result was made from (selection + whole repeats).
-			if app.results != nil && (app.info.crop_w != app.input.w || app.info.crop_h != app.input.h) {
-				r := [4]int{app.info.crop_x, app.info.crop_y, app.info.crop_w, app.info.crop_h}
-				rl.DrawRectangleLinesEx(to_screen(r, ox, oy, sc), 2, WHITE) // what was actually used
-			}
-		}
-		draw_pane(&app.output, out_rect, int(app.tiles), app.input.loaded && app.job == nil ? "Press \"Tile it\" (or Space)" : "")
-
+		// Panes: input and output (the other way round when swapped or mirrored).
+		half := (views.width - 12) / 2
+		first := rl.Rectangle{views.x, views.y, half, views.height}
+		second := rl.Rectangle{views.x + half + 12, views.y, half, views.height}
+		in_rect, out_rect := first, second
+		if app.swap != ui.ui_rtl do in_rect, out_rect = second, first
+		in_name := len(app.set) > 0 ? filepath.base(app.set[app.sel].path) : ""
+		draw_pane(&app.input, in_rect, app.tile_input ? int(app.tiles) : 1, "INPUT", in_name, "Drop a texture or material set here", INPUT_TIP)
+		if app.input.loaded && !app.tile_input do input_selection(&app, in_rect)
+		draw_pane(&app.output, out_rect, int(app.tiles), "OUTPUT", "", app.input.loaded && app.job == nil ? "Press \"Tile it\" (or Space)" : "", OUTPUT_TIP)
 		if app.job != nil {
 			// Dim the old result and show progress on top.
-			rl.DrawRectangleRec(out_rect, {0, 0, 0, 200})
-			cx := out_rect.x + out_rect.width / 2
-			cy := out_rect.y + out_rect.height / 2
-			label := app.job.params.mode == .Quick ? "Working..." : "Rebuilding seams..."
-			draw_text_centred(label, cx, cy - 30, 24, AMBER)
+			a := pane_picture_area(out_rect)
+			rl.DrawRectangleRec(a, rl.Fade(ui.BLACK, 0.8))
+			cx := a.x + a.width / 2
+			cy := a.y + a.height / 2
+			draw_text_centred(tr(app.job.params.mode == .Quick ? "Working..." : "Rebuilding seams..."), cx, cy - 30, 24, ui.ACCENT)
 			if app.job.params.mode == .Synth {
 				p := sync.atomic_load(&bitmap.synth_progress)
-				// Plain amber bar: outline, fill, percentage.
 				bw: f32 = 320
-				rl.DrawRectangleLinesEx({cx - bw / 2, cy, bw, 18}, 1, AMBER_MID)
-				rl.DrawRectangleRec({cx - bw / 2 + 3, cy + 3, (bw - 6) * clamp(p, 0, 1), 12}, AMBER)
-				draw_text_centred(fmt.tprintf("%d%%", int(p * 100)), cx, cy + 34, FONT_SIZE, AMBER_BRIGHT)
+				rl.DrawRectangleLinesEx({cx - bw / 2, cy, bw, 18}, 1, ui.ACCENT_MID)
+				rl.DrawRectangleRec({cx - bw / 2 + 3, cy + 3, (bw - 6) * clamp(p, 0, 1), 12}, ui.ACCENT)
+				draw_text_centred(fmt.tprintf("%d%%", int(p * 100)), cx, cy + 34, ui.FONT_SIZE, ui.ACCENT_BRIGHT)
 			}
 		}
 
+		// The settings panel, scrolled with the wheel when it is taller than the window.
+		m := rl.GetMousePosition()
+		if !menu_busy && rl.CheckCollisionPointRec(m, panel_area) do app.panel_scroll -= rl.GetMouseWheelMove() * ui.ROW_STEP * 3
+		app.panel_scroll = clamp(app.panel_scroll, 0, max(app.panel_h - panel_area.height, 0))
+		rl.BeginScissorMode(i32(panel_area.x) - 2, i32(panel_area.y), i32(panel_area.width) + 4, i32(panel_area.height))
+		app.panel_h = settings_panel(&app, panel_area.x, panel_area.y - app.panel_scroll, panel_area.width)
+		rl.EndScissorMode()
+		if app.panel_h > panel_area.height {
+			// A thin bar shows where the panel is scrolled to.
+			bx := ui.ui_rtl ? panel_area.x - 8 : panel_area.x + panel_area.width + 5
+			frac := panel_area.height / app.panel_h
+			rl.DrawRectangleRec({bx, panel_area.y + app.panel_scroll * frac, 3, panel_area.height * frac}, ui.ACCENT_DARK)
+		}
+		ui.ui_frame_end()
+
 		// Status bar.
-		rl.DrawRectangleRec({0, sh - foot, sw, foot}, PANEL)
-		rl.DrawRectangleRec({0, sh - foot, sw, 1}, AMBER_DARK)
-		draw_text(app.status, 14, sh - foot + (foot - FONT_SIZE) / 2, FONT_SIZE, AMBER)
+		rl.DrawRectangleRec({0, sh - foot, sw, foot}, ui.PANEL)
+		rl.DrawRectangleRec({0, sh - foot, sw, 1}, ui.ACCENT_DARK)
+		sy := sh - foot + (foot - ui.FONT_SIZE) / 2
+		if ui.ui_rtl do draw_text(app.status, sw - 14 - text_width(app.status), sy, ui.FONT_SIZE)
+		else do draw_text(app.status, 14, sy, ui.FONT_SIZE)
+
+		menu_draw(&app)
+		ui.ui_tooltip_draw()
 		if shot != nil {
 			rlgl.DrawRenderBatchActive() // flush queued draws so the capture is this frame
 			rl.TakeScreenshot(shot)

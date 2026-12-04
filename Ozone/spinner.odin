@@ -9,6 +9,7 @@ package ozone
 // unpaired electron as a dot by the central atom, the charge as a minus sign.
 
 import "core:math"
+import "aftermath:ui"
 import "core:math/linalg"
 import rl "vendor:raylib"
 
@@ -42,7 +43,7 @@ ozone_spinner_draw :: proc(cx, cy, size: f32, t: f64) {
 	dep: [3]f32
 	for a, i in atoms do scr[i], dep[i] = proj(a, cyw, syw, ct, st, scale, cx, cy)
 	O_RED :: rl.Color{255, 13, 13, 255} // CPK oxygen
-	bond_col := ACCENT_MID
+	bond_col := ui.ACCENT_MID
 	// Bonds first (behind the atoms): solid stick plus a dashed second line,
 	// offset in screen space across the bond.
 	for k in ([2]int{0, 2}) {
@@ -74,8 +75,8 @@ ozone_spinner_draw :: proc(cx, cy, size: f32, t: f64) {
 	}
 	// The unpaired electron by the central atom, and the charge.
 	e := scr[1] + {0, -r * 1.6}
-	rl.DrawCircleV(e, size * 0.04, ACCENT_BRIGHT)
+	rl.DrawCircleV(e, size * 0.04, ui.ACCENT_BRIGHT)
 	// The charge: a minus sign (drawn; the interface font may lack the glyph).
 	m0 := [2]f32{cx + size * 0.55, cy - size * 0.6}
-	rl.DrawLineEx(m0, m0 + {size * 0.16, 0}, max(size * 0.035, 1.5), ACCENT)
+	rl.DrawLineEx(m0, m0 + {size * 0.16, 0}, max(size * 0.035, 1.5), ui.ACCENT)
 }

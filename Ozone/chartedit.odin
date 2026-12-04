@@ -20,6 +20,7 @@ package ozone
 // per face: "pin <n> x y z u v  x y z u v  x y z u v".
 
 import "core:fmt"
+import "aftermath:ui"
 import "core:math"
 import "core:math/linalg"
 import "core:os"
@@ -704,7 +705,7 @@ chart_edit_header :: proc(app: ^App, area_uv: rl.Rectangle) {
 	if app.has_result do for s, ch in sel do if s && pin_of_chart(app, &app.result, i32(ch)) >= 0 do pinned += 1
 	pin_note := pinned == 0 ? "" : pinned == charts ? fmt.tprintf("  %s", tr("pinned")) : fmt.tprintf(tr("  %d pinned"), pinned)
 	title := charts == 1 ? fmt.tprintf(tr("chart %d  (%d triangles)  %s%s"), r.face_chart[app.sel_face], faces, tex, pin_note) : fmt.tprintf(tr("%d charts  (%d triangles)  %s%s"), charts, faces, tex, pin_note)
-	draw_text(title, area_uv.x + 10, area_uv.y + 28, SMALL_SIZE, ACCENT)
+	draw_text(title, area_uv.x + 10, area_uv.y + 28, ui.SMALL_SIZE, ui.ACCENT)
 	sp := panel_begin(area_uv.x + 10, area_uv.y + 48, area_uv.width - 20, 0)
 	sp.used = true
 	sp.x = sp.x0
@@ -714,7 +715,7 @@ chart_edit_header :: proc(app: ^App, area_uv: rl.Rectangle) {
 		select_none(app)
 		build_gpu(app)
 	}
-	ui_why = "unwrap first: edits change OzoneUV's result"
+	ui.ui_why = "unwrap first: edits change OzoneUV's result"
 	if panel_button(&sp, "90°", "Turn the selection a quarter counter-clockwise (Q; Shift+Q clockwise).", app.has_result) do edit_rotate90(app, 1)
 	if panel_button(&sp, pinned == charts && charts > 0 ? "Unpin" : "Pin", "Pin the selected charts (L): the next unwrap puts them back exactly here if their faces are unchanged, and moves other charts out of their way. Kept in <model>.ozoneuv.", app.has_result) do pin_toggle(app)
 	if panel_button(&sp, "Re-pack selection", "Pack only the selected charts into the free space of their UDIM tile, at their current size; all other charts stay where they are.", app.has_result) do repack_selection(app)
@@ -723,8 +724,8 @@ chart_edit_header :: proc(app: ^App, area_uv: rl.Rectangle) {
 	if panel_button(&sp, "Tile →", "Move the selected charts one UDIM tile to the right (Ctrl+Right): 1001 -> 1002 ... up to 1010, ten in a row.", app.has_result) do edit_to_tile(app, {1, 0})
 	if panel_button(&sp, "Tile ↑", "Move the selected charts one UDIM tile up (Ctrl+Up): 1001 -> 1011.", app.has_result) do edit_to_tile(app, {0, 1})
 	if panel_button(&sp, "Tile ↓", "Move the selected charts one UDIM tile down (Ctrl+Down). Not below the first row (1001..1010).", app.has_result) do edit_to_tile(app, {0, -1})
-	ui_why = ""
-	app.edit.header = {sp.x0, area_uv.y + 48, sp.w, sp.y + ROW_H - (area_uv.y + 48)}
+	ui.ui_why = ""
+	app.edit.header = {sp.x0, area_uv.y + 48, sp.w, sp.y + ui.ROW_H - (area_uv.y + 48)}
 }
 
 // Moves the selected charts one UDIM tile over (d: column / row steps), at the

@@ -274,3 +274,41 @@ self-test passes, the stress test gives one result in 24 runs.
   `build.sh release` on macOS). Fixed; every package now type-checks with
   `-vet` for macOS and, apart from Odin's stb libraries (not built on the
   Windows machine), Linux. Not yet built or run there: no CI since the move.
+
+## 2026-12-04: `ui` is the tools' interface; TileIT gets OzoneUV's (step 8)
+
+- `ui` holds what OzoneUV's `theme.odin`, `themefile.odin`, `bidi.odin`,
+  `fonts.odin`, `shape.odin` and the generic part of its `menubar.odin`
+  were: the theme, the panel widgets and tooltips, theme files and the
+  themes folder, fonts, translations, right-to-left text and Devanagari
+  shaping, mirrored layout (`layout.odin`) and a menu bar (`menubar.odin`)
+  with the shared Theme, Language and Layout items. OzoneUV's copies are
+  gone.
+- A tool registers its theme at start (`theme_register`): its own struct,
+  which starts with `using base: ui.Theme` when it has more colours
+  (OzoneUV's seam and view colours), and its built-in Dark and Light theme
+  files. `ui.Palette` and `palette_parse` are gone; `theme_parse` reads a
+  theme file into the registered struct.
+- The settings folder is `settings_dir()` (the tool's name under the user's
+  config folder); the language template is `<tool>.pot`, and `.po` headers
+  use `X-<Tool>-Name`, `-Font` and `-Direction`.
+- OzoneUV: same pictures (19 GUI screenshots without a model pixel-identical
+  to before the move; the ones with a model within run-to-run noise), same
+  output (golden run 108 lines, 0 differ; stress run). New: tooltips on the
+  File and Layout menu items.
+- TileIT: OzoneUV's look and feel. Settings panel on the left with sections
+  and a tooltip on every control (disabled ones say why); menu bar (File,
+  Theme, Language, Layout); Dark (amber on black) and Light themes plus
+  theme files; 13 languages; mirrored layout for Arabic and Hebrew; window,
+  theme, language and view options kept in `gui.ini`. The command line and
+  its output are unchanged (golden run 22 lines, 0 differ).
+- `tools/potgen` moved to the repository's root and takes the tool's name and
+  several sources, so a template holds the tool's texts and the shared ones
+  from `ui`. It also picks up `*_TIPS` lists, `*_TIP` constants, `tip =`
+  arguments and `item(...)` menu items, and leaves out `shortcut =` keys.
+- GUI checks: `tools/gui_shots.ps1` and `tools/gui_compare.ps1`, with cases in
+  `golden/ozoneuv_gui*.txt` and `golden/tileit_gui.txt`. Autotests ignore the
+  real mouse pointer (`SetMouseOffset`), so the pictures no longer depend on
+  where it rests; OzoneUV's screenshots without a model are the same on
+  every run (`golden/ozoneuv-gui-baseline-step8.txt`). TileIT's show timings
+  and the tiling result, so they are checked by eye.

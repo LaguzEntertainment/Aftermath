@@ -1530,3 +1530,63 @@ msgstr "OpenEXR, puolitarkka liukuluku RGBA, pakkaamaton, lineaarinen väri."
 
 msgid "The format of the images Save writes (UV layouts, baked chart textures): PNG (8 bit), TIFF with 16 bits per channel, or OpenEXR (half float, linear colour), as many studio publish checks want. Baked textures for glTF stay PNG (glTF materials name only PNG and JPEG)."
 msgstr "Tallennuksen kirjoittamien kuvien muoto (UV-asettelut, paistetut saarekekuvat): PNG (8 bittiä), TIFF 16 bitillä kanavaa kohden tai OpenEXR (puolitarkka liukuluku, lineaarinen väri), kuten monet studioiden julkaisutarkistukset vaativat. glTF:n paistetut tekstuurit pysyvät PNG:nä (glTF-materiaalit nimeävät vain PNG:n ja JPEG:n)."
+
+#: menubar.odin:24
+msgid "Open a model (.obj, .gltf, .glb, .fbx, .dae, .abc)."
+msgstr "Avaa malli (.obj, .gltf, .glb, .fbx, .dae, .abc)."
+
+#: menubar.odin:25
+msgid "Save the unwrapped model next to the original."
+msgstr "Tallenna avattu malli alkuperäisen viereen."
+
+#: menubar.odin:26
+msgid "Save the unwrapped model under a name and format you choose."
+msgstr "Tallenna avattu malli valitsemallasi nimellä ja muodossa."
+
+#: menubar.odin:31
+msgid "Back to the theme's own background (or none)."
+msgstr "Takaisin teeman omaan taustaan (tai ei mitään)."
+
+#: menubar.odin:35
+msgid "A picture behind the settings panel."
+msgstr "Kuva asetuspaneelin taustalla."
+
+#: menubar.odin:50
+msgid "Hide the views' small arrow buttons (this menu still moves the panes)."
+msgstr "Piilota näkymien pienet nuolipainikkeet (tämä valikko siirtää ruutuja edelleen)."
+
+#: ui/layout.odin:16
+msgid "Lay the window out from the right for a right-to-left language (Arabic, Hebrew), from the left otherwise."
+msgstr "Aseta ikkuna oikealta alkaen, kun kieli kirjoitetaan oikealta vasemmalle (arabia, heprea), muuten vasemmalta."
+
+#: ui/layout.odin:17
+msgid "Always lay the window out from the left."
+msgstr "Aseta ikkuna aina vasemmalta alkaen."
+
+#: ui/layout.odin:18
+msgid "Always lay the window out from the right, mirrored."
+msgstr "Aseta ikkuna aina oikealta alkaen, peilattuna."
+
+#: ui/menubar.odin:71
+msgid "The built-in dark theme."
+msgstr "Sisäänrakennettu tumma teema."
+
+#: ui/menubar.odin:72
+msgid "The built-in light theme."
+msgstr "Sisäänrakennettu vaalea teema."
+
+#: ui/menubar.odin:75
+msgid "A theme file: colours and sizes over the dark or light theme."
+msgstr "Teematiedosto: värit ja koot tumman tai vaalean teeman päälle."
+
+#: ui/menubar.odin:85
+msgid "Use a theme file from anywhere (.ini)."
+msgstr "Käytä teematiedostoa mistä tahansa (.ini)."
+
+#: ui/menubar.odin:86
+msgid "Opens the folder for your theme files, with an example to copy. Each .ini there shows in this menu."
+msgstr "Avaa omien teematiedostojesi kansion, mukana esimerkki kopioitavaksi. Jokainen siellä oleva .ini näkyy tässä valikossa."
+
+#: ui/menubar.odin:95
+msgid "Makes a new language file from the template and opens its folder."
+msgstr "Tekee mallista uuden kielitiedoston ja avaa sen kansion."

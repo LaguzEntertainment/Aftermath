@@ -354,7 +354,7 @@ msgstr ""
 #: gui.odin:972 themefile.odin:331 themefile.odin:332
 #, c-format
 msgid "Theme: %s"
-msgstr ""
+msgstr "Farbschema: %s"
 
 #: gui.odin:1172
 #, c-format
@@ -1147,7 +1147,7 @@ msgstr "Datei (theme.ini)"
 
 #: menubar.odin:55
 msgid "English"
-msgstr ""
+msgstr "English"
 
 #: menubar.odin:57
 msgid "Add a language..."
@@ -1359,7 +1359,7 @@ msgstr "Klicke auf die Zahl, um eine einzugeben."
 #: themefile.odin:341 themefile.odin:342
 #, c-format
 msgid "Language: %s"
-msgstr ""
+msgstr "Sprache: %s"
 
 #: udim.odin:122
 msgid "UDIM tile: click to select all charts on it (shown on the model too). Ctrl+arrow keys move a selection to the next tile."
@@ -1386,3 +1386,101 @@ msgstr ""
 #: unwrap.odin:74
 msgid "SLIM"
 msgstr ""
+
+#: menubar.odin:24
+msgid "Open a model (.obj, .gltf, .glb, .fbx, .dae, .abc)."
+msgstr "Ein Modell öffnen (.obj, .gltf, .glb, .fbx, .dae, .abc)."
+
+#: menubar.odin:25
+msgid "Save the unwrapped model next to the original."
+msgstr "Das abgewickelte Modell neben dem Original speichern."
+
+#: menubar.odin:26
+msgid "Save the unwrapped model under a name and format you choose."
+msgstr "Das abgewickelte Modell unter einem Namen und in einem Format eigener Wahl speichern."
+
+#: menubar.odin:31
+msgid "Back to the theme's own background (or none)."
+msgstr "Zurück zum Hintergrund des Themas (oder keinem)."
+
+#: menubar.odin:35
+msgid "A picture behind the settings panel."
+msgstr "Ein Bild hinter dem Einstellungspanel."
+
+#: menubar.odin:50
+msgid "Hide the views' small arrow buttons (this menu still moves the panes)."
+msgstr "Die kleinen Pfeilknöpfe der Ansichten ausblenden (dieses Menü verschiebt die Bereiche weiterhin)."
+
+#: ui/layout.odin:14
+msgid "Mirror layout: automatic (by language)"
+msgstr "Gespiegelte Anordnung: automatisch (nach Sprache)"
+
+#: ui/layout.odin:14
+msgid "Left to right"
+msgstr "Links nach rechts"
+
+#: ui/layout.odin:14
+msgid "Right to left (mirrored)"
+msgstr "Rechts nach links (gespiegelt)"
+
+#: ui/layout.odin:16
+msgid "Lay the window out from the right for a right-to-left language (Arabic, Hebrew), from the left otherwise."
+msgstr "Das Fenster für eine Sprache, die von rechts nach links läuft (Arabisch, Hebräisch), von rechts aufbauen, sonst von links."
+
+#: ui/layout.odin:17
+msgid "Always lay the window out from the left."
+msgstr "Das Fenster immer von links aufbauen."
+
+#: ui/layout.odin:18
+msgid "Always lay the window out from the right, mirrored."
+msgstr "Das Fenster immer gespiegelt von rechts aufbauen."
+
+#: ui/menubar.odin:71
+msgid "The built-in dark theme."
+msgstr "Das eingebaute dunkle Farbschema."
+
+#: ui/menubar.odin:72
+msgid "The built-in light theme."
+msgstr "Das eingebaute helle Farbschema."
+
+#: ui/menubar.odin:75
+msgid "A theme file: colours and sizes over the dark or light theme."
+msgstr "Eine Farbschema-Datei: Farben und Größen über dem dunklen oder hellen Farbschema."
+
+#: ui/menubar.odin:85
+msgid "Load theme file..."
+msgstr "Farbschema-Datei laden..."
+
+#: ui/menubar.odin:85
+msgid "Use a theme file from anywhere (.ini)."
+msgstr "Eine Farbschema-Datei von irgendwo verwenden (.ini)."
+
+#: ui/menubar.odin:86
+msgid "Open themes folder"
+msgstr "Farbschema-Ordner öffnen"
+
+#: ui/menubar.odin:86
+msgid "Opens the folder for your theme files, with an example to copy. Each .ini there shows in this menu."
+msgstr "Öffnet den Ordner für eigene Farbschema-Dateien, mit einem Beispiel zum Kopieren. Jede .ini dort erscheint in diesem Menü."
+
+#: ui/menubar.odin:95
+msgid "Makes a new language file from the template and opens its folder."
+msgstr "Legt eine neue Sprachdatei aus der Vorlage an und öffnet ihren Ordner."
+
+#: ui/menubar.odin:132
+#, c-format
+msgid "Themes folder: %s. Each .ini there shows in the Theme menu; my_theme.ini is the Dark theme with every key, to copy and change."
+msgstr "Farbschema-Ordner: %s. Jede .ini dort erscheint im Menü Farbschema; my_theme.ini ist das dunkle Farbschema mit jedem Schlüssel, zum Kopieren und Ändern."
+
+#: ui/menubar.odin:133
+msgid "Couldn't make the themes folder in the settings folder."
+msgstr "Der Farbschema-Ordner im Einstellungsordner ließ sich nicht anlegen."
+
+#: ui/menubar.odin:138
+#, c-format
+msgid "A new language: %s is opened. Rename it to <code>.po (pt_BR.po...), fill in its name and translations; it then shows in this menu. docs/translating.md has the details."
+msgstr "Eine neue Sprache: %s ist geöffnet. Nenne sie in <code>.po um (pt_BR.po...), trage ihren Namen und die Übersetzungen ein; dann erscheint sie in diesem Menü. docs/translating.md erklärt die Einzelheiten."
+
+#: ui/menubar.odin:139
+msgid "Couldn't make a language file in the settings folder."
+msgstr "Im Einstellungsordner ließ sich keine Sprachdatei anlegen."

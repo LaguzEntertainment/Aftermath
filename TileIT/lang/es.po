@@ -1,0 +1,579 @@
+# TileIT: Spanish (complete draft; a native speaker's review is welcome). docs/translating.md says how to change it.
+msgid ""
+msgstr ""
+"Project-Id-Version: TileIT\n"
+"Language: es\n"
+"X-TileIT-Name: Español\n"
+"X-TileIT-Font: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: main.odin:467
+#, c-format
+msgid "Could not load %s (%s)"
+msgstr "No se pudo cargar %s (%s)"
+
+#: main.odin:481
+msgid "skipped"
+msgstr "omitidos"
+
+#: main.odin:483
+#, c-format
+msgid "%s  %dx%d  %s  seam score %.2f%s  -  press Tile it (or Space)"
+msgstr "%s  %dx%d  %s  nota de costura %.2f%s  -  pulsa «Hacer mosaico» (o Espacio)"
+
+#: main.odin:536 main.odin:741
+msgid "Quick"
+msgstr "Rápido"
+
+#: main.odin:536
+#, c-format
+msgid "Synth seed %d"
+msgstr "Synth, semilla %d"
+
+#: main.odin:536 main.odin:741
+msgid "Synth"
+msgstr "Synth"
+
+#: main.odin:537
+#, c-format
+msgid "%s %.1fs  %d map(s)  %s  seam %.2f -> %.2f  (Ctrl+S: save)"
+msgstr "%s %.1fs  %d mapa(s)  %s  costura %.2f -> %.2f  (Ctrl+S: guardar)"
+
+#: main.odin:549
+msgid "Open texture(s) - several maps of one material can be picked together"
+msgstr "Abrir textura(s): se pueden elegir juntos varios mapas de un material"
+
+#: main.odin:569
+msgid "Save tiled texture - other maps of the set go next to it"
+msgstr "Guardar textura en mosaico: los demás mapas del conjunto van al lado"
+
+#: main.odin:586
+#, c-format
+msgid "Saved %d map(s) to %s"
+msgstr "%d mapa(s) guardado(s) en %s"
+
+#: main.odin:587 main.odin:599
+#, c-format
+msgid "Saved %d, FAILED %d map(s) in %s"
+msgstr "%d guardado(s), %d mapa(s) FALLARON en %s"
+
+#: main.odin:598
+#, c-format
+msgid "Saved %d map(s) as *_tiled.png in %s"
+msgstr "%d mapa(s) guardado(s) como *_tiled.png en %s"
+
+#: main.odin:650
+msgid "The texture as loaded. Drag on it to choose the part to use (Shift: a square), drag the selection to move it, right-click or Esc clears it. The thin outline is the trusted centre; a white one shows what the last result used."
+msgstr "La textura tal como se cargó. Arrastra sobre ella para elegir la parte que se usa (Mayús: un cuadrado), arrastra la selección para moverla; clic derecho o Esc la quita. El contorno fino es el centro de confianza; uno blanco muestra lo que usó el último resultado."
+
+#: main.odin:651
+msgid "The result, repeated as often as Preview says, so you can check the seams. Save it with Ctrl+S."
+msgstr "El resultado, repetido tantas veces como indica Vista previa, para revisar las costuras. Guárdalo con Ctrl+S."
+
+#: main.odin:743
+msgid "Quick: smooth the seams only. Fast; good for noise-like textures (sand, gravel, concrete)."
+msgstr "Rápido: solo suaviza las costuras. Veloz; bueno para texturas tipo ruido (arena, grava, hormigón)."
+
+#: main.odin:744
+msgid "Synth: also rebuild the structure across the seams from patches of the texture. Slower; for bricks, planks, stones."
+msgstr "Synth: además reconstruye la estructura a través de las costuras con trozos de la textura. Más lento; para ladrillos, tablones, piedras."
+
+#: main.odin:746
+msgid "Full"
+msgstr "Completa"
+
+#: main.odin:746 main.odin:758
+msgid "1K"
+msgstr ""
+
+#: main.odin:746 main.odin:758
+msgid "2K"
+msgstr ""
+
+#: main.odin:746 main.odin:758
+msgid "4K"
+msgstr ""
+
+#: main.odin:748
+msgid "Use the whole image."
+msgstr "Usar la imagen entera."
+
+#: main.odin:749
+msgid "Use a centred 1024 x 1024 part (drag it on the input to move it)."
+msgstr "Usar una parte centrada de 1024 x 1024 (arrástrala sobre la entrada para moverla)."
+
+#: main.odin:750
+msgid "Use a centred 2048 x 2048 part (drag it on the input to move it)."
+msgstr "Usar una parte centrada de 2048 x 2048 (arrástrala sobre la entrada para moverla)."
+
+#: main.odin:751
+msgid "Use a centred 4096 x 4096 part (drag it on the input to move it)."
+msgstr "Usar una parte centrada de 4096 x 4096 (arrástrala sobre la entrada para moverla)."
+
+#: main.odin:753 main.odin:801
+msgid "Crop"
+msgstr "Recortar"
+
+#: main.odin:753
+msgid "Stretch"
+msgstr "Estirar"
+
+#: main.odin:755
+msgid "Fit to whole repeats by cutting the tile down."
+msgstr "Ajustar a repeticiones enteras recortando el mosaico."
+
+#: main.odin:756
+msgid "Fit to whole repeats by rescaling the tile slightly (keeps the whole selection)."
+msgstr "Ajustar a repeticiones enteras reescalando un poco el mosaico (conserva toda la selección)."
+
+#: main.odin:758
+msgid "Fitted"
+msgstr "Ajustado"
+
+#: main.odin:758
+msgid "Input"
+msgstr "Entrada"
+
+#: main.odin:760
+msgid "The size the fit gave (whole repeats, straightened)."
+msgstr "El tamaño que dio el ajuste (repeticiones enteras, enderezado)."
+
+#: main.odin:761
+msgid "The size of the selection, or of the whole photo."
+msgstr "El tamaño de la selección, o de la foto entera."
+
+#: main.odin:762
+msgid "1024 x 1024 pixels."
+msgstr "1024 x 1024 píxeles."
+
+#: main.odin:763
+msgid "2048 x 2048 pixels."
+msgstr "2048 x 2048 píxeles."
+
+#: main.odin:764
+msgid "4096 x 4096 pixels."
+msgstr "4096 x 4096 píxeles."
+
+#: main.odin:774
+msgid "FILE"
+msgstr "ARCHIVO"
+
+#: main.odin:775 main.odin:905
+msgid "Tile it"
+msgstr "Hacer mosaico"
+
+#: main.odin:775
+msgid "Make the texture tileable with the settings below (Space). Changing a setting afterwards runs it again by itself."
+msgstr "Hace la textura repetible con los ajustes de abajo (Espacio). Si después cambias un ajuste, se vuelve a ejecutar solo."
+
+#: main.odin:776 main.odin:904
+msgid "Open..."
+msgstr "Abrir..."
+
+#: main.odin:776
+msgid "Open a texture, or several maps of one material at once (Ctrl+O). Dropping files into the window works too."
+msgstr "Abre una textura, o varios mapas de un material a la vez (Ctrl+O). También puedes soltar archivos en la ventana."
+
+#: main.odin:777 main.odin:906
+msgid "Save all"
+msgstr "Guardar todo"
+
+#: main.odin:777 main.odin:906
+msgid "Save"
+msgstr "Guardar"
+
+#: main.odin:777
+msgid "Save next to the input as <name>_tiled.png (Ctrl+S); for a material set, every map."
+msgstr "Guarda junto a la entrada como <name>_tiled.png (Ctrl+S); para un conjunto de material, cada mapa."
+
+#: main.odin:778 main.odin:907
+msgid "Save as..."
+msgstr "Guardar como..."
+
+#: main.odin:778 main.odin:907
+msgid "Choose where to save the shown map; the set's other maps go next to it."
+msgstr "Elige dónde guardar el mapa mostrado; los demás mapas del conjunto van al lado."
+
+#: main.odin:780
+msgid "TILING"
+msgstr "MOSAICO"
+
+#: main.odin:781
+msgid "How the seams are made to disappear."
+msgstr "Cómo se hacen desaparecer las costuras."
+
+#: main.odin:782
+msgid "Method"
+msgstr "Método"
+
+#: main.odin:787
+msgid "Synth only"
+msgstr "Solo Synth"
+
+#: main.odin:788
+msgid "Synth: how wide the rebuilt band along each seam is, as a share of the short side."
+msgstr "Synth: el ancho de la banda reconstruida a lo largo de cada costura, como fracción del lado corto."
+
+#: main.odin:789
+msgid "Band"
+msgstr "Banda"
+
+#: main.odin:791
+msgid "Synth: which random patches fill the seams. The same seed gives the same result; type one to get a result back."
+msgstr "Synth: qué trozos al azar rellenan las costuras. La misma semilla da el mismo resultado; escribe una para recuperar un resultado."
+
+#: main.odin:792
+msgid "Seed"
+msgstr "Semilla"
+
+#: main.odin:796
+msgid "New seed"
+msgstr "Nueva semilla"
+
+#: main.odin:796
+msgid "Synth: try another random fill."
+msgstr "Synth: probar otro relleno al azar."
+
+#: main.odin:799
+msgid "FIT"
+msgstr "AJUSTE"
+
+#: main.odin:800
+msgid "Which part of the photo is used. Drag on the input to choose any part."
+msgstr "Qué parte de la foto se usa. Arrastra sobre la entrada para elegir cualquier parte."
+
+#: main.odin:824
+msgid "Find a regular repeat (bricks, tiles, planks) and fit the tile to whole repeats, so the pattern runs on across the seams."
+msgstr "Busca una repetición regular (ladrillos, baldosas, tablones) y ajusta el mosaico a repeticiones enteras, para que el patrón continúe a través de las costuras."
+
+#: main.odin:825
+msgid "Repeat"
+msgstr "Repetición"
+
+#: main.odin:826
+msgid "Fit to repeat"
+msgstr "Ajustar a la repetición"
+
+#: main.odin:828
+msgid "Fit to repeat is off"
+msgstr "Ajustar a la repetición está desactivado"
+
+#: main.odin:834
+msgid "Rotate out a slight tilt (0.3 to 15 degrees) before tiling, so rows and joints run straight."
+msgstr "Corrige una ligera inclinación (de 0,3 a 15 grados) antes de hacer el mosaico, para que filas y juntas queden rectas."
+
+#: main.odin:835
+msgid "Tilt"
+msgstr "Inclinación"
+
+#: main.odin:836
+msgid "Straighten"
+msgstr "Enderezar"
+
+#: main.odin:837
+msgid "The middle part of the selection that is trusted: the repeat is measured there, and Synth copies only from there (the thin outline on the input)."
+msgstr "La parte central de la selección en la que se confía: allí se mide la repetición, y Synth solo copia de allí (el contorno fino sobre la entrada)."
+
+#: main.odin:838
+msgid "Trusted centre"
+msgstr "Centro fiable"
+
+#: main.odin:841
+msgid "TONE"
+msgstr "TONO"
+
+#: main.odin:842
+msgid "Even out the lighting: a vignette or a soft shadow would otherwise repeat visibly in every tile."
+msgstr "Iguala la iluminación: una viñeta o una sombra suave se repetirían a la vista en cada mosaico."
+
+#: main.odin:843
+msgid "Flatten"
+msgstr "Aplanar"
+
+#: main.odin:845
+msgid "Even out local contrast, so busy and calm areas look alike across the tile."
+msgstr "Iguala el contraste local, para que las zonas cargadas y las tranquilas se vean parecidas en todo el mosaico."
+
+#: main.odin:846
+msgid "Even contrast"
+msgstr "Contraste"
+
+#: main.odin:848
+msgid "How large the areas are that Flatten and Even contrast look at, as a share of the short side."
+msgstr "El tamaño de las zonas que miran Aplanar y Contraste, como fracción del lado corto."
+
+#: main.odin:849
+msgid "Scale"
+msgstr "Escala"
+
+#: main.odin:852 main.odin:1128
+msgid "OUTPUT"
+msgstr "SALIDA"
+
+#: main.odin:853
+msgid "The size of the saved tile."
+msgstr "El tamaño del mosaico guardado."
+
+#: main.odin:854
+msgid "Size"
+msgstr "Tamaño"
+
+#: main.odin:859
+msgid "VIEW"
+msgstr "VISTA"
+
+#: main.odin:860
+msgid "How many copies of the result are shown per side, to check the seams."
+msgstr "Cuántas copias del resultado se muestran por lado, para revisar las costuras."
+
+#: main.odin:861
+msgid "Preview"
+msgstr "Vista previa"
+
+#: main.odin:864
+msgid "How the two panes show the pictures."
+msgstr "Cómo muestran las imágenes los dos paneles."
+
+#: main.odin:865
+msgid "Show"
+msgstr "Mostrar"
+
+#: main.odin:866
+msgid "Tile input too"
+msgstr "Repetir también la entrada"
+
+#: main.odin:866
+msgid "Show the input repeated the same way, to compare it with the result."
+msgstr "Muestra la entrada repetida igual, para compararla con el resultado."
+
+#: main.odin:867
+msgid "Swap sides"
+msgstr "Intercambiar lados"
+
+#: main.odin:867 main.odin:916
+msgid "Show the result first and the input second."
+msgstr "Muestra primero el resultado y después la entrada."
+
+#: main.odin:869
+msgid "Which map of the material set the panes show (Tab, or the keys 1 to 9)."
+msgstr "Qué mapa del conjunto muestran los paneles (Tab, o las teclas 1 a 9)."
+
+#: main.odin:870
+msgid "Map"
+msgstr "Mapa"
+
+#: main.odin:879
+#, c-format
+msgid "Selection %d x %d at %d, %d (right-click on the input clears it)"
+msgstr "Selección %d x %d en %d, %d (clic derecho sobre la entrada la quita)"
+
+#: main.odin:882
+msgid "Drag on the input to use only part of it."
+msgstr "Arrastra sobre la entrada para usar solo una parte."
+
+#: main.odin:904
+msgid "Open a texture, or several maps of one material at once."
+msgstr "Abre una textura, o varios mapas de un material a la vez."
+
+#: main.odin:905
+msgid "Make the texture tileable with the panel's settings."
+msgstr "Hace la textura repetible con los ajustes del panel."
+
+#: main.odin:906
+msgid "Save next to the input as <name>_tiled.png (every map of a set)."
+msgstr "Guarda junto a la entrada como <name>_tiled.png (cada mapa de un conjunto)."
+
+#: main.odin:909
+msgid "Quit"
+msgstr "Salir"
+
+#: main.odin:916
+msgid "Swap input and output"
+msgstr "Intercambiar entrada y salida"
+
+#: main.odin:920 ui/themefile.odin:74
+msgid "File"
+msgstr "Archivo"
+
+#: main.odin:921
+msgid "Theme"
+msgstr "Tema"
+
+#: main.odin:922
+msgid "Language"
+msgstr "Idioma"
+
+#: main.odin:923
+msgid "Layout"
+msgstr "Disposición"
+
+#: main.odin:999
+msgid "Drop a texture, or several maps of one material, into the window"
+msgstr "Suelta una textura, o varios mapas de un material, en la ventana"
+
+#: main.odin:1000 ui/menubar.odin:153 ui/menubar.odin:154 ui/menubar.odin:156
+#, c-format
+msgid "Theme: %s"
+msgstr "Tema: %s"
+
+#: main.odin:1081
+#, c-format
+msgid "Will load %s when the current run finishes"
+msgstr "Se cargará %s cuando termine la ejecución actual"
+
+#: main.odin:1126
+msgid "INPUT"
+msgstr "ENTRADA"
+
+#: main.odin:1126
+msgid "Drop a texture or material set here"
+msgstr "Suelta aquí una textura o un conjunto de material"
+
+#: main.odin:1128
+msgid "Press \"Tile it\" (or Space)"
+msgstr "Pulsa «Hacer mosaico» (o Espacio)"
+
+#: main.odin:1135
+msgid "Working..."
+msgstr "Trabajando..."
+
+#: main.odin:1135
+msgid "Rebuilding seams..."
+msgstr "Reconstruyendo costuras..."
+
+#: ui/layout.odin:14
+msgid "Mirror layout: automatic (by language)"
+msgstr "Disposición espejo: automática (según el idioma)"
+
+#: ui/layout.odin:14
+msgid "Left to right"
+msgstr "De izquierda a derecha"
+
+#: ui/layout.odin:14
+msgid "Right to left (mirrored)"
+msgstr "De derecha a izquierda (en espejo)"
+
+#: ui/layout.odin:16
+msgid "Lay the window out from the right for a right-to-left language (Arabic, Hebrew), from the left otherwise."
+msgstr "Dispone la ventana desde la derecha para un idioma que se escribe de derecha a izquierda (árabe, hebreo), y desde la izquierda en otro caso."
+
+#: ui/layout.odin:17
+msgid "Always lay the window out from the left."
+msgstr "Disponer siempre la ventana desde la izquierda."
+
+#: ui/layout.odin:18
+msgid "Always lay the window out from the right, mirrored."
+msgstr "Disponer siempre la ventana desde la derecha, en espejo."
+
+#: ui/menubar.odin:71 ui/themefile.odin:74
+msgid "Dark"
+msgstr "Oscuro"
+
+#: ui/menubar.odin:71
+msgid "The built-in dark theme."
+msgstr "El tema oscuro incorporado."
+
+#: ui/menubar.odin:72 ui/themefile.odin:74
+msgid "Light"
+msgstr "Claro"
+
+#: ui/menubar.odin:72
+msgid "The built-in light theme."
+msgstr "El tema claro incorporado."
+
+#: ui/menubar.odin:75
+msgid "A theme file: colours and sizes over the dark or light theme."
+msgstr "Un archivo de tema: colores y tamaños sobre el tema oscuro o el claro."
+
+#: ui/menubar.odin:76
+msgid "File (theme.ini)"
+msgstr "Archivo (theme.ini)"
+
+#: ui/menubar.odin:85
+msgid "Load theme file..."
+msgstr "Cargar archivo de tema..."
+
+#: ui/menubar.odin:85
+msgid "Use a theme file from anywhere (.ini)."
+msgstr "Usar un archivo de tema de cualquier lugar (.ini)."
+
+#: ui/menubar.odin:86
+msgid "Open themes folder"
+msgstr "Abrir carpeta de temas"
+
+#: ui/menubar.odin:86
+msgid "Opens the folder for your theme files, with an example to copy. Each .ini there shows in this menu."
+msgstr "Abre la carpeta de tus archivos de tema, con un ejemplo para copiar. Cada .ini que haya allí aparece en este menú."
+
+#: ui/menubar.odin:93
+msgid "English"
+msgstr ""
+
+#: ui/menubar.odin:95
+msgid "Add a language..."
+msgstr "Añadir un idioma..."
+
+#: ui/menubar.odin:95
+msgid "Makes a new language file from the template and opens its folder."
+msgstr "Crea un archivo de idioma nuevo a partir de la plantilla y abre su carpeta."
+
+#: ui/menubar.odin:132
+#, c-format
+msgid "Themes folder: %s. Each .ini there shows in the Theme menu; my_theme.ini is the Dark theme with every key, to copy and change."
+msgstr "Carpeta de temas: %s. Cada .ini que haya allí aparece en el menú Tema; my_theme.ini es el tema oscuro con todas las claves, para copiarlo y cambiarlo."
+
+#: ui/menubar.odin:133
+msgid "Couldn't make the themes folder in the settings folder."
+msgstr "No se pudo crear la carpeta de temas en la carpeta de ajustes."
+
+#: ui/menubar.odin:138
+#, c-format
+msgid "A new language: %s is opened. Rename it to <code>.po (pt_BR.po...), fill in its name and translations; it then shows in this menu. docs/translating.md has the details."
+msgstr "Un idioma nuevo: %s está abierto. Renómbralo a <code>.po (pt_BR.po...), rellena su nombre y las traducciones; entonces aparece en este menú. docs/translating.md tiene los detalles."
+
+#: ui/menubar.odin:139
+msgid "Couldn't make a language file in the settings folder."
+msgstr "No se pudo crear un archivo de idioma en la carpeta de ajustes."
+
+#: ui/menubar.odin:172 ui/menubar.odin:173
+#, c-format
+msgid "Language: %s"
+msgstr "Idioma: %s"
+
+#: ui/panel.odin:237 ui/panel.odin:250
+msgid "Click the number to type one."
+msgstr "Haz clic en el número para escribir uno."
+
+#: ui/panel.odin:407
+msgid "Off"
+msgstr "Apagado"
+
+#: bitmap/tile_material.odin:29
+msgid "Albedo"
+msgstr "Albedo"
+
+#: bitmap/tile_material.odin:30
+msgid "Normal"
+msgstr "Normal"
+
+#: bitmap/tile_material.odin:31
+msgid "Roughness"
+msgstr "Rugosidad"
+
+#: bitmap/tile_material.odin:32
+msgid "Metallic"
+msgstr "Metálico"
+
+#: bitmap/tile_material.odin:33
+msgid "Height"
+msgstr "Altura"
+
+#: bitmap/tile_material.odin:34
+msgid "AO"
+msgstr "AO"
+
+#: bitmap/tile_material.odin:35
+msgid "Other"
+msgstr "Otro"

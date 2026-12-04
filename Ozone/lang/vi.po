@@ -354,7 +354,7 @@ msgstr ""
 #: gui.odin:972 themefile.odin:331 themefile.odin:332
 #, c-format
 msgid "Theme: %s"
-msgstr ""
+msgstr "Giao diện: %s"
 
 #: gui.odin:1172
 #, c-format
@@ -1143,7 +1143,7 @@ msgstr "Sáng"
 
 #: menubar.odin:49
 msgid "File (theme.ini)"
-msgstr ""
+msgstr "Tệp (theme.ini)"
 
 #: menubar.odin:55
 msgid "English"
@@ -1151,7 +1151,7 @@ msgstr ""
 
 #: menubar.odin:57
 msgid "Add a language..."
-msgstr ""
+msgstr "Thêm ngôn ngữ..."
 
 #: menubar.odin:59 themefile.odin:91
 msgid "File"
@@ -1354,12 +1354,12 @@ msgstr ""
 
 #: theme.odin:310 theme.odin:323
 msgid "Click the number to type one."
-msgstr ""
+msgstr "Nhấp vào số để gõ một số."
 
 #: themefile.odin:341 themefile.odin:342
 #, c-format
 msgid "Language: %s"
-msgstr ""
+msgstr "Ngôn ngữ: %s"
 
 #: udim.odin:122
 msgid "UDIM tile: click to select all charts on it (shown on the model too). Ctrl+arrow keys move a selection to the next tile."
@@ -1386,3 +1386,101 @@ msgstr ""
 #: unwrap.odin:74
 msgid "SLIM"
 msgstr ""
+
+#: menubar.odin:24
+msgid "Open a model (.obj, .gltf, .glb, .fbx, .dae, .abc)."
+msgstr "Mở một mô hình (.obj, .gltf, .glb, .fbx, .dae, .abc)."
+
+#: menubar.odin:25
+msgid "Save the unwrapped model next to the original."
+msgstr "Lưu mô hình đã trải UV cạnh tệp gốc."
+
+#: menubar.odin:26
+msgid "Save the unwrapped model under a name and format you choose."
+msgstr "Lưu mô hình đã trải UV với tên và định dạng bạn chọn."
+
+#: menubar.odin:31
+msgid "Back to the theme's own background (or none)."
+msgstr "Trở về nền riêng của giao diện (hoặc không nền)."
+
+#: menubar.odin:35
+msgid "A picture behind the settings panel."
+msgstr "Một hình ảnh phía sau bảng cài đặt."
+
+#: menubar.odin:50
+msgid "Hide the views' small arrow buttons (this menu still moves the panes)."
+msgstr "Ẩn các nút mũi tên nhỏ của các khung nhìn (menu này vẫn di chuyển được các khung)."
+
+#: ui/layout.odin:14
+msgid "Mirror layout: automatic (by language)"
+msgstr "Bố cục đảo chiều: tự động (theo ngôn ngữ)"
+
+#: ui/layout.odin:14
+msgid "Left to right"
+msgstr "Trái sang phải"
+
+#: ui/layout.odin:14
+msgid "Right to left (mirrored)"
+msgstr "Phải sang trái (đảo chiều)"
+
+#: ui/layout.odin:16
+msgid "Lay the window out from the right for a right-to-left language (Arabic, Hebrew), from the left otherwise."
+msgstr "Bố trí cửa sổ từ bên phải cho ngôn ngữ viết từ phải sang trái (Ả Rập, Do Thái), từ bên trái cho các ngôn ngữ khác."
+
+#: ui/layout.odin:17
+msgid "Always lay the window out from the left."
+msgstr "Luôn bố trí cửa sổ từ bên trái."
+
+#: ui/layout.odin:18
+msgid "Always lay the window out from the right, mirrored."
+msgstr "Luôn bố trí cửa sổ từ bên phải, đảo chiều."
+
+#: ui/menubar.odin:71
+msgid "The built-in dark theme."
+msgstr "Giao diện tối có sẵn."
+
+#: ui/menubar.odin:72
+msgid "The built-in light theme."
+msgstr "Giao diện sáng có sẵn."
+
+#: ui/menubar.odin:75
+msgid "A theme file: colours and sizes over the dark or light theme."
+msgstr "Tệp giao diện: màu và kích thước đặt lên giao diện tối hoặc sáng."
+
+#: ui/menubar.odin:85
+msgid "Load theme file..."
+msgstr "Tải tệp giao diện..."
+
+#: ui/menubar.odin:85
+msgid "Use a theme file from anywhere (.ini)."
+msgstr "Dùng tệp giao diện từ bất kỳ đâu (.ini)."
+
+#: ui/menubar.odin:86
+msgid "Open themes folder"
+msgstr "Mở thư mục giao diện"
+
+#: ui/menubar.odin:86
+msgid "Opens the folder for your theme files, with an example to copy. Each .ini there shows in this menu."
+msgstr "Mở thư mục cho các tệp giao diện của bạn, kèm một ví dụ để sao chép. Mỗi tệp .ini ở đó hiện trong menu này."
+
+#: ui/menubar.odin:95
+msgid "Makes a new language file from the template and opens its folder."
+msgstr "Tạo tệp ngôn ngữ mới từ mẫu và mở thư mục của nó."
+
+#: ui/menubar.odin:132
+#, c-format
+msgid "Themes folder: %s. Each .ini there shows in the Theme menu; my_theme.ini is the Dark theme with every key, to copy and change."
+msgstr "Thư mục giao diện: %s. Mỗi tệp .ini ở đó hiện trong menu Giao diện; my_theme.ini là giao diện tối với mọi khóa, để sao chép và sửa."
+
+#: ui/menubar.odin:133
+msgid "Couldn't make the themes folder in the settings folder."
+msgstr "Không tạo được thư mục giao diện trong thư mục cài đặt."
+
+#: ui/menubar.odin:138
+#, c-format
+msgid "A new language: %s is opened. Rename it to <code>.po (pt_BR.po...), fill in its name and translations; it then shows in this menu. docs/translating.md has the details."
+msgstr "Ngôn ngữ mới: đã mở %s. Đổi tên thành <code>.po (pt_BR.po...), điền tên và bản dịch; khi đó nó hiện trong menu này. docs/translating.md có chi tiết."
+
+#: ui/menubar.odin:139
+msgid "Couldn't make a language file in the settings folder."
+msgstr "Không tạo được tệp ngôn ngữ trong thư mục cài đặt."

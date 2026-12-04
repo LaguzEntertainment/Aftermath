@@ -1,0 +1,23 @@
+# OzoneUV GUI screenshots (tools/gui_shots.ps1): name | model ("-": none) | VAR=value ...
+# "_" in a value stands for a space. Without a model the pictures are the
+# same on every run; with one, the 3D and UV views and the timings vary by
+# a few pixels from run to run (compare those by eye).
+empty    | - |
+light    | - | OZONE_THEME=light
+mfile    | - | OZONE_MENU=0
+mtheme   | - | OZONE_MENU=1
+mlang    | - | OZONE_MENU=2
+mlayout  | - | OZONE_MENU=3
+lightm   | - | OZONE_THEME=light OZONE_MENU=1
+de       | - | OZONE_LANG=de
+ja       | - | OZONE_LANG=ja OZONE_MENU=2
+ar       | - | OZONE_LANG=ar
+arm      | - | OZONE_LANG=ar OZONE_MENU=1
+he       | - | OZONE_LANG=he OZONE_MENU=0
+sa       | - | OZONE_LANG=sa
+zh       | - | OZONE_LANG=zh_CN
+tipa     | - | OZONE_TIPAT=120_120
+tipb     | - | OZONE_TIPAT=120_300 OZONE_LANG=fr
+tipc     | - | OZONE_TIPAT=60_75 OZONE_LANG=ja
+scroll   | - | OZONE_SCROLL=400
+narrow   | - | OZONE_WINDOW=900_700

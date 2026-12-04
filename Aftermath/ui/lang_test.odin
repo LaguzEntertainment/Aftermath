@@ -37,4 +37,7 @@ msgstr ""
 	testing.expect(t, slice.contains(lang_runes[:], 'ö') && !slice.contains(lang_runes[:], 'G'), "the letters beyond ASCII are collected for the font")
 	lang_clear()
 	testing.expect(t, look("Size") == "Size", "English again")
+	// The package keeps these between languages; the test frees them.
+	delete(lang_arena); lang_arena = nil
+	delete(lang_runes); lang_runes = nil
 }

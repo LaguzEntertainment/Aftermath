@@ -14,6 +14,7 @@ package ozone
 // already taken there.
 
 import "core:fmt"
+import "aftermath:ui"
 import "core:math"
 import "core:slice"
 import rl "vendor:raylib"
@@ -177,29 +178,29 @@ layer_slider_draw :: proc(app: ^App, area: rl.Rectangle) {
 	track, hit, step, shown := layer_slider_geometry(app, area)
 	if !shown do return
 	m := rl.GetMousePosition()
-	if ui_mouse_blocked do m = {-1e6, -1e6}
+	if ui.ui_mouse_blocked do m = {-1e6, -1e6}
 	hot := app.layer_drag || rl.CheckCollisionPointRec(m, hit)
-	rl.DrawRectangleRec(hit, {PANEL.r, PANEL.g, PANEL.b, 225})
-	rl.DrawRectangleLinesEx(hit, 1, hot ? ACCENT_MID : ACCENT_DARK)
-	draw_text_centred(tr("LAYERS"), hit.x + hit.width / 2, hit.y + 10, SMALL_SIZE, ACCENT_MID)
+	rl.DrawRectangleRec(hit, {ui.PANEL.r, ui.PANEL.g, ui.PANEL.b, 225})
+	rl.DrawRectangleLinesEx(hit, 1, hot ? ui.ACCENT_MID : ui.ACCENT_DARK)
+	draw_text_centred(tr("LAYERS"), hit.x + hit.width / 2, hit.y + 10, ui.SMALL_SIZE, ui.ACCENT_MID)
 	x := track.x
-	rl.DrawRectangleRounded({x - 2, track.y, 4, track.height}, 1, 4, ACCENT_DARK)
+	rl.DrawRectangleRounded({x - 2, track.y, 4, track.height}, 1, 4, ui.ACCENT_DARK)
 	// Notch labels: every one while they fit, else every k-th.
-	every := max(1, int(math.ceil((SMALL_SIZE + 2) / step)))
+	every := max(1, int(math.ceil((ui.SMALL_SIZE + 2) / step)))
 	for i in 0 ..= app.layer_count {
 		y := track.y + f32(i) * step
 		on := layer_notch(app, app.layer) == i
-		rl.DrawRectangleRec({x - 5, y, 10, 1}, on ? ACCENT : ACCENT_MID)
+		rl.DrawRectangleRec({x - 5, y, 10, 1}, on ? ui.ACCENT : ui.ACCENT_MID)
 		if i % every != 0 && !on do continue
 		l := notch_layer(app, i)
 		label := l < 0 ? tr("All") : fmt.tprintf("%d", l)
-		draw_text(label, x - 12 - text_width(label, SMALL_SIZE), y - SMALL_SIZE / 2, SMALL_SIZE, on ? ACCENT_BRIGHT : ACCENT_DIM)
+		draw_text(label, x - 12 - text_width(label, ui.SMALL_SIZE), y - ui.SMALL_SIZE / 2, ui.SMALL_SIZE, on ? ui.ACCENT_BRIGHT : ui.ACCENT_DIM)
 	}
 	hy := track.y + f32(layer_notch(app, app.layer)) * step
 	rad: f32 = app.layer_drag ? 8 : hot ? 7.5 : 6.5
-	rl.DrawCircleV({x, hy}, rad + 2, BLACK)
-	rl.DrawCircleV({x, hy}, rad, hot ? ACCENT_BRIGHT : ACCENT)
-	rl.DrawCircleV({x, hy}, rad * 0.35, PANEL)
+	rl.DrawCircleV({x, hy}, rad + 2, ui.BLACK)
+	rl.DrawCircleV({x, hy}, rad, hot ? ui.ACCENT_BRIGHT : ui.ACCENT)
+	rl.DrawCircleV({x, hy}, rad * 0.35, ui.PANEL)
 	ui_tip(hit, "Layers: charts that overlap in UV space (stacked copies, mirrored halves, materials in their own squares) lie on different layers. Pick one to draw it in front and the others dark, in the UV view and on the model; All shows everything. Drag, click or use the mouse wheel.")
 }
 

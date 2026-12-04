@@ -1,0 +1,24 @@
+# TileIT GUI screenshots (tools/gui_shots.ps1 -Tool tileit): name | input | VAR=value ...
+# "_" in a value stands for a space. Each run tiles the input; the pictures
+# show the result (and a second map for material sets).
+dark     | TileIT/test_materials/bricks.png |
+light    | TileIT/test_materials/bricks.png | TILEIT_THEME=light
+mfile    | TileIT/test_materials/bricks.png | TILEIT_MENU=0
+mtheme   | TileIT/test_materials/bricks.png | TILEIT_MENU=1
+mlang    | TileIT/test_materials/bricks.png | TILEIT_MENU=2
+mlayout  | TileIT/test_materials/bricks.png | TILEIT_MENU=3
+mirror   | TileIT/test_materials/bricks.png | TILEIT_MIRROR=on
+tipband  | TileIT/test_materials/bricks.png | TILEIT_TIPAT=250_155
+tipin    | TileIT/test_materials/bricks.png | TILEIT_TIPAT=600_150
+tipmenu  | TileIT/test_materials/bricks.png | TILEIT_MENU=1 TILEIT_TIPAT=110_74
+set      | TileIT/test_materials/bricks_set/Bricks_Color.png |
+narrow   | TileIT/test_materials/bricks.png | TILEIT_WINDOW=1000_700
+de       | TileIT/test_materials/bricks.png | TILEIT_LANG=de
+ja       | TileIT/test_materials/bricks.png | TILEIT_LANG=ja
+zh       | TileIT/test_materials/bricks.png | TILEIT_LANG=zh_CN
+ar       | TileIT/test_materials/bricks.png | TILEIT_LANG=ar
+arm      | TileIT/test_materials/bricks.png | TILEIT_LANG=ar TILEIT_MENU=1
+he       | TileIT/test_materials/bricks.png | TILEIT_LANG=he TILEIT_TIPAT=600_150
+sa       | TileIT/test_materials/bricks.png | TILEIT_LANG=sa
+ru       | TileIT/test_materials/bricks.png | TILEIT_LANG=ru TILEIT_TIPAT=250_155
+gem      | TileIT/test_materials/bricks_set/Bricks_Color.png | TILEIT_LANG=gem

@@ -19,7 +19,7 @@ MIT-licensed. The full design, the rules and the migration plan are in
 | `model` | `Scene` (mesh + materials, objects, polygons, embedded textures); in: glTF/GLB, OBJ, Collada, Alembic, and through converters.ini (.blend, USD); out: glTF/GLB, OBJ, binary FBX, Alembic, GLB pieces |
 | `model/fbx` | FBX in (ufbx); importing it registers .fbx with `model.load` |
 | `platform` | native Open / Save dialogs, the UTF-8 command line |
-| `ui` | palette-driven theme, panel widgets, slider, tooltips, 3D orbit view; theme files (`palette_parse`, any struct via `ini_apply`); fonts; translations (gettext .po, `tr`); right-to-left text; OpenType shaping (Devanagari); spinner |
+| `ui` | the tools' shared look: a theme each tool registers (`theme_register`: its own struct starting with `Theme`, its Dark and Light theme files), theme files and the themes folder, panel widgets, slider, tooltips, the menu bar with the shared Theme, Language and Layout menus, mirrored layout, 3D orbit view; fonts; translations (gettext .po, `tr`); right-to-left text; OpenType shaping (Devanagari); spinner |
 
 Each package is imported as `import "aftermath:<package>"`.
 

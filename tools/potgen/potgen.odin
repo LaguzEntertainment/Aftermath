@@ -1,55 +1,78 @@
-// Writes the translation template: every English text of the interface, as
-// a gettext .pot file that translators start a language from (lang.odin).
+// Writes the translation template: every English text of a tool's
+// interface, as a gettext .pot file that translators start a language from
+// (Aftermath/ui/lang.odin).
 //
-//   odin run tools/potgen -- . lang/ozoneuv.pot
+//   odin run tools/potgen -- <Tool> <output .pot> <source>...
+//   odin run tools/potgen -- OzoneUV Ozone/lang/ozoneuv.pot Ozone Aftermath/ui
+//
+// Each source is a folder (its .odin files, tests left out) or one .odin
+// file. A tool lists its own folder first and then what of Aftermath it
+// shows (Aftermath/ui: the shared menus and panel texts).
 //
 // The texts are the string literals the interface translates: those written
-// directly inside a call of tr or of a panel control that translates its own
-// texts (CALLS; not those inside a nested call such as fmt.tprintf, which are
-// formatted first), in the *_NAMES / *_LABELS lists, after label = and title =
-// (menus), and in variables that
-// hold tooltips or reasons (names ending in "tip", ui_why, why_free).
-// Literals without a letter ("%s", "512") are left out.
+// directly inside a call of tr or of a control that translates its own texts
+// (CALLS; not those inside a nested call such as fmt.tprintf, which are
+// formatted first), in the *_NAMES / *_LABELS / *_TIPS lists, in *_TIP
+// constants, after label = and title = (menus), and in variables or
+// arguments that hold tooltips or reasons (names ending in "tip", ui_why,
+// why_free). Literals without a letter ("%s", "512") are left out, and so are
+// shortcut = and widest = texts.
 package potgen
 
 import "core:fmt"
 import "core:os"
+import "core:path/filepath"
 import "core:slice"
 import "core:strings"
 
-CALLS :: []string{"tr", "panel_field", "panel_check", "panel_button", "panel_choice", "panel_section", "panel_note", "panel_slider", "panel_number", "ui_tip", "set_status", "result_item"}
+CALLS :: []string{"tr", "panel_field", "panel_check", "panel_button", "panel_choice", "panel_section", "panel_note", "panel_slider", "panel_number", "ui_tip", "set_status", "result_item", "draw_pane", "item", "shared_status"}
 
 Entry :: struct { text: string, refs: [dynamic]string }
 
 main :: proc() {
-	if len(os.args) < 3 {
-		fmt.eprintln("usage: potgen <source folder> <output .pot>")
+	if len(os.args) < 4 {
+		fmt.eprintln("usage: potgen <Tool> <output .pot> <source folder or file>...")
 		os.exit(2)
 	}
-	dir, out_path := os.args[1], os.args[2]
-	files, err := os.read_all_directory_by_path(dir, context.allocator)
-	if err != nil { fmt.eprintln("can't read", dir); os.exit(1) }
-	slice.sort_by(files, proc(a, b: os.File_Info) -> bool { return a.name < b.name })
+	tool, out_path := os.args[1], os.args[2]
 	entries: [dynamic]Entry
 	index: map[string]int
-	for f in files {
-		if !strings.has_suffix(f.name, ".odin") || strings.has_suffix(f.name, "_test.odin") do continue
-		data, rerr := os.read_entire_file(f.fullpath, context.allocator)
-		if rerr != nil do continue
-		for lit in scan(string(data)) {
-			if !has_letter(lit.text) || len(strings.trim_space(lit.text)) < 2 do continue // "%s", "512", the plural "s"
-			ref := fmt.aprintf("%s:%d", f.name, lit.line)
-			if i, ok := index[lit.text]; ok { append(&entries[i].refs, ref); continue }
-			index[lit.text] = len(entries)
-			e := Entry{text = lit.text}
-			append(&e.refs, ref)
-			append(&entries, e)
+	for src, si in os.args[3:] {
+		// References: the file name for the tool's own folder, folder/file for the others.
+		Source :: struct { path, ref: string }
+		files: [dynamic]Source
+		if os.is_dir(src) {
+			infos, err := os.read_all_directory_by_path(src, context.allocator)
+			if err != nil { fmt.eprintln("can't read", src); os.exit(1) }
+			slice.sort_by(infos, proc(a, b: os.File_Info) -> bool { return a.name < b.name })
+			for f in infos {
+				if !strings.has_suffix(f.name, ".odin") || strings.has_suffix(f.name, "_test.odin") do continue
+				ref := si == 0 ? f.name : fmt.aprintf("%s/%s", filepath.base(must_clean(src)), f.name)
+				append(&files, Source{f.fullpath, ref})
+			}
+		} else {
+			clean, _ := filepath.clean(src, context.allocator)
+			ref := si == 0 ? filepath.base(clean) : fmt.aprintf("%s/%s", filepath.base(filepath.dir(clean)), filepath.base(clean))
+			append(&files, Source{src, ref})
+		}
+		for f in files {
+			data, rerr := os.read_entire_file(f.path, context.allocator)
+			if rerr != nil { fmt.eprintln("can't read", f.path); os.exit(1) }
+			for lit in scan(string(data)) {
+				if !has_letter(lit.text) || len(strings.trim_space(lit.text)) < 2 do continue // "%s", "512", the plural "s"
+				ref := fmt.aprintf("%s:%d", f.ref, lit.line)
+				if i, ok := index[lit.text]; ok { append(&entries[i].refs, ref); continue }
+				index[lit.text] = len(entries)
+				e := Entry{text = lit.text}
+				append(&e.refs, ref)
+				append(&entries, e)
+			}
 		}
 	}
 	b := strings.builder_make()
-	strings.write_string(&b, "# OzoneUV interface texts: the template for a language file (lang/<code>.po).\n")
+	fmt.sbprintf(&b, "# %s interface texts: the template for a language file (lang/<code>.po).\n", tool)
 	strings.write_string(&b, "# Made by tools/potgen; docs/translating.md says how to use it.\n")
-	strings.write_string(&b, "msgid \"\"\nmsgstr \"\"\n\"Project-Id-Version: OzoneUV\\n\"\n\"Language: \\n\"\n\"X-OzoneUV-Name: \\n\"\n\"X-OzoneUV-Font: \\n\"\n\"MIME-Version: 1.0\\n\"\n\"Content-Type: text/plain; charset=UTF-8\\n\"\n\"Content-Transfer-Encoding: 8bit\\n\"\n")
+	fmt.sbprintf(&b, "msgid \"\"\nmsgstr \"\"\n\"Project-Id-Version: %s\n\"\n\"Language: \n\"\n\"X-%s-Name: \n\"\n\"X-%s-Font: \n\"\n\"MIME-Version: 1.0\n\"\n\"Content-Type: text/plain; charset=UTF-8\n\"\n\"Content-Transfer-Encoding: 8bit\n\"\n", tool, tool, tool)
 	for e in entries {
 		strings.write_string(&b, "\n#:")
 		for r in e.refs { strings.write_byte(&b, ' '); strings.write_string(&b, r) }
@@ -66,8 +89,12 @@ main :: proc() {
 	fmt.printfln("%d texts -> %s", len(entries), out_path)
 }
 
+// Whether s has a letter outside its format verbs ("%s" has none).
 has_letter :: proc(s: string) -> bool {
-	for r in s do if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') do return true
+	for i := 0; i < len(s); i += 1 {
+		if s[i] == '%' { i += 1; for i < len(s) && (s[i] == '.' || (s[i] >= '0' && s[i] <= '9')) do i += 1; continue }
+		if (s[i] >= 'a' && s[i] <= 'z') || (s[i] >= 'A' && s[i] <= 'Z') do return true
+	}
 	return false
 }
 
@@ -136,7 +163,7 @@ scan :: proc(src: string) -> []Lit {
 			if names_brace >= 0 do keep = true
 			if line_rule >= 0 && depth == line_rule do keep = true
 			if after_eq && (last_ident == "label" || last_ident == "title") do keep = true // menu items and titles (menubar.odin)
-			if after_eq && last_ident == "widest" do keep = false // a slider's sizing text
+			if after_eq && (last_ident == "widest" || last_ident == "shortcut") do keep = false // a slider's sizing text, a key
 			if keep do append(&out, Lit{text, start_line})
 			after_eq = false
 		case is_ident_start(c):
@@ -145,12 +172,13 @@ scan :: proc(src: string) -> []Lit {
 			last_ident = src[i:j]
 			after_eq = false
 			i = j
-			// A *_NAMES or *_LABELS declaration (not a use): name :: or name :=
-			if strings.has_suffix(last_ident, "_NAMES") || strings.has_suffix(last_ident, "_LABELS") {
-				k := j
-				for k < len(src) && (src[k] == ' ' || src[k] == '	') do k += 1
-				if k + 1 < len(src) && src[k] == ':' && (src[k + 1] == ':' || src[k + 1] == '=') do names_pending = true
-			}
+			// A declaration (not a use: name :: or name :=) of a *_NAMES, *_LABELS or
+			// *_TIPS list, or of a *_TIP constant (the rest of its line).
+			k := j
+			for k < len(src) && (src[k] == ' ' || src[k] == '	') do k += 1
+			decl := k + 1 < len(src) && src[k] == ':' && (src[k + 1] == ':' || src[k + 1] == '=')
+			if decl && (strings.has_suffix(last_ident, "_NAMES") || strings.has_suffix(last_ident, "_LABELS") || strings.has_suffix(last_ident, "_TIPS")) do names_pending = true
+			if decl && strings.has_suffix(last_ident, "_TIP") do line_rule = depth
 		case c == '(':
 			keep := false
 			for name in CALLS do if last_ident == name do keep = true
@@ -180,7 +208,7 @@ scan :: proc(src: string) -> []Lit {
 			i += 1
 		case:
 			if c != ' ' && c != '\t' && c != '\r' && c != ':' do after_eq = false
-			if c == ',' do last_ident = ""
+			if c == ',' { last_ident = ""; if depth == line_rule do line_rule = -1 } // tip = "...", shortcut = "..."
 			i += 1
 		}
 	}
@@ -215,4 +243,9 @@ read_string :: proc(src: string, start, line_in: int) -> (text: string, next, li
 		i += 1
 	}
 	return strings.to_string(b), i + 1, line
+}
+
+must_clean :: proc(p: string) -> string {
+	c, _ := filepath.clean(p, context.allocator)
+	return c
 }

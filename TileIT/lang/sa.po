@@ -1,0 +1,579 @@
+# TileIT: Sanskrit (complete draft; Devanagari is shaped by Aftermath's ui). A scholar's review is welcome. docs/translating.md says how to change it.
+msgid ""
+msgstr ""
+"Project-Id-Version: TileIT\n"
+"Language: sa\n"
+"X-TileIT-Name: संस्कृतम्\n"
+"X-TileIT-Font: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: main.odin:467
+#, c-format
+msgid "Could not load %s (%s)"
+msgstr "%s आनेतुं न शक्यते (%s)"
+
+#: main.odin:481
+msgid "skipped"
+msgstr "त्यक्तानि"
+
+#: main.odin:483
+#, c-format
+msgid "%s  %dx%d  %s  seam score %.2f%s  -  press Tile it (or Space)"
+msgstr "%s  %dx%d  %s  सन्धिमानम् %.2f%s  -  «पट्टय» नुद (अथवा Space)"
+
+#: main.odin:536 main.odin:741
+msgid "Quick"
+msgstr "शीघ्रम्"
+
+#: main.odin:536
+#, c-format
+msgid "Synth seed %d"
+msgstr "Synth, बीजम् %d"
+
+#: main.odin:536 main.odin:741
+msgid "Synth"
+msgstr "Synth"
+
+#: main.odin:537
+#, c-format
+msgid "%s %.1fs  %d map(s)  %s  seam %.2f -> %.2f  (Ctrl+S: save)"
+msgstr "%s %.1fs  %d मानचित्राणि  %s  सन्धिः %.2f -> %.2f  (Ctrl+S: रक्ष)"
+
+#: main.odin:549
+msgid "Open texture(s) - several maps of one material can be picked together"
+msgstr "वयनानि उद्घाटय - एकस्य द्रव्यस्य बहूनि मानचित्राणि सह चेतुं शक्यन्ते"
+
+#: main.odin:569
+msgid "Save tiled texture - other maps of the set go next to it"
+msgstr "पट्टितं वयनं रक्ष - समूहस्य अन्यानि मानचित्राणि तस्य पार्श्वे"
+
+#: main.odin:586
+#, c-format
+msgid "Saved %d map(s) to %s"
+msgstr "%d मानचित्राणि %s इत्यत्र रक्षितानि"
+
+#: main.odin:587 main.odin:599
+#, c-format
+msgid "Saved %d, FAILED %d map(s) in %s"
+msgstr "%d रक्षितानि, %d मानचित्राणि विफलानि %s इत्यत्र"
+
+#: main.odin:598
+#, c-format
+msgid "Saved %d map(s) as *_tiled.png in %s"
+msgstr "%d मानचित्राणि *_tiled.png इति %s इत्यत्र रक्षितानि"
+
+#: main.odin:650
+msgid "The texture as loaded. Drag on it to choose the part to use (Shift: a square), drag the selection to move it, right-click or Esc clears it. The thin outline is the trusted centre; a white one shows what the last result used."
+msgstr "यथा आनीतं तथा वयनम्। उपयोज्यं भागं चेतुं तस्मिन् कर्ष (Shift: चतुरस्रम्), चयनं चालयितुं तत् कर्ष; दक्षिणनोदनं Esc वा तत् अपनयति। सूक्ष्मा रेखा विश्वस्तं मध्यम्; श्वेता रेखा अन्तिमफलेन उपयुक्तं भागं दर्शयति।"
+
+#: main.odin:651
+msgid "The result, repeated as often as Preview says, so you can check the seams. Save it with Ctrl+S."
+msgstr "फलम्, पूर्वदृश्ये यावत् उक्तं तावत् आवृत्तम्, सन्धीन् परीक्षितुम्। Ctrl+S इत्यनेन रक्ष।"
+
+#: main.odin:743
+msgid "Quick: smooth the seams only. Fast; good for noise-like textures (sand, gravel, concrete)."
+msgstr "शीघ्रम्: केवलं सन्धीन् मृदूकुरु। त्वरितम्; कोलाहलसदृशेभ्यः वयनेभ्यः (सिकता, शर्करा, सुधा)।"
+
+#: main.odin:744
+msgid "Synth: also rebuild the structure across the seams from patches of the texture. Slower; for bricks, planks, stones."
+msgstr "Synth: वयनस्य खण्डैः सन्धिषु रचनाम् अपि पुनः निर्मातु। मन्दतरम्; इष्टकाभ्यः फलकेभ्यः शिलाभ्यः।"
+
+#: main.odin:746
+msgid "Full"
+msgstr "सम्पूर्णम्"
+
+#: main.odin:746 main.odin:758
+msgid "1K"
+msgstr ""
+
+#: main.odin:746 main.odin:758
+msgid "2K"
+msgstr ""
+
+#: main.odin:746 main.odin:758
+msgid "4K"
+msgstr ""
+
+#: main.odin:748
+msgid "Use the whole image."
+msgstr "सम्पूर्णं चित्रम् उपयुङ्क्ष्व।"
+
+#: main.odin:749
+msgid "Use a centred 1024 x 1024 part (drag it on the input to move it)."
+msgstr "मध्यस्थं 1024 x 1024 भागम् उपयुङ्क्ष्व (चालयितुं निवेशे कर्ष)।"
+
+#: main.odin:750
+msgid "Use a centred 2048 x 2048 part (drag it on the input to move it)."
+msgstr "मध्यस्थं 2048 x 2048 भागम् उपयुङ्क्ष्व (चालयितुं निवेशे कर्ष)।"
+
+#: main.odin:751
+msgid "Use a centred 4096 x 4096 part (drag it on the input to move it)."
+msgstr "मध्यस्थं 4096 x 4096 भागम् उपयुङ्क्ष्व (चालयितुं निवेशे कर्ष)।"
+
+#: main.odin:753 main.odin:801
+msgid "Crop"
+msgstr "कर्तनम्"
+
+#: main.odin:753
+msgid "Stretch"
+msgstr "विस्तारः"
+
+#: main.odin:755
+msgid "Fit to whole repeats by cutting the tile down."
+msgstr "पट्टं कर्तयित्वा पूर्णावृत्तिभिः योजय।"
+
+#: main.odin:756
+msgid "Fit to whole repeats by rescaling the tile slightly (keeps the whole selection)."
+msgstr "पट्टस्य परिमाणं किञ्चित् परिवर्त्य पूर्णावृत्तिभिः योजय (सम्पूर्णं चयनं तिष्ठति)।"
+
+#: main.odin:758
+msgid "Fitted"
+msgstr "योजितम्"
+
+#: main.odin:758
+msgid "Input"
+msgstr "निवेशः"
+
+#: main.odin:760
+msgid "The size the fit gave (whole repeats, straightened)."
+msgstr "योजनेन लब्धं परिमाणम् (पूर्णावृत्तयः, ऋजूकृतम्)।"
+
+#: main.odin:761
+msgid "The size of the selection, or of the whole photo."
+msgstr "चयनस्य, सम्पूर्णचित्रस्य वा परिमाणम्।"
+
+#: main.odin:762
+msgid "1024 x 1024 pixels."
+msgstr "1024 x 1024 बिन्दवः।"
+
+#: main.odin:763
+msgid "2048 x 2048 pixels."
+msgstr "2048 x 2048 बिन्दवः।"
+
+#: main.odin:764
+msgid "4096 x 4096 pixels."
+msgstr "4096 x 4096 बिन्दवः।"
+
+#: main.odin:774
+msgid "FILE"
+msgstr "सञ्चिका"
+
+#: main.odin:775 main.odin:905
+msgid "Tile it"
+msgstr "पट्टय"
+
+#: main.odin:775
+msgid "Make the texture tileable with the settings below (Space). Changing a setting afterwards runs it again by itself."
+msgstr "अधःस्थैः विन्यासैः वयनं पट्टनीयं कुरु (Space)। पश्चात् विन्यासे परिवर्तिते स्वयं पुनः चलति।"
+
+#: main.odin:776 main.odin:904
+msgid "Open..."
+msgstr "उद्घाटय..."
+
+#: main.odin:776
+msgid "Open a texture, or several maps of one material at once (Ctrl+O). Dropping files into the window works too."
+msgstr "वयनम्, एकस्य द्रव्यस्य बहूनि मानचित्राणि वा युगपत् उद्घाटय (Ctrl+O)। गवाक्षे सञ्चिकाः पातयितुम् अपि शक्यम्।"
+
+#: main.odin:777 main.odin:906
+msgid "Save all"
+msgstr "सर्वं रक्ष"
+
+#: main.odin:777 main.odin:906
+msgid "Save"
+msgstr "रक्ष"
+
+#: main.odin:777
+msgid "Save next to the input as <name>_tiled.png (Ctrl+S); for a material set, every map."
+msgstr "निवेशस्य पार्श्वे <name>_tiled.png इति रक्ष (Ctrl+S); द्रव्यसमूहस्य प्रत्येकं मानचित्रम्।"
+
+#: main.odin:778 main.odin:907
+msgid "Save as..."
+msgstr "अन्यथा रक्ष..."
+
+#: main.odin:778 main.odin:907
+msgid "Choose where to save the shown map; the set's other maps go next to it."
+msgstr "दर्शितं मानचित्रं कुत्र रक्षेत् इति चिनु; समूहस्य अन्यानि तस्य पार्श्वे।"
+
+#: main.odin:780
+msgid "TILING"
+msgstr "पट्टनम्"
+
+#: main.odin:781
+msgid "How the seams are made to disappear."
+msgstr "सन्धयः कथम् अदृश्याः क्रियन्ते।"
+
+#: main.odin:782
+msgid "Method"
+msgstr "विधिः"
+
+#: main.odin:787
+msgid "Synth only"
+msgstr "केवलं Synth"
+
+#: main.odin:788
+msgid "Synth: how wide the rebuilt band along each seam is, as a share of the short side."
+msgstr "Synth: प्रत्येकं सन्धिम् अनु पुनर्निर्मितायाः पट्टिकायाः विस्तारः, ह्रस्वपार्श्वस्य अंशः।"
+
+#: main.odin:789
+msgid "Band"
+msgstr "पट्टिका"
+
+#: main.odin:791
+msgid "Synth: which random patches fill the seams. The same seed gives the same result; type one to get a result back."
+msgstr "Synth: के यादृच्छिकखण्डाः सन्धीन् पूरयन्ति। समानं बीजं समानं फलं ददाति; फलं पुनः प्राप्तुं बीजं लिख।"
+
+#: main.odin:792
+msgid "Seed"
+msgstr "बीजम्"
+
+#: main.odin:796
+msgid "New seed"
+msgstr "नवं बीजम्"
+
+#: main.odin:796
+msgid "Synth: try another random fill."
+msgstr "Synth: अन्यत् यादृच्छिकपूरणं परीक्षस्व।"
+
+#: main.odin:799
+msgid "FIT"
+msgstr "योजनम्"
+
+#: main.odin:800
+msgid "Which part of the photo is used. Drag on the input to choose any part."
+msgstr "चित्रस्य कः भागः उपयुज्यते। कमपि भागं चेतुं निवेशे कर्ष।"
+
+#: main.odin:824
+msgid "Find a regular repeat (bricks, tiles, planks) and fit the tile to whole repeats, so the pattern runs on across the seams."
+msgstr "नियताम् आवृत्तिं (इष्टकाः, पट्टाः, फलकानि) अन्विष्य पट्टं पूर्णावृत्तिभिः योजय, येन रूपं सन्धिषु अनुवर्तते।"
+
+#: main.odin:825
+msgid "Repeat"
+msgstr "आवृत्तिः"
+
+#: main.odin:826
+msgid "Fit to repeat"
+msgstr "आवृत्त्या योजय"
+
+#: main.odin:828
+msgid "Fit to repeat is off"
+msgstr "आवृत्त्या योजनं निष्क्रियम्"
+
+#: main.odin:834
+msgid "Rotate out a slight tilt (0.3 to 15 degrees) before tiling, so rows and joints run straight."
+msgstr "पट्टनात् पूर्वं किञ्चित् वक्रताम् (0.3 तः 15 अंशाः) अपनय, येन पङ्क्तयः सन्धयः च ऋजवः भवन्ति।"
+
+#: main.odin:835
+msgid "Tilt"
+msgstr "वक्रता"
+
+#: main.odin:836
+msgid "Straighten"
+msgstr "ऋजूकुरु"
+
+#: main.odin:837
+msgid "The middle part of the selection that is trusted: the repeat is measured there, and Synth copies only from there (the thin outline on the input)."
+msgstr "चयनस्य विश्वस्तः मध्यभागः: तत्र आवृत्तिः मीयते, Synth च तत एव प्रतिलिखति (निवेशे सूक्ष्मा रेखा)।"
+
+#: main.odin:838
+msgid "Trusted centre"
+msgstr "विश्वस्तं मध्यम्"
+
+#: main.odin:841
+msgid "TONE"
+msgstr "वर्णच्छाया"
+
+#: main.odin:842
+msgid "Even out the lighting: a vignette or a soft shadow would otherwise repeat visibly in every tile."
+msgstr "प्रकाशं समीकुरु: अन्यथा प्रान्तान्धकारः मृदुच्छाया वा प्रत्येकस्मिन् पट्टे स्पष्टं पुनरावर्तेत।"
+
+#: main.odin:843
+msgid "Flatten"
+msgstr "समीकरणम्"
+
+#: main.odin:845
+msgid "Even out local contrast, so busy and calm areas look alike across the tile."
+msgstr "स्थानिकं वैषम्यं समीकुरु, येन व्यस्ताः शान्ताः च प्रदेशाः पट्टे सदृशाः दृश्यन्ते।"
+
+#: main.odin:846
+msgid "Even contrast"
+msgstr "वैषम्यसमीकरणम्"
+
+#: main.odin:848
+msgid "How large the areas are that Flatten and Even contrast look at, as a share of the short side."
+msgstr "समीकरणं वैषम्यसमीकरणं च यान् प्रदेशान् पश्यतः तेषां परिमाणम्, ह्रस्वपार्श्वस्य अंशः।"
+
+#: main.odin:849
+msgid "Scale"
+msgstr "मानम्"
+
+#: main.odin:852 main.odin:1128
+msgid "OUTPUT"
+msgstr "निर्गमः"
+
+#: main.odin:853
+msgid "The size of the saved tile."
+msgstr "रक्षितस्य पट्टस्य परिमाणम्।"
+
+#: main.odin:854
+msgid "Size"
+msgstr "परिमाणम्"
+
+#: main.odin:859
+msgid "VIEW"
+msgstr "दृश्यम्"
+
+#: main.odin:860
+msgid "How many copies of the result are shown per side, to check the seams."
+msgstr "सन्धिपरीक्षायै प्रतिपार्श्वं फलस्य कति प्रतिलिपयः दर्श्यन्ते।"
+
+#: main.odin:861
+msgid "Preview"
+msgstr "पूर्वदृश्यम्"
+
+#: main.odin:864
+msgid "How the two panes show the pictures."
+msgstr "द्वौ फलकौ चित्राणि कथं दर्शयतः।"
+
+#: main.odin:865
+msgid "Show"
+msgstr "दर्शय"
+
+#: main.odin:866
+msgid "Tile input too"
+msgstr "निवेशम् अपि पट्टय"
+
+#: main.odin:866
+msgid "Show the input repeated the same way, to compare it with the result."
+msgstr "निवेशं तथैव आवृत्तं दर्शय, फलेन तुलयितुम्।"
+
+#: main.odin:867
+msgid "Swap sides"
+msgstr "पार्श्वौ परिवर्तय"
+
+#: main.odin:867 main.odin:916
+msgid "Show the result first and the input second."
+msgstr "प्रथमं फलं ततः निवेशं दर्शय।"
+
+#: main.odin:869
+msgid "Which map of the material set the panes show (Tab, or the keys 1 to 9)."
+msgstr "द्रव्यसमूहस्य किं मानचित्रं फलकयोः दृश्यते (Tab, अथवा 1 तः 9 कुञ्चिकाः)।"
+
+#: main.odin:870
+msgid "Map"
+msgstr "मानचित्रम्"
+
+#: main.odin:879
+#, c-format
+msgid "Selection %d x %d at %d, %d (right-click on the input clears it)"
+msgstr "चयनम् %d x %d स्थाने %d, %d (निवेशे दक्षिणनोदनं तत् अपनयति)"
+
+#: main.odin:882
+msgid "Drag on the input to use only part of it."
+msgstr "तस्य भागमात्रम् उपयोक्तुं निवेशे कर्ष।"
+
+#: main.odin:904
+msgid "Open a texture, or several maps of one material at once."
+msgstr "वयनम्, एकस्य द्रव्यस्य बहूनि मानचित्राणि वा युगपत् उद्घाटय।"
+
+#: main.odin:905
+msgid "Make the texture tileable with the panel's settings."
+msgstr "फलकस्य विन्यासैः वयनं पट्टनीयं कुरु।"
+
+#: main.odin:906
+msgid "Save next to the input as <name>_tiled.png (every map of a set)."
+msgstr "निवेशस्य पार्श्वे <name>_tiled.png इति रक्ष (समूहस्य प्रत्येकं मानचित्रम्)।"
+
+#: main.odin:909
+msgid "Quit"
+msgstr "निर्गच्छ"
+
+#: main.odin:916
+msgid "Swap input and output"
+msgstr "निवेशनिर्गमौ परिवर्तय"
+
+#: main.odin:920 ui/themefile.odin:74
+msgid "File"
+msgstr "सञ्चिका"
+
+#: main.odin:921
+msgid "Theme"
+msgstr "वर्णविन्यासः"
+
+#: main.odin:922
+msgid "Language"
+msgstr "भाषा"
+
+#: main.odin:923
+msgid "Layout"
+msgstr "विन्यासः"
+
+#: main.odin:999
+msgid "Drop a texture, or several maps of one material, into the window"
+msgstr "वयनम्, एकस्य द्रव्यस्य बहूनि मानचित्राणि वा गवाक्षे पातय"
+
+#: main.odin:1000 ui/menubar.odin:153 ui/menubar.odin:154 ui/menubar.odin:156
+#, c-format
+msgid "Theme: %s"
+msgstr "वर्णविन्यासः: %s"
+
+#: main.odin:1081
+#, c-format
+msgid "Will load %s when the current run finishes"
+msgstr "वर्तमानं चलनं समाप्ते %s आनेष्यते"
+
+#: main.odin:1126
+msgid "INPUT"
+msgstr "निवेशः"
+
+#: main.odin:1126
+msgid "Drop a texture or material set here"
+msgstr "वयनं द्रव्यसमूहं वा अत्र पातय"
+
+#: main.odin:1128
+msgid "Press \"Tile it\" (or Space)"
+msgstr "«पट्टय» नुद (अथवा Space)"
+
+#: main.odin:1135
+msgid "Working..."
+msgstr "कार्यं क्रियते..."
+
+#: main.odin:1135
+msgid "Rebuilding seams..."
+msgstr "सन्धयः पुनः निर्मीयन्ते..."
+
+#: ui/layout.odin:14
+msgid "Mirror layout: automatic (by language)"
+msgstr "दर्पणविन्यासः: स्वयम् (भाषानुसारम्)"
+
+#: ui/layout.odin:14
+msgid "Left to right"
+msgstr "वामतः दक्षिणम्"
+
+#: ui/layout.odin:14
+msgid "Right to left (mirrored)"
+msgstr "दक्षिणतः वामम् (दर्पणवत्)"
+
+#: ui/layout.odin:16
+msgid "Lay the window out from the right for a right-to-left language (Arabic, Hebrew), from the left otherwise."
+msgstr "दक्षिणतः वामं लिख्यमानायै भाषायै (अरबी, हिब्रू) गवाक्षं दक्षिणतः रचय, अन्यथा वामतः।"
+
+#: ui/layout.odin:17
+msgid "Always lay the window out from the left."
+msgstr "सदा गवाक्षं वामतः रचय।"
+
+#: ui/layout.odin:18
+msgid "Always lay the window out from the right, mirrored."
+msgstr "सदा गवाक्षं दक्षिणतः दर्पणवत् रचय।"
+
+#: ui/menubar.odin:71 ui/themefile.odin:74
+msgid "Dark"
+msgstr "कृष्णम्"
+
+#: ui/menubar.odin:71
+msgid "The built-in dark theme."
+msgstr "अन्तर्निर्मितः कृष्णवर्णविन्यासः।"
+
+#: ui/menubar.odin:72 ui/themefile.odin:74
+msgid "Light"
+msgstr "शुक्लम्"
+
+#: ui/menubar.odin:72
+msgid "The built-in light theme."
+msgstr "अन्तर्निर्मितः शुक्लवर्णविन्यासः।"
+
+#: ui/menubar.odin:75
+msgid "A theme file: colours and sizes over the dark or light theme."
+msgstr "वर्णविन्याससञ्चिका: कृष्णस्य शुक्लस्य वा उपरि वर्णाः परिमाणानि च।"
+
+#: ui/menubar.odin:76
+msgid "File (theme.ini)"
+msgstr "सञ्चिका (theme.ini)"
+
+#: ui/menubar.odin:85
+msgid "Load theme file..."
+msgstr "वर्णविन्याससञ्चिकां आनय..."
+
+#: ui/menubar.odin:85
+msgid "Use a theme file from anywhere (.ini)."
+msgstr "कुतश्चित् वर्णविन्याससञ्चिकाम् उपयुङ्क्ष्व (.ini)।"
+
+#: ui/menubar.odin:86
+msgid "Open themes folder"
+msgstr "वर्णविन्यासकोशम् उद्घाटय"
+
+#: ui/menubar.odin:86
+msgid "Opens the folder for your theme files, with an example to copy. Each .ini there shows in this menu."
+msgstr "तव वर्णविन्याससञ्चिकानां कोशम् उद्घाटयति, प्रतिलिपियोग्येन उदाहरणेन सह। तत्रस्था प्रत्येका .ini अस्मिन् सूच्यां दृश्यते।"
+
+#: ui/menubar.odin:93
+msgid "English"
+msgstr ""
+
+#: ui/menubar.odin:95
+msgid "Add a language..."
+msgstr "भाषां योजय..."
+
+#: ui/menubar.odin:95
+msgid "Makes a new language file from the template and opens its folder."
+msgstr "प्रतिमानात् नवां भाषासञ्चिकां रचयित्वा तस्याः कोशम् उद्घाटयति।"
+
+#: ui/menubar.odin:132
+#, c-format
+msgid "Themes folder: %s. Each .ini there shows in the Theme menu; my_theme.ini is the Dark theme with every key, to copy and change."
+msgstr "वर्णविन्यासकोशः: %s। तत्रस्था प्रत्येका .ini वर्णविन्याससूच्यां दृश्यते; my_theme.ini सर्वकुञ्चिकायुक्तः कृष्णवर्णविन्यासः, प्रतिलेखितुं परिवर्तयितुं च।"
+
+#: ui/menubar.odin:133
+msgid "Couldn't make the themes folder in the settings folder."
+msgstr "विन्यासकोशे वर्णविन्यासकोशः रचयितुं न शक्यः।"
+
+#: ui/menubar.odin:138
+#, c-format
+msgid "A new language: %s is opened. Rename it to <code>.po (pt_BR.po...), fill in its name and translations; it then shows in this menu. docs/translating.md has the details."
+msgstr "नवा भाषा: %s उद्घाटिता। तस्याः नाम <code>.po (pt_BR.po...) इति परिवर्तय, नाम अनुवादान् च पूरय; ततः सा अस्यां सूच्यां दृश्यते। docs/translating.md इत्यत्र विस्तरः।"
+
+#: ui/menubar.odin:139
+msgid "Couldn't make a language file in the settings folder."
+msgstr "विन्यासकोशे भाषासञ्चिका रचयितुं न शक्या।"
+
+#: ui/menubar.odin:172 ui/menubar.odin:173
+#, c-format
+msgid "Language: %s"
+msgstr "भाषा: %s"
+
+#: ui/panel.odin:237 ui/panel.odin:250
+msgid "Click the number to type one."
+msgstr "सङ्ख्यां लेखितुं तां नुद।"
+
+#: ui/panel.odin:407
+msgid "Off"
+msgstr "निष्क्रियम्"
+
+#: bitmap/tile_material.odin:29
+msgid "Albedo"
+msgstr "अल्बेडो"
+
+#: bitmap/tile_material.odin:30
+msgid "Normal"
+msgstr "लम्बः"
+
+#: bitmap/tile_material.odin:31
+msgid "Roughness"
+msgstr "खरता"
+
+#: bitmap/tile_material.odin:32
+msgid "Metallic"
+msgstr "धातुता"
+
+#: bitmap/tile_material.odin:33
+msgid "Height"
+msgstr "उच्चता"
+
+#: bitmap/tile_material.odin:34
+msgid "AO"
+msgstr "AO"
+
+#: bitmap/tile_material.odin:35
+msgid "Other"
+msgstr "अन्यत्"

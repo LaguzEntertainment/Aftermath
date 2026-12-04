@@ -1,0 +1,579 @@
+# TileIT: Arabic (complete draft; a native speaker's review is welcome). Right to left: the window mirrors. docs/translating.md says how to change it.
+msgid ""
+msgstr ""
+"Project-Id-Version: TileIT\n"
+"Language: ar\n"
+"X-TileIT-Name: العربية\n"
+"X-TileIT-Font: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: main.odin:467
+#, c-format
+msgid "Could not load %s (%s)"
+msgstr "تعذر تحميل %s (%s)"
+
+#: main.odin:481
+msgid "skipped"
+msgstr "تم تخطيها"
+
+#: main.odin:483
+#, c-format
+msgid "%s  %dx%d  %s  seam score %.2f%s  -  press Tile it (or Space)"
+msgstr "%s  %dx%d  %s  درجة الحواف %.2f%s  -  اضغط «تبليط» (أو المسافة)"
+
+#: main.odin:536 main.odin:741
+msgid "Quick"
+msgstr "سريع"
+
+#: main.odin:536
+#, c-format
+msgid "Synth seed %d"
+msgstr "Synth، البذرة %d"
+
+#: main.odin:536 main.odin:741
+msgid "Synth"
+msgstr "Synth"
+
+#: main.odin:537
+#, c-format
+msgid "%s %.1fs  %d map(s)  %s  seam %.2f -> %.2f  (Ctrl+S: save)"
+msgstr "%s %.1fs  الخرائط: %d  %s  الحافة %.2f -> %.2f  (Ctrl+S: حفظ)"
+
+#: main.odin:549
+msgid "Open texture(s) - several maps of one material can be picked together"
+msgstr "فتح خامات - يمكن اختيار عدة خرائط لمادة واحدة معا"
+
+#: main.odin:569
+msgid "Save tiled texture - other maps of the set go next to it"
+msgstr "حفظ الخامة المبلطة - تحفظ خرائط المجموعة الأخرى بجانبها"
+
+#: main.odin:586
+#, c-format
+msgid "Saved %d map(s) to %s"
+msgstr "حفظت %d خريطة في %s"
+
+#: main.odin:587 main.odin:599
+#, c-format
+msgid "Saved %d, FAILED %d map(s) in %s"
+msgstr "حفظت %d، وفشلت %d خريطة في %s"
+
+#: main.odin:598
+#, c-format
+msgid "Saved %d map(s) as *_tiled.png in %s"
+msgstr "حفظت %d خريطة باسم *_tiled.png في %s"
+
+#: main.odin:650
+msgid "The texture as loaded. Drag on it to choose the part to use (Shift: a square), drag the selection to move it, right-click or Esc clears it. The thin outline is the trusted centre; a white one shows what the last result used."
+msgstr "الخامة كما حملت. اسحب عليها لاختيار الجزء المستخدم (Shift: مربع)، واسحب التحديد لنقله؛ النقر بالزر الأيمن أو Esc يلغيه. الإطار الرفيع هو المركز الموثوق؛ والإطار الأبيض يظهر ما استخدمته النتيجة الأخيرة."
+
+#: main.odin:651
+msgid "The result, repeated as often as Preview says, so you can check the seams. Save it with Ctrl+S."
+msgstr "النتيجة مكررة بقدر ما تحدده المعاينة، لتتحقق من الحواف. احفظها بـ Ctrl+S."
+
+#: main.odin:743
+msgid "Quick: smooth the seams only. Fast; good for noise-like textures (sand, gravel, concrete)."
+msgstr "سريع: تنعيم الحواف فقط. سريع التنفيذ؛ مناسب للخامات الشبيهة بالضوضاء (رمل، حصى، خرسانة)."
+
+#: main.odin:744
+msgid "Synth: also rebuild the structure across the seams from patches of the texture. Slower; for bricks, planks, stones."
+msgstr "Synth: يعيد أيضا بناء البنية عبر الحواف من رقع من الخامة. أبطأ؛ للطوب والألواح والحجارة."
+
+#: main.odin:746
+msgid "Full"
+msgstr "كاملة"
+
+#: main.odin:746 main.odin:758
+msgid "1K"
+msgstr ""
+
+#: main.odin:746 main.odin:758
+msgid "2K"
+msgstr ""
+
+#: main.odin:746 main.odin:758
+msgid "4K"
+msgstr ""
+
+#: main.odin:748
+msgid "Use the whole image."
+msgstr "استخدام الصورة كلها."
+
+#: main.odin:749
+msgid "Use a centred 1024 x 1024 part (drag it on the input to move it)."
+msgstr "استخدام جزء في المنتصف بحجم 1024 x 1024 (اسحبه على المدخل لنقله)."
+
+#: main.odin:750
+msgid "Use a centred 2048 x 2048 part (drag it on the input to move it)."
+msgstr "استخدام جزء في المنتصف بحجم 2048 x 2048 (اسحبه على المدخل لنقله)."
+
+#: main.odin:751
+msgid "Use a centred 4096 x 4096 part (drag it on the input to move it)."
+msgstr "استخدام جزء في المنتصف بحجم 4096 x 4096 (اسحبه على المدخل لنقله)."
+
+#: main.odin:753 main.odin:801
+msgid "Crop"
+msgstr "قص"
+
+#: main.odin:753
+msgid "Stretch"
+msgstr "مط"
+
+#: main.odin:755
+msgid "Fit to whole repeats by cutting the tile down."
+msgstr "المواءمة مع تكرارات كاملة بقص البلاطة."
+
+#: main.odin:756
+msgid "Fit to whole repeats by rescaling the tile slightly (keeps the whole selection)."
+msgstr "المواءمة مع تكرارات كاملة بتغيير حجم البلاطة قليلا (يبقى التحديد كله)."
+
+#: main.odin:758
+msgid "Fitted"
+msgstr "مواءم"
+
+#: main.odin:758
+msgid "Input"
+msgstr "المدخل"
+
+#: main.odin:760
+msgid "The size the fit gave (whole repeats, straightened)."
+msgstr "الحجم الذي أعطته المواءمة (تكرارات كاملة، مقوم)."
+
+#: main.odin:761
+msgid "The size of the selection, or of the whole photo."
+msgstr "حجم التحديد، أو الصورة كلها."
+
+#: main.odin:762
+msgid "1024 x 1024 pixels."
+msgstr "1024 x 1024 بكسل."
+
+#: main.odin:763
+msgid "2048 x 2048 pixels."
+msgstr "2048 x 2048 بكسل."
+
+#: main.odin:764
+msgid "4096 x 4096 pixels."
+msgstr "4096 x 4096 بكسل."
+
+#: main.odin:774
+msgid "FILE"
+msgstr "ملف"
+
+#: main.odin:775 main.odin:905
+msgid "Tile it"
+msgstr "تبليط"
+
+#: main.odin:775
+msgid "Make the texture tileable with the settings below (Space). Changing a setting afterwards runs it again by itself."
+msgstr "اجعل الخامة قابلة للتبليط بالإعدادات أدناه (المسافة). تغيير إعداد بعد ذلك يعيد التشغيل تلقائيا."
+
+#: main.odin:776 main.odin:904
+msgid "Open..."
+msgstr "فتح..."
+
+#: main.odin:776
+msgid "Open a texture, or several maps of one material at once (Ctrl+O). Dropping files into the window works too."
+msgstr "افتح خامة، أو عدة خرائط لمادة واحدة دفعة واحدة (Ctrl+O). إفلات الملفات في النافذة يعمل أيضا."
+
+#: main.odin:777 main.odin:906
+msgid "Save all"
+msgstr "حفظ الكل"
+
+#: main.odin:777 main.odin:906
+msgid "Save"
+msgstr "حفظ"
+
+#: main.odin:777
+msgid "Save next to the input as <name>_tiled.png (Ctrl+S); for a material set, every map."
+msgstr "احفظ بجانب المدخل باسم <name>_tiled.png (Ctrl+S)؛ ولمجموعة مادة، كل خريطة."
+
+#: main.odin:778 main.odin:907
+msgid "Save as..."
+msgstr "حفظ باسم..."
+
+#: main.odin:778 main.odin:907
+msgid "Choose where to save the shown map; the set's other maps go next to it."
+msgstr "اختر مكان حفظ الخريطة المعروضة؛ تحفظ خرائط المجموعة الأخرى بجانبها."
+
+#: main.odin:780
+msgid "TILING"
+msgstr "التبليط"
+
+#: main.odin:781
+msgid "How the seams are made to disappear."
+msgstr "كيف تجعل الحواف تختفي."
+
+#: main.odin:782
+msgid "Method"
+msgstr "الطريقة"
+
+#: main.odin:787
+msgid "Synth only"
+msgstr "Synth فقط"
+
+#: main.odin:788
+msgid "Synth: how wide the rebuilt band along each seam is, as a share of the short side."
+msgstr "Synth: عرض الشريط المعاد بناؤه على طول كل حافة، كنسبة من الضلع القصير."
+
+#: main.odin:789
+msgid "Band"
+msgstr "الشريط"
+
+#: main.odin:791
+msgid "Synth: which random patches fill the seams. The same seed gives the same result; type one to get a result back."
+msgstr "Synth: أي رقع عشوائية تملأ الحواف. البذرة نفسها تعطي النتيجة نفسها؛ اكتب واحدة لاستعادة نتيجة."
+
+#: main.odin:792
+msgid "Seed"
+msgstr "البذرة"
+
+#: main.odin:796
+msgid "New seed"
+msgstr "بذرة جديدة"
+
+#: main.odin:796
+msgid "Synth: try another random fill."
+msgstr "Synth: جرب ملئا عشوائيا آخر."
+
+#: main.odin:799
+msgid "FIT"
+msgstr "المواءمة"
+
+#: main.odin:800
+msgid "Which part of the photo is used. Drag on the input to choose any part."
+msgstr "أي جزء من الصورة يستخدم. اسحب على المدخل لاختيار أي جزء."
+
+#: main.odin:824
+msgid "Find a regular repeat (bricks, tiles, planks) and fit the tile to whole repeats, so the pattern runs on across the seams."
+msgstr "ابحث عن تكرار منتظم (طوب، بلاط، ألواح) ووائم البلاطة مع تكرارات كاملة، ليستمر النقش عبر الحواف."
+
+#: main.odin:825
+msgid "Repeat"
+msgstr "التكرار"
+
+#: main.odin:826
+msgid "Fit to repeat"
+msgstr "المواءمة مع التكرار"
+
+#: main.odin:828
+msgid "Fit to repeat is off"
+msgstr "المواءمة مع التكرار متوقفة"
+
+#: main.odin:834
+msgid "Rotate out a slight tilt (0.3 to 15 degrees) before tiling, so rows and joints run straight."
+msgstr "أزل ميلا طفيفا (من 0.3 إلى 15 درجة) قبل التبليط، لتستقيم الصفوف والفواصل."
+
+#: main.odin:835
+msgid "Tilt"
+msgstr "الميل"
+
+#: main.odin:836
+msgid "Straighten"
+msgstr "تقويم"
+
+#: main.odin:837
+msgid "The middle part of the selection that is trusted: the repeat is measured there, and Synth copies only from there (the thin outline on the input)."
+msgstr "الجزء الأوسط من التحديد الموثوق به: هناك يقاس التكرار، ولا ينسخ Synth إلا منه (الإطار الرفيع على المدخل)."
+
+#: main.odin:838
+msgid "Trusted centre"
+msgstr "المركز الموثوق"
+
+#: main.odin:841
+msgid "TONE"
+msgstr "النغمة"
+
+#: main.odin:842
+msgid "Even out the lighting: a vignette or a soft shadow would otherwise repeat visibly in every tile."
+msgstr "وحد الإضاءة: وإلا لتكرر التظليل الجانبي أو الظل الناعم بوضوح في كل بلاطة."
+
+#: main.odin:843
+msgid "Flatten"
+msgstr "تسوية"
+
+#: main.odin:845
+msgid "Even out local contrast, so busy and calm areas look alike across the tile."
+msgstr "وحد التباين المحلي، لتبدو المناطق المزدحمة والهادئة متشابهة عبر البلاطة."
+
+#: main.odin:846
+msgid "Even contrast"
+msgstr "توحيد التباين"
+
+#: main.odin:848
+msgid "How large the areas are that Flatten and Even contrast look at, as a share of the short side."
+msgstr "حجم المناطق التي تنظر إليها التسوية وتوحيد التباين، كنسبة من الضلع القصير."
+
+#: main.odin:849
+msgid "Scale"
+msgstr "المقياس"
+
+#: main.odin:852 main.odin:1128
+msgid "OUTPUT"
+msgstr "المخرج"
+
+#: main.odin:853
+msgid "The size of the saved tile."
+msgstr "حجم البلاطة المحفوظة."
+
+#: main.odin:854
+msgid "Size"
+msgstr "الحجم"
+
+#: main.odin:859
+msgid "VIEW"
+msgstr "عرض"
+
+#: main.odin:860
+msgid "How many copies of the result are shown per side, to check the seams."
+msgstr "كم نسخة من النتيجة تعرض في كل جانب، للتحقق من الحواف."
+
+#: main.odin:861
+msgid "Preview"
+msgstr "المعاينة"
+
+#: main.odin:864
+msgid "How the two panes show the pictures."
+msgstr "كيف تعرض اللوحتان الصورتين."
+
+#: main.odin:865
+msgid "Show"
+msgstr "طريقة العرض"
+
+#: main.odin:866
+msgid "Tile input too"
+msgstr "بلط المدخل أيضا"
+
+#: main.odin:866
+msgid "Show the input repeated the same way, to compare it with the result."
+msgstr "اعرض المدخل مكررا بالطريقة نفسها، لمقارنته بالنتيجة."
+
+#: main.odin:867
+msgid "Swap sides"
+msgstr "تبديل الجانبين"
+
+#: main.odin:867 main.odin:916
+msgid "Show the result first and the input second."
+msgstr "اعرض النتيجة أولا والمدخل ثانيا."
+
+#: main.odin:869
+msgid "Which map of the material set the panes show (Tab, or the keys 1 to 9)."
+msgstr "أي خريطة من مجموعة المادة تعرضها اللوحتان (Tab، أو المفاتيح من 1 إلى 9)."
+
+#: main.odin:870
+msgid "Map"
+msgstr "الخريطة"
+
+#: main.odin:879
+#, c-format
+msgid "Selection %d x %d at %d, %d (right-click on the input clears it)"
+msgstr "التحديد %d x %d عند %d، %d (النقر بالزر الأيمن على المدخل يلغيه)"
+
+#: main.odin:882
+msgid "Drag on the input to use only part of it."
+msgstr "اسحب على المدخل لاستخدام جزء منه فقط."
+
+#: main.odin:904
+msgid "Open a texture, or several maps of one material at once."
+msgstr "افتح خامة، أو عدة خرائط لمادة واحدة دفعة واحدة."
+
+#: main.odin:905
+msgid "Make the texture tileable with the panel's settings."
+msgstr "اجعل الخامة قابلة للتبليط بإعدادات اللوحة."
+
+#: main.odin:906
+msgid "Save next to the input as <name>_tiled.png (every map of a set)."
+msgstr "احفظ بجانب المدخل باسم <name>_tiled.png (كل خريطة في المجموعة)."
+
+#: main.odin:909
+msgid "Quit"
+msgstr "خروج"
+
+#: main.odin:916
+msgid "Swap input and output"
+msgstr "تبديل المدخل والمخرج"
+
+#: main.odin:920 ui/themefile.odin:74
+msgid "File"
+msgstr "ملف"
+
+#: main.odin:921
+msgid "Theme"
+msgstr "السمة"
+
+#: main.odin:922
+msgid "Language"
+msgstr "اللغة"
+
+#: main.odin:923
+msgid "Layout"
+msgstr "التخطيط"
+
+#: main.odin:999
+msgid "Drop a texture, or several maps of one material, into the window"
+msgstr "أفلت خامة، أو عدة خرائط لمادة واحدة، في النافذة"
+
+#: main.odin:1000 ui/menubar.odin:153 ui/menubar.odin:154 ui/menubar.odin:156
+#, c-format
+msgid "Theme: %s"
+msgstr "السمة: %s"
+
+#: main.odin:1081
+#, c-format
+msgid "Will load %s when the current run finishes"
+msgstr "سيحمل %s عند انتهاء التشغيل الحالي"
+
+#: main.odin:1126
+msgid "INPUT"
+msgstr "المدخل"
+
+#: main.odin:1126
+msgid "Drop a texture or material set here"
+msgstr "أفلت هنا خامة أو مجموعة مادة"
+
+#: main.odin:1128
+msgid "Press \"Tile it\" (or Space)"
+msgstr "اضغط «تبليط» (أو المسافة)"
+
+#: main.odin:1135
+msgid "Working..."
+msgstr "جار العمل..."
+
+#: main.odin:1135
+msgid "Rebuilding seams..."
+msgstr "جار إعادة بناء الحواف..."
+
+#: ui/layout.odin:14
+msgid "Mirror layout: automatic (by language)"
+msgstr "التخطيط المعكوس: تلقائي (حسب اللغة)"
+
+#: ui/layout.odin:14
+msgid "Left to right"
+msgstr "من اليسار إلى اليمين"
+
+#: ui/layout.odin:14
+msgid "Right to left (mirrored)"
+msgstr "من اليمين إلى اليسار (معكوس)"
+
+#: ui/layout.odin:16
+msgid "Lay the window out from the right for a right-to-left language (Arabic, Hebrew), from the left otherwise."
+msgstr "ابدأ تخطيط النافذة من اليمين للغة تكتب من اليمين إلى اليسار (العربية، العبرية)، ومن اليسار في غير ذلك."
+
+#: ui/layout.odin:17
+msgid "Always lay the window out from the left."
+msgstr "ابدأ تخطيط النافذة دائما من اليسار."
+
+#: ui/layout.odin:18
+msgid "Always lay the window out from the right, mirrored."
+msgstr "ابدأ تخطيط النافذة دائما من اليمين، معكوسا."
+
+#: ui/menubar.odin:71 ui/themefile.odin:74
+msgid "Dark"
+msgstr "داكن"
+
+#: ui/menubar.odin:71
+msgid "The built-in dark theme."
+msgstr "السمة الداكنة المدمجة."
+
+#: ui/menubar.odin:72 ui/themefile.odin:74
+msgid "Light"
+msgstr "فاتح"
+
+#: ui/menubar.odin:72
+msgid "The built-in light theme."
+msgstr "السمة الفاتحة المدمجة."
+
+#: ui/menubar.odin:75
+msgid "A theme file: colours and sizes over the dark or light theme."
+msgstr "ملف سمة: ألوان وأحجام فوق السمة الداكنة أو الفاتحة."
+
+#: ui/menubar.odin:76
+msgid "File (theme.ini)"
+msgstr "ملف (theme.ini)"
+
+#: ui/menubar.odin:85
+msgid "Load theme file..."
+msgstr "تحميل ملف سمة..."
+
+#: ui/menubar.odin:85
+msgid "Use a theme file from anywhere (.ini)."
+msgstr "استخدم ملف سمة من أي مكان (.ini)."
+
+#: ui/menubar.odin:86
+msgid "Open themes folder"
+msgstr "فتح مجلد السمات"
+
+#: ui/menubar.odin:86
+msgid "Opens the folder for your theme files, with an example to copy. Each .ini there shows in this menu."
+msgstr "يفتح مجلد ملفات السمات الخاصة بك، مع مثال للنسخ. كل ملف .ini هناك يظهر في هذه القائمة."
+
+#: ui/menubar.odin:93
+msgid "English"
+msgstr ""
+
+#: ui/menubar.odin:95
+msgid "Add a language..."
+msgstr "إضافة لغة..."
+
+#: ui/menubar.odin:95
+msgid "Makes a new language file from the template and opens its folder."
+msgstr "ينشئ ملف لغة جديدا من القالب ويفتح مجلده."
+
+#: ui/menubar.odin:132
+#, c-format
+msgid "Themes folder: %s. Each .ini there shows in the Theme menu; my_theme.ini is the Dark theme with every key, to copy and change."
+msgstr "مجلد السمات: %s. كل ملف .ini هناك يظهر في قائمة السمة؛ my_theme.ini هي السمة الداكنة بكل المفاتيح، للنسخ والتعديل."
+
+#: ui/menubar.odin:133
+msgid "Couldn't make the themes folder in the settings folder."
+msgstr "تعذر إنشاء مجلد السمات في مجلد الإعدادات."
+
+#: ui/menubar.odin:138
+#, c-format
+msgid "A new language: %s is opened. Rename it to <code>.po (pt_BR.po...), fill in its name and translations; it then shows in this menu. docs/translating.md has the details."
+msgstr "لغة جديدة: %s مفتوح. أعد تسميته إلى <code>.po (pt_BR.po...)، واملأ اسمها وترجماتها؛ عندها تظهر في هذه القائمة. التفاصيل في docs/translating.md."
+
+#: ui/menubar.odin:139
+msgid "Couldn't make a language file in the settings folder."
+msgstr "تعذر إنشاء ملف لغة في مجلد الإعدادات."
+
+#: ui/menubar.odin:172 ui/menubar.odin:173
+#, c-format
+msgid "Language: %s"
+msgstr "اللغة: %s"
+
+#: ui/panel.odin:237 ui/panel.odin:250
+msgid "Click the number to type one."
+msgstr "انقر على الرقم لكتابة رقم."
+
+#: ui/panel.odin:407
+msgid "Off"
+msgstr "إيقاف"
+
+#: bitmap/tile_material.odin:29
+msgid "Albedo"
+msgstr "ألبيدو"
+
+#: bitmap/tile_material.odin:30
+msgid "Normal"
+msgstr "العمودي"
+
+#: bitmap/tile_material.odin:31
+msgid "Roughness"
+msgstr "الخشونة"
+
+#: bitmap/tile_material.odin:32
+msgid "Metallic"
+msgstr "المعدنية"
+
+#: bitmap/tile_material.odin:33
+msgid "Height"
+msgstr "الارتفاع"
+
+#: bitmap/tile_material.odin:34
+msgid "AO"
+msgstr "AO"
+
+#: bitmap/tile_material.odin:35
+msgid "Other"
+msgstr "أخرى"

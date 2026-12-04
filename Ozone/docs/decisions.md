@@ -623,12 +623,12 @@ waifu026 (647k triangles): 131 s → 44 s; Lion 19.4 → 9.5 s. Same results.
 ## Languages
 
 - The interface texts are the English ones in the source. Other languages are gettext
-  `.po` files in `lang/`, keyed by the English text (lang.odin), so any .po editor and
+  `.po` files in `lang/`, keyed by the English text (Aftermath/ui/lang.odin), so any .po editor and
   translation site can be used. A missing translation shows the English text.
 - The panel controls and the status line translate their own texts, so most call
   sites need no change. `tools/potgen` writes the template `lang/ozoneuv.pot` from the
-  same call sites.
-- Fonts: one raylib font is built from several font files (fonts.odin). Each letter comes
+  same call sites (and the shared ones in Aftermath/ui).
+- Fonts: one raylib font is built from several font files (Aftermath/ui/fonts.odin). Each letter comes
   from the main font (the language's own, the theme's, else monospace) if it has it, else
   from a system font for its script (CJK, Hangul, Devanagari). Only the letters needed are
   loaded: ASCII, accented Latin, Cyrillic, the translation's letters and every language's

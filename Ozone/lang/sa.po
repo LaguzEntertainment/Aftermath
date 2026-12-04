@@ -206,3 +206,106 @@ msgstr "वर्णविन्याससञ्चिकां आनय..."
 msgid "Open themes folder"
 msgstr "वर्णविन्यासकोशम् उद्घाटय"
 
+#: gui.odin:1014 ui/menubar.odin:153 ui/menubar.odin:154 ui/menubar.odin:156
+#, c-format
+msgid "Theme: %s"
+msgstr "वर्णविन्यासः: %s"
+
+#: menubar.odin:24
+msgid "Open a model (.obj, .gltf, .glb, .fbx, .dae, .abc)."
+msgstr "प्रतिरूपम् उद्घाटय (.obj, .gltf, .glb, .fbx, .dae, .abc)।"
+
+#: menubar.odin:25
+msgid "Save the unwrapped model next to the original."
+msgstr "प्रसारितं प्रतिरूपं मूलस्य पार्श्वे रक्ष।"
+
+#: menubar.odin:26
+msgid "Save the unwrapped model under a name and format you choose."
+msgstr "प्रसारितं प्रतिरूपं त्वया चितेन नाम्ना रूपेण च रक्ष।"
+
+#: menubar.odin:31
+msgid "Back to the theme's own background (or none)."
+msgstr "वर्णविन्यासस्य स्वं पृष्ठभूमिं प्रति (अथवा न किमपि)।"
+
+#: menubar.odin:35
+msgid "A picture behind the settings panel."
+msgstr "विन्यासफलकस्य पृष्ठे चित्रम्।"
+
+#: menubar.odin:50
+msgid "Hide the views' small arrow buttons (this menu still moves the panes)."
+msgstr "दृश्यानां लघून् बाणकुड्मलान् गूहय (इयं सूची फलकानि अद्यापि चालयति)।"
+
+#: ui/layout.odin:14
+msgid "Mirror layout: automatic (by language)"
+msgstr "दर्पणविन्यासः: स्वयम् (भाषानुसारम्)"
+
+#: ui/layout.odin:14
+msgid "Left to right"
+msgstr "वामतः दक्षिणम्"
+
+#: ui/layout.odin:14
+msgid "Right to left (mirrored)"
+msgstr "दक्षिणतः वामम् (दर्पणवत्)"
+
+#: ui/layout.odin:16
+msgid "Lay the window out from the right for a right-to-left language (Arabic, Hebrew), from the left otherwise."
+msgstr "दक्षिणतः वामं लिख्यमानायै भाषायै (अरबी, हिब्रू) गवाक्षं दक्षिणतः रचय, अन्यथा वामतः।"
+
+#: ui/layout.odin:17
+msgid "Always lay the window out from the left."
+msgstr "सदा गवाक्षं वामतः रचय।"
+
+#: ui/layout.odin:18
+msgid "Always lay the window out from the right, mirrored."
+msgstr "सदा गवाक्षं दक्षिणतः दर्पणवत् रचय।"
+
+#: ui/menubar.odin:71
+msgid "The built-in dark theme."
+msgstr "अन्तर्निर्मितः कृष्णवर्णविन्यासः।"
+
+#: ui/menubar.odin:72
+msgid "The built-in light theme."
+msgstr "अन्तर्निर्मितः शुक्लवर्णविन्यासः।"
+
+#: ui/menubar.odin:75
+msgid "A theme file: colours and sizes over the dark or light theme."
+msgstr "वर्णविन्याससञ्चिका: कृष्णस्य शुक्लस्य वा उपरि वर्णाः परिमाणानि च।"
+
+#: ui/menubar.odin:76
+msgid "File (theme.ini)"
+msgstr "सञ्चिका (theme.ini)"
+
+#: ui/menubar.odin:85
+msgid "Use a theme file from anywhere (.ini)."
+msgstr "कुतश्चित् वर्णविन्याससञ्चिकाम् उपयुङ्क्ष्व (.ini)।"
+
+#: ui/menubar.odin:86
+msgid "Opens the folder for your theme files, with an example to copy. Each .ini there shows in this menu."
+msgstr "तव वर्णविन्याससञ्चिकानां कोशम् उद्घाटयति, प्रतिलिपियोग्येन उदाहरणेन सह। तत्रस्था प्रत्येका .ini अस्मिन् सूच्यां दृश्यते।"
+
+#: ui/menubar.odin:95
+msgid "Makes a new language file from the template and opens its folder."
+msgstr "प्रतिमानात् नवां भाषासञ्चिकां रचयित्वा तस्याः कोशम् उद्घाटयति।"
+
+#: ui/menubar.odin:132
+#, c-format
+msgid "Themes folder: %s. Each .ini there shows in the Theme menu; my_theme.ini is the Dark theme with every key, to copy and change."
+msgstr "वर्णविन्यासकोशः: %s। तत्रस्था प्रत्येका .ini वर्णविन्याससूच्यां दृश्यते; my_theme.ini सर्वकुञ्चिकायुक्तः कृष्णवर्णविन्यासः, प्रतिलेखितुं परिवर्तयितुं च।"
+
+#: ui/menubar.odin:133
+msgid "Couldn't make the themes folder in the settings folder."
+msgstr "विन्यासकोशे वर्णविन्यासकोशः रचयितुं न शक्यः।"
+
+#: ui/menubar.odin:138
+#, c-format
+msgid "A new language: %s is opened. Rename it to <code>.po (pt_BR.po...), fill in its name and translations; it then shows in this menu. docs/translating.md has the details."
+msgstr "नवा भाषा: %s उद्घाटिता। तस्याः नाम <code>.po (pt_BR.po...) इति परिवर्तय, नाम अनुवादान् च पूरय; ततः सा अस्यां सूच्यां दृश्यते। docs/translating.md इत्यत्र विस्तरः।"
+
+#: ui/menubar.odin:139
+msgid "Couldn't make a language file in the settings folder."
+msgstr "विन्यासकोशे भाषासञ्चिका रचयितुं न शक्या।"
+
+#: ui/menubar.odin:172 ui/menubar.odin:173
+#, c-format
+msgid "Language: %s"
+msgstr "भाषा: %s"

@@ -21,7 +21,7 @@ and two examples, not the plugins.
 ## How the GUI is kept out
 
 Everything is one package (`package ozone`) in the repository root,
-including the GUI (`gui.odin`, `theme.odin`, `dialogs.odin`, which import
+including the GUI (`gui.odin`, `themefile.odin`, `dialogs.odin`, which import
 raylib). The DLL is a second package in `dll/` that imports the root as a
 library (`import oz ".."`) and is built with `odin build dll
 -build-mode:dll`. Odin only generates and links code reachable from the

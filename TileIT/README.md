@@ -55,6 +55,30 @@ On the input pane, the bright amber frame is your selection, the thin amber outl
 trusted centre, and the white frame is the part the result was made from.
 Changing a setting re-runs automatically when you let go of it.
 
+Every control, menu item and pane has a tooltip: rest the mouse on it. A
+greyed-out control says why it is off (for example "Synth only").
+
+The window works like OzoneUV's (both use Aftermath's `ui` package):
+
+- **Menu bar**: File (Open, Tile it, Save, Save as, Quit), Theme, Language
+  and Layout.
+- **Theme**: Dark (amber on black) and Light are built in. A theme file
+  re-colours either one. Theme > Open themes folder opens the folder for your
+  own `.ini` files, with an example that lists every key; each file there
+  shows in the menu. Theme > Load theme file... takes one from anywhere.
+  `themes/dark.ini` and `themes/light.ini` are the built-in ones.
+- **Language**: English plus 13 built-in translations (Arabic, Chinese,
+  Finnish, French, German, Hebrew, Japanese, Russian, Sanskrit, Spanish,
+  Ukrainian, Vietnamese and, as a joke, reconstructed Proto-Germanic). Arabic
+  and Hebrew lay the window out mirrored. Language > Add a language... starts
+  a new one ([docs/translating.md](docs/translating.md)).
+- **Layout**: mirror the window (automatic by language, left to right, right
+  to left), and swap the input and output panes.
+- **Settings**: the window size, theme, language, layout and view options
+  are kept between sessions in `gui.ini` in the settings folder
+  (`%LOCALAPPDATA%\TileIT` on Windows, `~/.config/TileIT` on Linux,
+  `~/Library/Application Support/TileIT` on macOS).
+
 **CLI**:
 
 ```
@@ -147,7 +171,9 @@ seed give byte-identical output on any machine.
 | File | Contents |
 |---|---|
 | `main.odin` | CLI, GUI (raylib/raygui), background job, selection |
-| `theme.odin` | Amber-on-black theme, system font, toolbar auto-layout |
+| `theme.odin` | The amber palette, Aftermath ui set-up, settings between sessions (`gui.ini`) |
+| `themes/` | The built-in Dark and Light theme files |
+| `lang/` | Translations (`.po`, built in) and the template `tileit.pot` |
 
 The tiling engine is Aftermath's (`Aftermath/bitmap`, the `tile_*.odin` files):
 
@@ -169,7 +195,8 @@ elsewhere), with TileIT's filters and titles from `main.odin`.
 
 Debug: `-define:TILEIT_TRACE=true` logs solver iterations, repeat candidates
 and tilt measurement. Hidden commands: `--autotest FILE OUT.png` (drives the GUI
-and saves screenshots), `--make-test-set ALBEDO DIR NAME`, `--check-normals H N`,
+and saves screenshots; `TILEIT_THEME`, `TILEIT_LANG`, `TILEIT_MENU`, `TILEIT_TIPAT`, `TILEIT_MIRROR`,
+`TILEIT_WINDOW` pick what they show: `tools/gui_shots.ps1`), `--make-test-set ALBEDO DIR NAME`, `--check-normals H N`,
 `--rotate IN OUT DEG`, `--bluish IMG`.
 
 ## Known limitations

@@ -14,6 +14,7 @@ package ozone
 // panel's width, between the views their split.
 
 import "core:fmt"
+import "aftermath:ui"
 import "core:math"
 import rl "vendor:raylib"
 
@@ -22,23 +23,12 @@ PANE_NAMES := [Pane]string{.Panel = "Settings panel", .Model = "Model view", .UV
 DEFAULT_PANES :: [3]Pane{.Panel, .Model, .UV}
 pane_order := DEFAULT_PANES // left to right, before mirroring
 
-Mirror_Mode :: enum u8 { Auto, Off, On }
-mirror_mode: Mirror_Mode
 pane_arrows_hidden: bool // Layout > Hide movement arrows: the views' ← → buttons not shown (the menu still moves panes)
-
-// Called once per frame: whether the layout is mirrored now.
-ui_mirror_update :: proc() {
-	switch mirror_mode {
-	case .Auto: ui_rtl = lang_rtl
-	case .Off: ui_rtl = false
-	case .On: ui_rtl = true
-	}
-}
 
 // The panes from left to right as shown (reversed when mirrored).
 shown_panes :: proc() -> [3]Pane {
 	o := pane_order
-	if ui_rtl do o[0], o[2] = o[2], o[0]
+	if ui.ui_rtl do o[0], o[2] = o[2], o[0]
 	return o
 }
 
@@ -106,14 +96,14 @@ pane_move :: proc(p: Pane, dir: int) {
 	j := i + dir
 	if j < 0 || j > 2 do return
 	o[i], o[j] = o[j], o[i]
-	if ui_rtl do o[0], o[2] = o[2], o[0] // stored in the order before mirroring
+	if ui.ui_rtl do o[0], o[2] = o[2], o[0] // stored in the order before mirroring
 	pane_order = o
 }
 
 // The ← → buttons in a view's title row (at its top right).
 @(private = "file")
 pane_buttons :: proc(p: Pane, area: rl.Rectangle) -> (left, right: rl.Rectangle) {
-	s: f32 = SMALL_SIZE + 6
+	s: f32 = ui.SMALL_SIZE + 6
 	right = {area.x + area.width - s - 6, area.y + 5, s, s}
 	left = {right.x - s - 3, right.y, s, s}
 	return
@@ -142,15 +132,15 @@ pane_buttons_draw :: proc() {
 	rects, _ := pane_layout()
 	o := shown_panes()
 	m := rl.GetMousePosition()
-	if ui_mouse_blocked do m = {-1e6, -1e6}
+	if ui.ui_mouse_blocked do m = {-1e6, -1e6}
 	for p in ([]Pane{.Model, .UV}) {
 		l, r := pane_buttons(p, rects[p])
 		for b, side in ([2]rl.Rectangle{l, r}) {
 			can := !(side == 0 && o[0] == p) && !(side == 1 && o[2] == p)
 			hot := can && rl.CheckCollisionPointRec(m, b)
-			rl.DrawRectangleRec(b, hot ? PANEL_HOVER : PANEL)
-			rl.DrawRectangleLinesEx(b, 1, hot ? ACCENT_MID : ACCENT_DARK)
-			draw_text_centred(side == 0 ? "←" : "→", b.x + b.width / 2, b.y + b.height / 2, SMALL_SIZE, can ? (hot ? ACCENT_BRIGHT : ACCENT_MID) : ACCENT_DARK)
+			rl.DrawRectangleRec(b, hot ? ui.PANEL_HOVER : ui.PANEL)
+			rl.DrawRectangleLinesEx(b, 1, hot ? ui.ACCENT_MID : ui.ACCENT_DARK)
+			draw_text_centred(side == 0 ? "←" : "→", b.x + b.width / 2, b.y + b.height / 2, ui.SMALL_SIZE, can ? (hot ? ui.ACCENT_BRIGHT : ui.ACCENT_MID) : ui.ACCENT_DARK)
 			ui_tip(b, side == 0 ? "Move this view one place to the left (Layout menu: any pane, also the settings panel)." : "Move this view one place to the right (Layout menu: any pane, also the settings panel).", can)
 		}
 	}
@@ -158,13 +148,13 @@ pane_buttons_draw :: proc() {
 
 panes_selftest :: proc(check: proc(failures: ^int, ok: bool, what: string, args: ..any), failures: ^int) {
 	fmt.println("panes")
-	saved_order, saved_rtl := pane_order, ui_rtl
-	defer { pane_order, ui_rtl = saved_order, saved_rtl }
-	pane_order, ui_rtl = DEFAULT_PANES, false
+	saved_order, saved_rtl := pane_order, ui.ui_rtl
+	defer { pane_order, ui.ui_rtl = saved_order, saved_rtl }
+	pane_order, ui.ui_rtl = DEFAULT_PANES, false
 	pane_move(.UV, -1) // panel, UV, model
 	pane_move(.Panel, 1) // UV, panel, model
 	a := pane_order
-	ui_rtl = true // mirrored: shown model, panel, UV
+	ui.ui_rtl = true // mirrored: shown model, panel, UV
 	shown := shown_panes()
 	pane_move(.Model, 1) // as shown: panel, model, UV -> stored UV, model, panel
 	pane_move(.UV, 1) // already last as shown: nothing

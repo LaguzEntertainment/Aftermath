@@ -1,0 +1,579 @@
+# TileIT: Hebrew (complete draft; a native speaker's review is welcome). Right to left: the window mirrors. docs/translating.md says how to change it.
+msgid ""
+msgstr ""
+"Project-Id-Version: TileIT\n"
+"Language: he\n"
+"X-TileIT-Name: עברית\n"
+"X-TileIT-Font: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: main.odin:467
+#, c-format
+msgid "Could not load %s (%s)"
+msgstr "לא ניתן לטעון את %s (%s)"
+
+#: main.odin:481
+msgid "skipped"
+msgstr "דולגו"
+
+#: main.odin:483
+#, c-format
+msgid "%s  %dx%d  %s  seam score %.2f%s  -  press Tile it (or Space)"
+msgstr "%s  %dx%d  %s  ציון תפרים %.2f%s  -  לחצו „ריצוף” (או רווח)"
+
+#: main.odin:536 main.odin:741
+msgid "Quick"
+msgstr "מהיר"
+
+#: main.odin:536
+#, c-format
+msgid "Synth seed %d"
+msgstr "Synth, זרע %d"
+
+#: main.odin:536 main.odin:741
+msgid "Synth"
+msgstr "Synth"
+
+#: main.odin:537
+#, c-format
+msgid "%s %.1fs  %d map(s)  %s  seam %.2f -> %.2f  (Ctrl+S: save)"
+msgstr "%s %.1fs  מפות: %d  %s  תפר %.2f -> %.2f  (Ctrl+S: שמירה)"
+
+#: main.odin:549
+msgid "Open texture(s) - several maps of one material can be picked together"
+msgstr "פתיחת טקסטורות - אפשר לבחור יחד כמה מפות של אותו חומר"
+
+#: main.odin:569
+msgid "Save tiled texture - other maps of the set go next to it"
+msgstr "שמירת הטקסטורה המרוצפת - שאר המפות של הסט נשמרות לידה"
+
+#: main.odin:586
+#, c-format
+msgid "Saved %d map(s) to %s"
+msgstr "נשמרו %d מפות ב־%s"
+
+#: main.odin:587 main.odin:599
+#, c-format
+msgid "Saved %d, FAILED %d map(s) in %s"
+msgstr "נשמרו %d, %d מפות נכשלו ב־%s"
+
+#: main.odin:598
+#, c-format
+msgid "Saved %d map(s) as *_tiled.png in %s"
+msgstr "נשמרו %d מפות בשם *_tiled.png ב־%s"
+
+#: main.odin:650
+msgid "The texture as loaded. Drag on it to choose the part to use (Shift: a square), drag the selection to move it, right-click or Esc clears it. The thin outline is the trusted centre; a white one shows what the last result used."
+msgstr "הטקסטורה כפי שנטענה. גררו עליה כדי לבחור את החלק שבו משתמשים (Shift: ריבוע), גררו את הבחירה כדי להזיז אותה; לחיצה ימנית או Esc מבטלות אותה. המסגרת הדקה היא המרכז המהימן; מסגרת לבנה מראה במה השתמשה התוצאה האחרונה."
+
+#: main.odin:651
+msgid "The result, repeated as often as Preview says, so you can check the seams. Save it with Ctrl+S."
+msgstr "התוצאה, חוזרת כמה פעמים שנקבע בתצוגה מקדימה, כדי לבדוק את התפרים. שמירה ב־Ctrl+S."
+
+#: main.odin:743
+msgid "Quick: smooth the seams only. Fast; good for noise-like textures (sand, gravel, concrete)."
+msgstr "מהיר: רק החלקת התפרים. זריז; טוב לטקסטורות דמויות רעש (חול, חצץ, בטון)."
+
+#: main.odin:744
+msgid "Synth: also rebuild the structure across the seams from patches of the texture. Slower; for bricks, planks, stones."
+msgstr "Synth: גם בונה מחדש את המבנה לאורך התפרים מטלאים של הטקסטורה. איטי יותר; ללבנים, קרשים, אבנים."
+
+#: main.odin:746
+msgid "Full"
+msgstr "מלא"
+
+#: main.odin:746 main.odin:758
+msgid "1K"
+msgstr ""
+
+#: main.odin:746 main.odin:758
+msgid "2K"
+msgstr ""
+
+#: main.odin:746 main.odin:758
+msgid "4K"
+msgstr ""
+
+#: main.odin:748
+msgid "Use the whole image."
+msgstr "שימוש בכל התמונה."
+
+#: main.odin:749
+msgid "Use a centred 1024 x 1024 part (drag it on the input to move it)."
+msgstr "שימוש בחלק ממורכז של 1024 x 1024 (גררו אותו על הקלט כדי להזיז)."
+
+#: main.odin:750
+msgid "Use a centred 2048 x 2048 part (drag it on the input to move it)."
+msgstr "שימוש בחלק ממורכז של 2048 x 2048 (גררו אותו על הקלט כדי להזיז)."
+
+#: main.odin:751
+msgid "Use a centred 4096 x 4096 part (drag it on the input to move it)."
+msgstr "שימוש בחלק ממורכז של 4096 x 4096 (גררו אותו על הקלט כדי להזיז)."
+
+#: main.odin:753 main.odin:801
+msgid "Crop"
+msgstr "חיתוך"
+
+#: main.odin:753
+msgid "Stretch"
+msgstr "מתיחה"
+
+#: main.odin:755
+msgid "Fit to whole repeats by cutting the tile down."
+msgstr "התאמה למספר שלם של חזרות על ידי קיצוץ האריח."
+
+#: main.odin:756
+msgid "Fit to whole repeats by rescaling the tile slightly (keeps the whole selection)."
+msgstr "התאמה למספר שלם של חזרות על ידי שינוי קנה מידה קל של האריח (כל הבחירה נשמרת)."
+
+#: main.odin:758
+msgid "Fitted"
+msgstr "מותאם"
+
+#: main.odin:758
+msgid "Input"
+msgstr "קלט"
+
+#: main.odin:760
+msgid "The size the fit gave (whole repeats, straightened)."
+msgstr "הגודל שההתאמה נתנה (חזרות שלמות, מיושר)."
+
+#: main.odin:761
+msgid "The size of the selection, or of the whole photo."
+msgstr "גודל הבחירה, או של כל התמונה."
+
+#: main.odin:762
+msgid "1024 x 1024 pixels."
+msgstr "1024 x 1024 פיקסלים."
+
+#: main.odin:763
+msgid "2048 x 2048 pixels."
+msgstr "2048 x 2048 פיקסלים."
+
+#: main.odin:764
+msgid "4096 x 4096 pixels."
+msgstr "4096 x 4096 פיקסלים."
+
+#: main.odin:774
+msgid "FILE"
+msgstr "קובץ"
+
+#: main.odin:775 main.odin:905
+msgid "Tile it"
+msgstr "ריצוף"
+
+#: main.odin:775
+msgid "Make the texture tileable with the settings below (Space). Changing a setting afterwards runs it again by itself."
+msgstr "הופך את הטקסטורה לניתנת לריצוף עם ההגדרות שלמטה (רווח). שינוי הגדרה אחר כך מריץ אותו שוב מעצמו."
+
+#: main.odin:776 main.odin:904
+msgid "Open..."
+msgstr "פתח..."
+
+#: main.odin:776
+msgid "Open a texture, or several maps of one material at once (Ctrl+O). Dropping files into the window works too."
+msgstr "פתיחת טקסטורה, או כמה מפות של חומר אחד בבת אחת (Ctrl+O). אפשר גם לשחרר קבצים לתוך החלון."
+
+#: main.odin:777 main.odin:906
+msgid "Save all"
+msgstr "שמירת הכול"
+
+#: main.odin:777 main.odin:906
+msgid "Save"
+msgstr "שמור"
+
+#: main.odin:777
+msgid "Save next to the input as <name>_tiled.png (Ctrl+S); for a material set, every map."
+msgstr "שמירה ליד הקלט בשם <name>_tiled.png (Ctrl+S); בסט חומר, כל מפה."
+
+#: main.odin:778 main.odin:907
+msgid "Save as..."
+msgstr "שמור בשם..."
+
+#: main.odin:778 main.odin:907
+msgid "Choose where to save the shown map; the set's other maps go next to it."
+msgstr "בחירת המקום לשמירת המפה המוצגת; שאר המפות של הסט נשמרות לידה."
+
+#: main.odin:780
+msgid "TILING"
+msgstr "ריצוף"
+
+#: main.odin:781
+msgid "How the seams are made to disappear."
+msgstr "איך גורמים לתפרים להיעלם."
+
+#: main.odin:782
+msgid "Method"
+msgstr "שיטה"
+
+#: main.odin:787
+msgid "Synth only"
+msgstr "רק Synth"
+
+#: main.odin:788
+msgid "Synth: how wide the rebuilt band along each seam is, as a share of the short side."
+msgstr "Synth: רוחב הרצועה הנבנית מחדש לאורך כל תפר, כחלק מהצלע הקצרה."
+
+#: main.odin:789
+msgid "Band"
+msgstr "רצועה"
+
+#: main.odin:791
+msgid "Synth: which random patches fill the seams. The same seed gives the same result; type one to get a result back."
+msgstr "Synth: אילו טלאים אקראיים ממלאים את התפרים. אותו זרע נותן אותה תוצאה; הקלידו זרע כדי לקבל תוצאה בחזרה."
+
+#: main.odin:792
+msgid "Seed"
+msgstr "זרע"
+
+#: main.odin:796
+msgid "New seed"
+msgstr "זרע חדש"
+
+#: main.odin:796
+msgid "Synth: try another random fill."
+msgstr "Synth: לנסות מילוי אקראי אחר."
+
+#: main.odin:799
+msgid "FIT"
+msgstr "התאמה"
+
+#: main.odin:800
+msgid "Which part of the photo is used. Drag on the input to choose any part."
+msgstr "באיזה חלק של התמונה משתמשים. גררו על הקלט כדי לבחור כל חלק."
+
+#: main.odin:824
+msgid "Find a regular repeat (bricks, tiles, planks) and fit the tile to whole repeats, so the pattern runs on across the seams."
+msgstr "מציאת חזרה סדירה (לבנים, אריחים, קרשים) והתאמת האריח למספר שלם של חזרות, כדי שהדוגמה תימשך מעבר לתפרים."
+
+#: main.odin:825
+msgid "Repeat"
+msgstr "חזרה"
+
+#: main.odin:826
+msgid "Fit to repeat"
+msgstr "התאמה לחזרה"
+
+#: main.odin:828
+msgid "Fit to repeat is off"
+msgstr "התאמה לחזרה כבויה"
+
+#: main.odin:834
+msgid "Rotate out a slight tilt (0.3 to 15 degrees) before tiling, so rows and joints run straight."
+msgstr "סיבוב לביטול הטיה קלה (0.3 עד 15 מעלות) לפני הריצוף, כדי ששורות ומישקים יהיו ישרים."
+
+#: main.odin:835
+msgid "Tilt"
+msgstr "הטיה"
+
+#: main.odin:836
+msgid "Straighten"
+msgstr "יישור"
+
+#: main.odin:837
+msgid "The middle part of the selection that is trusted: the repeat is measured there, and Synth copies only from there (the thin outline on the input)."
+msgstr "החלק האמצעי של הבחירה שסומכים עליו: שם נמדדת החזרה, ו־Synth מעתיק רק משם (המסגרת הדקה על הקלט)."
+
+#: main.odin:838
+msgid "Trusted centre"
+msgstr "מרכז מהימן"
+
+#: main.odin:841
+msgid "TONE"
+msgstr "גוון"
+
+#: main.odin:842
+msgid "Even out the lighting: a vignette or a soft shadow would otherwise repeat visibly in every tile."
+msgstr "השוואת התאורה: אחרת וינייטה או צל רך היו חוזרים באופן גלוי בכל אריח."
+
+#: main.odin:843
+msgid "Flatten"
+msgstr "השטחה"
+
+#: main.odin:845
+msgid "Even out local contrast, so busy and calm areas look alike across the tile."
+msgstr "השוואת הניגודיות המקומית, כדי שאזורים עמוסים ושקטים ייראו דומים בכל האריח."
+
+#: main.odin:846
+msgid "Even contrast"
+msgstr "השוואת ניגודיות"
+
+#: main.odin:848
+msgid "How large the areas are that Flatten and Even contrast look at, as a share of the short side."
+msgstr "כמה גדולים האזורים שבהם מתבוננות השטחה והשוואת ניגודיות, כחלק מהצלע הקצרה."
+
+#: main.odin:849
+msgid "Scale"
+msgstr "קנה מידה"
+
+#: main.odin:852 main.odin:1128
+msgid "OUTPUT"
+msgstr "פלט"
+
+#: main.odin:853
+msgid "The size of the saved tile."
+msgstr "גודל האריח הנשמר."
+
+#: main.odin:854
+msgid "Size"
+msgstr "גודל"
+
+#: main.odin:859
+msgid "VIEW"
+msgstr "תצוגה"
+
+#: main.odin:860
+msgid "How many copies of the result are shown per side, to check the seams."
+msgstr "כמה עותקים של התוצאה מוצגים בכל צד, כדי לבדוק את התפרים."
+
+#: main.odin:861
+msgid "Preview"
+msgstr "תצוגה מקדימה"
+
+#: main.odin:864
+msgid "How the two panes show the pictures."
+msgstr "איך שתי החלוניות מציגות את התמונות."
+
+#: main.odin:865
+msgid "Show"
+msgstr "הצגה"
+
+#: main.odin:866
+msgid "Tile input too"
+msgstr "לרצף גם את הקלט"
+
+#: main.odin:866
+msgid "Show the input repeated the same way, to compare it with the result."
+msgstr "הצגת הקלט חוזר באותו אופן, כדי להשוות אותו לתוצאה."
+
+#: main.odin:867
+msgid "Swap sides"
+msgstr "החלפת צדדים"
+
+#: main.odin:867 main.odin:916
+msgid "Show the result first and the input second."
+msgstr "הצגת התוצאה קודם והקלט אחריה."
+
+#: main.odin:869
+msgid "Which map of the material set the panes show (Tab, or the keys 1 to 9)."
+msgstr "איזו מפה של סט החומר מוצגת בחלוניות (Tab, או המקשים 1 עד 9)."
+
+#: main.odin:870
+msgid "Map"
+msgstr "מפה"
+
+#: main.odin:879
+#, c-format
+msgid "Selection %d x %d at %d, %d (right-click on the input clears it)"
+msgstr "בחירה %d x %d ב־%d, %d (לחיצה ימנית על הקלט מבטלת אותה)"
+
+#: main.odin:882
+msgid "Drag on the input to use only part of it."
+msgstr "גררו על הקלט כדי להשתמש רק בחלק ממנו."
+
+#: main.odin:904
+msgid "Open a texture, or several maps of one material at once."
+msgstr "פתיחת טקסטורה, או כמה מפות של חומר אחד בבת אחת."
+
+#: main.odin:905
+msgid "Make the texture tileable with the panel's settings."
+msgstr "הפיכת הטקסטורה לניתנת לריצוף עם הגדרות הלוח."
+
+#: main.odin:906
+msgid "Save next to the input as <name>_tiled.png (every map of a set)."
+msgstr "שמירה ליד הקלט בשם <name>_tiled.png (כל מפה של סט)."
+
+#: main.odin:909
+msgid "Quit"
+msgstr "יציאה"
+
+#: main.odin:916
+msgid "Swap input and output"
+msgstr "החלפת קלט ופלט"
+
+#: main.odin:920 ui/themefile.odin:74
+msgid "File"
+msgstr "קובץ"
+
+#: main.odin:921
+msgid "Theme"
+msgstr "ערכת נושא"
+
+#: main.odin:922
+msgid "Language"
+msgstr "שפה"
+
+#: main.odin:923
+msgid "Layout"
+msgstr "פריסה"
+
+#: main.odin:999
+msgid "Drop a texture, or several maps of one material, into the window"
+msgstr "שחררו לתוך החלון טקסטורה, או כמה מפות של חומר אחד"
+
+#: main.odin:1000 ui/menubar.odin:153 ui/menubar.odin:154 ui/menubar.odin:156
+#, c-format
+msgid "Theme: %s"
+msgstr "ערכת נושא: %s"
+
+#: main.odin:1081
+#, c-format
+msgid "Will load %s when the current run finishes"
+msgstr "%s ייטען כשהריצה הנוכחית תסתיים"
+
+#: main.odin:1126
+msgid "INPUT"
+msgstr "קלט"
+
+#: main.odin:1126
+msgid "Drop a texture or material set here"
+msgstr "שחררו כאן טקסטורה או סט חומר"
+
+#: main.odin:1128
+msgid "Press \"Tile it\" (or Space)"
+msgstr "לחצו „ריצוף” (או רווח)"
+
+#: main.odin:1135
+msgid "Working..."
+msgstr "עובד..."
+
+#: main.odin:1135
+msgid "Rebuilding seams..."
+msgstr "בונה תפרים מחדש..."
+
+#: ui/layout.odin:14
+msgid "Mirror layout: automatic (by language)"
+msgstr "פריסה מראתית: אוטומטית (לפי השפה)"
+
+#: ui/layout.odin:14
+msgid "Left to right"
+msgstr "משמאל לימין"
+
+#: ui/layout.odin:14
+msgid "Right to left (mirrored)"
+msgstr "מימין לשמאל (במראה)"
+
+#: ui/layout.odin:16
+msgid "Lay the window out from the right for a right-to-left language (Arabic, Hebrew), from the left otherwise."
+msgstr "פריסת החלון מימין עבור שפה הנכתבת מימין לשמאל (ערבית, עברית), ומשמאל אחרת."
+
+#: ui/layout.odin:17
+msgid "Always lay the window out from the left."
+msgstr "תמיד לפרוס את החלון משמאל."
+
+#: ui/layout.odin:18
+msgid "Always lay the window out from the right, mirrored."
+msgstr "תמיד לפרוס את החלון מימין, במראה."
+
+#: ui/menubar.odin:71 ui/themefile.odin:74
+msgid "Dark"
+msgstr "כהה"
+
+#: ui/menubar.odin:71
+msgid "The built-in dark theme."
+msgstr "ערכת הנושא הכהה המובנית."
+
+#: ui/menubar.odin:72 ui/themefile.odin:74
+msgid "Light"
+msgstr "בהיר"
+
+#: ui/menubar.odin:72
+msgid "The built-in light theme."
+msgstr "ערכת הנושא הבהירה המובנית."
+
+#: ui/menubar.odin:75
+msgid "A theme file: colours and sizes over the dark or light theme."
+msgstr "קובץ ערכת נושא: צבעים וגדלים מעל ערכת הנושא הכהה או הבהירה."
+
+#: ui/menubar.odin:76
+msgid "File (theme.ini)"
+msgstr "קובץ (theme.ini)"
+
+#: ui/menubar.odin:85
+msgid "Load theme file..."
+msgstr "טעינת קובץ ערכת נושא..."
+
+#: ui/menubar.odin:85
+msgid "Use a theme file from anywhere (.ini)."
+msgstr "שימוש בקובץ ערכת נושא מכל מקום (.ini)."
+
+#: ui/menubar.odin:86
+msgid "Open themes folder"
+msgstr "פתיחת תיקיית ערכות הנושא"
+
+#: ui/menubar.odin:86
+msgid "Opens the folder for your theme files, with an example to copy. Each .ini there shows in this menu."
+msgstr "פותח את התיקייה לקובצי ערכות הנושא שלכם, עם דוגמה להעתקה. כל .ini שם מופיע בתפריט הזה."
+
+#: ui/menubar.odin:93
+msgid "English"
+msgstr ""
+
+#: ui/menubar.odin:95
+msgid "Add a language..."
+msgstr "הוספת שפה..."
+
+#: ui/menubar.odin:95
+msgid "Makes a new language file from the template and opens its folder."
+msgstr "יוצר קובץ שפה חדש מהתבנית ופותח את התיקייה שלו."
+
+#: ui/menubar.odin:132
+#, c-format
+msgid "Themes folder: %s. Each .ini there shows in the Theme menu; my_theme.ini is the Dark theme with every key, to copy and change."
+msgstr "תיקיית ערכות הנושא: %s. כל .ini שם מופיע בתפריט ערכת נושא; my_theme.ini היא ערכת הנושא הכהה עם כל המפתחות, להעתקה ולשינוי."
+
+#: ui/menubar.odin:133
+msgid "Couldn't make the themes folder in the settings folder."
+msgstr "לא ניתן ליצור את תיקיית ערכות הנושא בתיקיית ההגדרות."
+
+#: ui/menubar.odin:138
+#, c-format
+msgid "A new language: %s is opened. Rename it to <code>.po (pt_BR.po...), fill in its name and translations; it then shows in this menu. docs/translating.md has the details."
+msgstr "שפה חדשה: %s נפתח. שנו את שמו ל־<code>.po (pt_BR.po...), מלאו את שמה ואת התרגומים; אז היא תופיע בתפריט הזה. הפרטים ב־docs/translating.md."
+
+#: ui/menubar.odin:139
+msgid "Couldn't make a language file in the settings folder."
+msgstr "לא ניתן ליצור קובץ שפה בתיקיית ההגדרות."
+
+#: ui/menubar.odin:172 ui/menubar.odin:173
+#, c-format
+msgid "Language: %s"
+msgstr "שפה: %s"
+
+#: ui/panel.odin:237 ui/panel.odin:250
+msgid "Click the number to type one."
+msgstr "לחצו על המספר כדי להקליד אחד."
+
+#: ui/panel.odin:407
+msgid "Off"
+msgstr "כבוי"
+
+#: bitmap/tile_material.odin:29
+msgid "Albedo"
+msgstr "אלבדו"
+
+#: bitmap/tile_material.odin:30
+msgid "Normal"
+msgstr "נורמל"
+
+#: bitmap/tile_material.odin:31
+msgid "Roughness"
+msgstr "חספוס"
+
+#: bitmap/tile_material.odin:32
+msgid "Metallic"
+msgstr "מתכתיות"
+
+#: bitmap/tile_material.odin:33
+msgid "Height"
+msgstr "גובה"
+
+#: bitmap/tile_material.odin:34
+msgid "AO"
+msgstr "AO"
+
+#: bitmap/tile_material.odin:35
+msgid "Other"
+msgstr "אחר"

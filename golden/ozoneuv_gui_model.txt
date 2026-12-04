@@ -1,0 +1,9 @@
+# OzoneUV GUI screenshots with a model (tools/gui_shots.ps1), compared by
+# counting differing pixels (tools/gui_compare.ps1): the 3D and UV views and
+# the timings vary by a few hundred pixels from run to run. Tooltips need a
+# model: without one the picture is taken before a tooltip shows.
+sphere   | Ozone/samples/sphere.obj |
+lights   | Ozone/samples/sphere.obj | OZONE_THEME=light
+tipm     | Ozone/samples/sphere.obj | OZONE_TIPAT=200_300
+tipj     | Ozone/samples/sphere.obj | OZONE_TIPAT=60_75 OZONE_LANG=ja
+tipr     | Ozone/samples/sphere.obj | OZONE_TIPAT=1300_400 OZONE_LANG=ar

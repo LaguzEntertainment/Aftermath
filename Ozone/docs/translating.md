@@ -59,17 +59,24 @@ Update from POT file; with gettext, run `msgmerge -U lang/ru.po
 lang/ozoneuv.pot`. Both keep existing translations and add the new texts
 empty.
 
-To make the template after changing the source:
+To make the template after changing the source (from the repository's root):
 
 ```
-odin run tools/potgen -- . lang/ozoneuv.pot
+odin run tools/potgen -- OzoneUV Ozone/lang/ozoneuv.pot Ozone Aftermath/ui
 ```
 
-The tool collects the texts written directly in `tr(...)`, in the panel
+The template holds OzoneUV's own texts and the ones it shares with TileIT
+through Aftermath's `ui` package (the Theme, Language and Layout menus, the
+panel's notes); those carry references like `ui/menubar.odin:71`. A
+translation of a shared text can be copied between the two tools'
+language files. The tool collects the texts written directly in `tr(...)`, in the panel
 controls, which translate their own texts (`panel_field`, `panel_check`,
 `panel_button`, `panel_choice`, `panel_section`, `panel_note`,
-`panel_slider`, `panel_number`, `ui_tip`, `set_status`, `result_item`), in the `*_NAMES` and `*_LABELS` lists, after `label =` and `title =` (the menu
-bar), and in tooltip variables (names ending in `tip`, `ui_why`, `why_free`). A new text
+`panel_slider`, `panel_number`, `ui_tip`, `set_status`, `result_item`,
+`item` for menu items, `shared_status`), in the `*_NAMES`, `*_LABELS` and
+`*_TIPS` lists and `*_TIP` constants, after `label =` and `title =` (the menu
+bar), and in tooltip variables and arguments (names ending in `tip`, `ui_why`,
+`why_free`). Key names after `shortcut =` are left out. A new text
 anywhere else needs `tr(...)` where it is drawn.
 
 ## Fonts
@@ -92,7 +99,7 @@ anywhere else needs `tr(...)` where it is drawn.
 
 - Right-to-left languages (Arabic, Hebrew, Persian, Urdu) work. Write
   translations in normal (reading) order, as any editor does; all text is put
-  into display order when drawn (bidi.odin): right-to-left runs reversed,
+  into display order when drawn (Aftermath/ui/bidi.odin): right-to-left runs reversed,
   Latin words and numbers inside them left to right, brackets mirrored, and
   Arabic letters in their joined forms (isolated, initial, medial, final; lam
   + alef as one ligature). File names and filled-in values show the same way.
@@ -103,7 +110,7 @@ anywhere else needs `tr(...)` where it is drawn.
   `ltr`) in the header. Layout > Mirror layout overrides it for anyone
   (Automatic, Left to right, Right to left).
 - Devanagari (Sanskrit, Hindi, Marathi, Nepali) is shaped by OzoneUV's own
-  OpenType shaper (`shape.odin`, no HarfBuzz): conjuncts, half forms, reph and
+  OpenType shaper (`Aftermath/ui/shape.odin`, no HarfBuzz): conjuncts, half forms, reph and
   rakar, the i-sign before its consonant, vowel signs and marks placed by the
   font's GPOS anchors, drawn from the system's Devanagari font (Nirmala UI,
   Kohinoor, Noto Sans Devanagari). Other Indic scripts (Bengali, Tamil...) are

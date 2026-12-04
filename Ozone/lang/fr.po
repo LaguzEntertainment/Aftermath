@@ -354,7 +354,7 @@ msgstr ""
 #: gui.odin:972 themefile.odin:331 themefile.odin:332
 #, c-format
 msgid "Theme: %s"
-msgstr ""
+msgstr "Thème : %s"
 
 #: gui.odin:1172
 #, c-format
@@ -1143,7 +1143,7 @@ msgstr "Clair"
 
 #: menubar.odin:49
 msgid "File (theme.ini)"
-msgstr ""
+msgstr "Fichier (theme.ini)"
 
 #: menubar.odin:55
 msgid "English"
@@ -1151,7 +1151,7 @@ msgstr ""
 
 #: menubar.odin:57
 msgid "Add a language..."
-msgstr ""
+msgstr "Ajouter une langue..."
 
 #: menubar.odin:59 themefile.odin:91
 msgid "File"
@@ -1354,12 +1354,12 @@ msgstr ""
 
 #: theme.odin:310 theme.odin:323
 msgid "Click the number to type one."
-msgstr ""
+msgstr "Cliquez sur le nombre pour en taper un."
 
 #: themefile.odin:341 themefile.odin:342
 #, c-format
 msgid "Language: %s"
-msgstr ""
+msgstr "Langue : %s"
 
 #: udim.odin:122
 msgid "UDIM tile: click to select all charts on it (shown on the model too). Ctrl+arrow keys move a selection to the next tile."
@@ -1386,3 +1386,101 @@ msgstr ""
 #: unwrap.odin:74
 msgid "SLIM"
 msgstr ""
+
+#: menubar.odin:24
+msgid "Open a model (.obj, .gltf, .glb, .fbx, .dae, .abc)."
+msgstr "Ouvrir un modèle (.obj, .gltf, .glb, .fbx, .dae, .abc)."
+
+#: menubar.odin:25
+msgid "Save the unwrapped model next to the original."
+msgstr "Enregistrer le modèle déplié à côté de l'original."
+
+#: menubar.odin:26
+msgid "Save the unwrapped model under a name and format you choose."
+msgstr "Enregistrer le modèle déplié sous le nom et le format de votre choix."
+
+#: menubar.odin:31
+msgid "Back to the theme's own background (or none)."
+msgstr "Revenir au fond propre au thème (ou aucun)."
+
+#: menubar.odin:35
+msgid "A picture behind the settings panel."
+msgstr "Une image derrière le panneau des réglages."
+
+#: menubar.odin:50
+msgid "Hide the views' small arrow buttons (this menu still moves the panes)."
+msgstr "Masquer les petits boutons fléchés des vues (ce menu déplace toujours les volets)."
+
+#: ui/layout.odin:14
+msgid "Mirror layout: automatic (by language)"
+msgstr "Disposition miroir : automatique (selon la langue)"
+
+#: ui/layout.odin:14
+msgid "Left to right"
+msgstr "De gauche à droite"
+
+#: ui/layout.odin:14
+msgid "Right to left (mirrored)"
+msgstr "De droite à gauche (en miroir)"
+
+#: ui/layout.odin:16
+msgid "Lay the window out from the right for a right-to-left language (Arabic, Hebrew), from the left otherwise."
+msgstr "Disposer la fenêtre depuis la droite pour une langue écrite de droite à gauche (arabe, hébreu), depuis la gauche sinon."
+
+#: ui/layout.odin:17
+msgid "Always lay the window out from the left."
+msgstr "Toujours disposer la fenêtre depuis la gauche."
+
+#: ui/layout.odin:18
+msgid "Always lay the window out from the right, mirrored."
+msgstr "Toujours disposer la fenêtre depuis la droite, en miroir."
+
+#: ui/menubar.odin:71
+msgid "The built-in dark theme."
+msgstr "Le thème sombre intégré."
+
+#: ui/menubar.odin:72
+msgid "The built-in light theme."
+msgstr "Le thème clair intégré."
+
+#: ui/menubar.odin:75
+msgid "A theme file: colours and sizes over the dark or light theme."
+msgstr "Un fichier de thème : couleurs et tailles par-dessus le thème sombre ou clair."
+
+#: ui/menubar.odin:85
+msgid "Load theme file..."
+msgstr "Charger un fichier de thème..."
+
+#: ui/menubar.odin:85
+msgid "Use a theme file from anywhere (.ini)."
+msgstr "Utiliser un fichier de thème placé n'importe où (.ini)."
+
+#: ui/menubar.odin:86
+msgid "Open themes folder"
+msgstr "Ouvrir le dossier des thèmes"
+
+#: ui/menubar.odin:86
+msgid "Opens the folder for your theme files, with an example to copy. Each .ini there shows in this menu."
+msgstr "Ouvre le dossier de vos fichiers de thème, avec un exemple à copier. Chaque .ini qui s'y trouve apparaît dans ce menu."
+
+#: ui/menubar.odin:95
+msgid "Makes a new language file from the template and opens its folder."
+msgstr "Crée un nouveau fichier de langue à partir du modèle et ouvre son dossier."
+
+#: ui/menubar.odin:132
+#, c-format
+msgid "Themes folder: %s. Each .ini there shows in the Theme menu; my_theme.ini is the Dark theme with every key, to copy and change."
+msgstr "Dossier des thèmes : %s. Chaque .ini qui s'y trouve apparaît dans le menu Thème ; my_theme.ini est le thème sombre avec toutes les clés, à copier et modifier."
+
+#: ui/menubar.odin:133
+msgid "Couldn't make the themes folder in the settings folder."
+msgstr "Impossible de créer le dossier des thèmes dans le dossier des réglages."
+
+#: ui/menubar.odin:138
+#, c-format
+msgid "A new language: %s is opened. Rename it to <code>.po (pt_BR.po...), fill in its name and translations; it then shows in this menu. docs/translating.md has the details."
+msgstr "Une nouvelle langue : %s est ouvert. Renommez-le en <code>.po (pt_BR.po...), remplissez son nom et les traductions ; elle apparaît alors dans ce menu. docs/translating.md donne les détails."
+
+#: ui/menubar.odin:139
+msgid "Couldn't make a language file in the settings folder."
+msgstr "Impossible de créer un fichier de langue dans le dossier des réglages."

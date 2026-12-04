@@ -1,182 +1,140 @@
 package tileit
 
-// Amber-on-black look (old monochrome terminal) and a tiny auto-layout for
-// the toolbar. Contrast first: text is bright amber on black, the active
-// choice is inverted (black on amber), and disabled controls stay readable in
-// a dimmer amber instead of fading to grey.
+// TileIT's look: Aftermath's ui (the same panel, menus, tooltips, theme
+// files and languages as OzoneUV) with TileIT's palette, amber on black like
+// an old monochrome terminal. Contrast first: text is bright amber on black
+// (11.5:1), the active choice inverted (black on amber), and disabled
+// controls stay readable in a dimmer amber (5.3:1) instead of fading to
+// grey. Built in: Dark (themes/dark.ini) and Light (themes/light.ini);
+// theme files re-colour either (Theme menu).
 
+import "base:runtime"
+import "core:os"
+import "core:path/filepath"
+import "core:strconv"
 import "core:strings"
-import rl "vendor:raylib"
+import "aftermath:ui"
 
-// Palette.
-AMBER        :: rl.Color{255, 176, 0, 255}   // main text, active fill
-AMBER_BRIGHT :: rl.Color{255, 208, 110, 255} // hover text
-AMBER_MID    :: rl.Color{200, 130, 0, 255}   // borders, values
-AMBER_DIM    :: rl.Color{175, 115, 0, 255}   // disabled text, faint outlines (≈4.8:1 on black)
-AMBER_DARK   :: rl.Color{70, 46, 0, 255}     // disabled borders, faint lines
-PANEL        :: rl.Color{14, 10, 4, 255}     // control and pane background
-PANEL_HOVER  :: rl.Color{40, 27, 4, 255}
-BLACK        :: rl.Color{0, 0, 0, 255}
-WHITE        :: rl.Color{255, 255, 255, 255}
+Theme :: ui.Theme
 
-FONT_SIZE  :: 18
-ROW_H      :: f32(32)
+THEME_DARK :: Theme {
+	background = {0, 0, 0, 255},
+	panel = {14, 10, 4, 255},
+	panel_hover = {40, 27, 4, 255},
+	text = {255, 176, 0, 255},
+	text_bright = {255, 208, 110, 255},
+	border = {200, 130, 0, 255},
+	text_dim = {175, 115, 0, 255},
+	line_dim = {70, 46, 0, 255},
+	text_on_text = {0, 0, 0, 255},
+	font_size = 18,
+	small_size = 15,
+	row_height = 27,
+	panel_width = 400,
+	panel_image_dim = 0.7,
+}
 
-ui_font: rl.Font
-ui_font_loaded: bool
+THEME_DARK_INI :: #load("themes/dark.ini", string)
+THEME_LIGHT_INI :: #load("themes/light.ini", string)
+
+// The current theme (ui.theme_set fills it).
+theme := THEME_DARK
+@(private = "file") theme_dark_value := THEME_DARK
+
+// Aftermath's ui learns TileIT's name, languages and theme before anything runs.
+@(init)
+ui_settings :: proc "contextless" () {
+	context = runtime.default_context()
+	ui.app_name = "TileIT"
+	ui.builtin_po = #load_directory("lang")
+	ui.theme_register(&theme, &theme_dark_value, THEME_DARK_INI, THEME_LIGHT_INI)
+}
+
+// Aftermath's ui under shorter names (procedures and types; its variables,
+// such as the colours ACCENT... and FONT_SIZE, are written ui.X).
+tr :: ui.tr
+text_width :: ui.text_width
+draw_text :: ui.draw_text
+draw_text_centred :: ui.draw_text_centred
+Panel :: ui.Panel
+panel_begin :: ui.panel_begin
+panel_section :: ui.panel_section
+panel_field :: ui.panel_field
+panel_button :: ui.panel_button
+panel_choice :: ui.panel_choice
+panel_check :: ui.panel_check
+panel_slider :: ui.panel_slider
+panel_number :: ui.panel_number
+panel_note :: ui.panel_note
+panel_end :: ui.panel_end
+ui_tip :: ui.ui_tip
+
+// ---------------------------------------------------------------------------
+// Settings between sessions: the window, the theme, the language, the
+// layout and the view options, in gui.ini in the settings folder
+// (%LOCALAPPDATA%\TileIT on Windows, ~/.config/TileIT on Linux,
+// ~/Library/Application Support/TileIT on macOS). Plain "key value" lines;
+// a line this version can't read is skipped.
+
+Gui_Prefs :: struct {
+	window:     [2]f32, // 0: not stored
+	theme:      f32, // the Theme choice + 1; 0: not stored
+	language:   string, // the language's code; "" = English. Temp-allocated when loaded
+	theme_file: string, // the theme file picked ("" = theme.ini). Temp-allocated when loaded
+	mirror:     f32, // Layout > mirror + 1; 0: not stored
+	tiles:      f32, // the preview's copies per side; 0: not stored
+	swap:       f32, // 1 off, 2 on; 0: not stored
+	tile_input: f32, // 1 off, 2 on; 0: not stored
+}
 
 @(private = "file")
-col :: proc(c: rl.Color) -> i32 { return i32(rl.ColorToInt(c)) }
+prefs_path :: proc(allocator := context.temp_allocator) -> string {
+	dir := ui.settings_dir(allocator)
+	if dir == "" do return ""
+	p, _ := filepath.join({dir, "gui.ini"}, allocator)
+	return p
+}
 
-theme_apply :: proc() {
-	// A crisp monospace system font if there is one; the built-in pixel font
-	// otherwise. ASCII plus the few symbols the status line uses.
-	codepoints: [dynamic]rune
-	defer delete(codepoints)
-	for r in rune(32) ..= 126 do append(&codepoints, r)
-	append(&codepoints, '°', '×', '…', '→', '–')
-	when ODIN_OS == .Windows {
-		for name in ([]string{"C:/Windows/Fonts/CascadiaMono.ttf", "C:/Windows/Fonts/consolab.ttf", "C:/Windows/Fonts/consola.ttf"}) {
-			if !rl.FileExists(strings.clone_to_cstring(name, context.temp_allocator)) do continue
-			f := rl.LoadFontEx(strings.clone_to_cstring(name, context.temp_allocator), FONT_SIZE * 2, raw_data(codepoints), i32(len(codepoints)))
-			if f.glyphCount > 0 {
-				ui_font = f
-				ui_font_loaded = true
-				rl.SetTextureFilter(ui_font.texture, .BILINEAR)
-				rl.GuiSetFont(ui_font)
-				break
-			}
+gui_prefs_load :: proc() -> (p: Gui_Prefs, ok: bool) {
+	path := prefs_path()
+	if path == "" do return
+	data, err := os.read_entire_file(path, context.temp_allocator)
+	if err != nil do return
+	text := string(data)
+	for line in strings.split_lines_iterator(&text) {
+		f := strings.fields(line, context.temp_allocator)
+		if len(f) < 2 do continue
+		if f[0] == "language" { p.language = f[1]; continue }
+		if f[0] == "theme_file" { p.theme_file = strings.trim_space(strings.trim_space(line)[len(f[0]):]); continue } // a path may hold spaces
+		v := make([]f32, len(f) - 1, context.temp_allocator)
+		bad := false
+		for s, i in f[1:] { x, xok := strconv.parse_f32(s); if !xok do bad = true; v[i] = x }
+		if bad do continue
+		switch f[0] {
+		case "window": if len(v) >= 2 do p.window = {v[0], v[1]}
+		case "theme": p.theme = v[0]
+		case "mirror": p.mirror = v[0]
+		case "tiles": p.tiles = v[0]
+		case "swap": p.swap = v[0]
+		case "tile_input": p.tile_input = v[0]
 		}
 	}
-	if !ui_font_loaded do ui_font = rl.GetFontDefault()
-
-	S :: proc(p: rl.GuiControlProperty, v: i32) { rl.GuiSetStyle(.DEFAULT, i32(p), v) }
-	D :: proc(p: rl.GuiDefaultProperty, v: i32) { rl.GuiSetStyle(.DEFAULT, i32(p), v) }
-	S(.BORDER_COLOR_NORMAL, col(AMBER_MID))
-	S(.BASE_COLOR_NORMAL, col(PANEL))
-	S(.TEXT_COLOR_NORMAL, col(AMBER))
-	S(.BORDER_COLOR_FOCUSED, col(AMBER_BRIGHT))
-	S(.BASE_COLOR_FOCUSED, col(PANEL_HOVER))
-	S(.TEXT_COLOR_FOCUSED, col(AMBER_BRIGHT))
-	S(.BORDER_COLOR_PRESSED, col(AMBER))
-	S(.BASE_COLOR_PRESSED, col(AMBER))
-	S(.TEXT_COLOR_PRESSED, col(BLACK))
-	S(.BORDER_COLOR_DISABLED, col(AMBER_DARK))
-	S(.BASE_COLOR_DISABLED, col(BLACK))
-	S(.TEXT_COLOR_DISABLED, col(AMBER_DIM))
-	S(.BORDER_WIDTH, 1)
-	D(.TEXT_SIZE, FONT_SIZE)
-	D(.TEXT_SPACING, 0)
-	D(.LINE_COLOR, col(AMBER_MID))
-	D(.BACKGROUND_COLOR, col(BLACK))
-	// Slider: a solid amber bar on black reads better than a thin handle.
-	rl.GuiSetStyle(.SLIDER, i32(rl.GuiSliderProperty.SLIDER_WIDTH), 12)
-	rl.GuiSetStyle(.TOGGLE, i32(rl.GuiToggleProperty.GROUP_PADDING), 3)
-	rl.GuiSetStyle(.CHECKBOX, i32(rl.GuiCheckBoxProperty.CHECK_PADDING), 3)
+	return p, true
 }
 
-theme_unload :: proc() {
-	if ui_font_loaded do rl.UnloadFont(ui_font)
-}
-
-// ---------------------------------------------------------------------------
-// Text
-
-text_width :: proc(text: string, size: f32 = FONT_SIZE) -> f32 {
-	return rl.MeasureTextEx(ui_font, strings.clone_to_cstring(text, context.temp_allocator), size, 0).x
-}
-
-draw_text :: proc(text: string, x, y: f32, size: f32 = FONT_SIZE, color := AMBER) {
-	rl.DrawTextEx(ui_font, strings.clone_to_cstring(text, context.temp_allocator), {x, y}, size, 0, color)
-}
-
-draw_text_centred :: proc(text: string, cx, cy: f32, size: f32 = FONT_SIZE, color := AMBER) {
-	w := text_width(text, size)
-	draw_text(text, cx - w / 2, cy - size / 2, size, color)
-}
-
-// ---------------------------------------------------------------------------
-// Toolbar layout: controls flow left to right in a row; each helper places
-// itself at the cursor, measures its own label, and advances the cursor.
-
-Row :: struct {
-	x, y: f32,
-}
-
-GAP :: f32(10)
-
-row_start :: proc(y: f32, tag: string) -> Row {
-	draw_text(tag, 14, y + (ROW_H - 15) / 2, 15, AMBER_MID)
-	return {x = 74, y = y}
-}
-
-row_space :: proc(r: ^Row, px: f32) { r.x += px }
-
-row_button :: proc(r: ^Row, label: string, enabled := true) -> bool {
-	w := text_width(label) + 28
-	if !enabled do rl.GuiDisable()
-	hit := rl.GuiButton({r.x, r.y, w, ROW_H}, strings.clone_to_cstring(label, context.temp_allocator))
-	rl.GuiEnable()
-	r.x += w + GAP
-	return hit && enabled
-}
-
-// Exclusive choice; returns true when the selection changed.
-row_choice :: proc(r: ^Row, labels: []string, active: ^i32, enabled := true) -> bool {
-	w: f32 = 0
-	for l in labels do w = max(w, text_width(l) + 24)
-	before := active^
-	if !enabled do rl.GuiDisable()
-	joined := strings.join(labels, ";", context.temp_allocator)
-	rl.GuiToggleGroup({r.x, r.y, w, ROW_H}, strings.clone_to_cstring(joined, context.temp_allocator), active)
-	rl.GuiEnable()
-	r.x += f32(len(labels)) * (w + 3) - 3 + GAP
-	if !enabled do active^ = before
-	return active^ != before
-}
-
-row_check :: proc(r: ^Row, label: string, value: ^bool, enabled := true) {
-	box: f32 = 20
-	if !enabled do rl.GuiDisable()
-	rl.GuiCheckBox({r.x, r.y + (ROW_H - box) / 2, box, box}, strings.clone_to_cstring(label, context.temp_allocator), value)
-	rl.GuiEnable()
-	r.x += box + 8 + text_width(label) + GAP + 6
-}
-
-// Label on the left, bar, value on the right.
-row_slider :: proc(r: ^Row, label, value_text: string, value: ^f32, lo, hi: f32, bar_w: f32 = 150, enabled := true) {
-	lw := text_width(label)
-	draw_text(label, r.x, r.y + (ROW_H - FONT_SIZE) / 2, FONT_SIZE, enabled ? AMBER : AMBER_DIM)
-	x := r.x + lw + 10
-	if !enabled do rl.GuiDisable()
-	before := value^
-	rl.GuiSliderBar({x, r.y + 7, bar_w, ROW_H - 14}, nil, nil, value, lo, hi) // filled bar: reads better than a handle
-	rl.GuiEnable()
-	if !enabled do value^ = before
-	draw_text(value_text, x + bar_w + 8, r.y + (ROW_H - FONT_SIZE) / 2, FONT_SIZE, enabled ? AMBER_BRIGHT : AMBER_DIM)
-	r.x = x + bar_w + 8 + max(text_width(value_text), text_width("0.00")) + GAP + 8
-}
-
-// Numeric entry: click (or Enter) to edit, type, Enter or click away to
-// finish. The value only counts once editing ends; returns true then, so the
-// caller can apply it without re-running on every keystroke.
-row_value :: proc(r: ^Row, label: string, value: ^i32, lo, hi: i32, editing: ^bool, w: f32 = 120, enabled := true) -> (committed: bool) {
-	draw_text(label, r.x, r.y + (ROW_H - FONT_SIZE) / 2, FONT_SIZE, enabled ? AMBER : AMBER_DIM)
-	x := r.x + text_width(label) + 10
-	if !enabled {
-		rl.GuiDisable()
-		editing^ = false
-	}
-	if rl.GuiValueBox({x, r.y, w, ROW_H}, nil, value, lo, hi, editing^) != 0 {
-		if editing^ do committed = true
-		editing^ = !editing^ && enabled
-	}
-	rl.GuiEnable()
-	r.x = x + w + GAP
-	return
-}
-
-row_label :: proc(r: ^Row, text: string, color := AMBER_MID) {
-	draw_text(text, r.x, r.y + (ROW_H - FONT_SIZE) / 2, FONT_SIZE, color)
-	r.x += text_width(text) + GAP
+gui_prefs_save :: proc(p: Gui_Prefs) {
+	path := prefs_path()
+	if path == "" do return
+	_ = os.make_directory_all(filepath.dir(path))
+	b := strings.builder_make(context.temp_allocator)
+	strings.write_string(&b, "window ")
+	strings.write_int(&b, int(p.window.x)); strings.write_byte(&b, ' '); strings.write_int(&b, int(p.window.y))
+	lines := [?]struct { key: string, v: f32 }{{"theme", p.theme}, {"mirror", p.mirror}, {"tiles", p.tiles}, {"swap", p.swap}, {"tile_input", p.tile_input}}
+	for l in lines { strings.write_byte(&b, '\n'); strings.write_string(&b, l.key); strings.write_byte(&b, ' '); strings.write_int(&b, int(l.v)) }
+	strings.write_string(&b, "\nlanguage ")
+	strings.write_string(&b, p.language == "" ? "en" : p.language)
+	strings.write_string(&b, "\ntheme_file ")
+	strings.write_string(&b, p.theme_file)
+	strings.write_byte(&b, '\n')
+	_ = os.write_entire_file(path, b.buf[:])
 }

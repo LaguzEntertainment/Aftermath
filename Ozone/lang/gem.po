@@ -1146,3 +1146,62 @@ msgstr "LSCM"
 msgid "SLIM"
 msgstr "SLIM"
 
+#: menubar.odin:24
+msgid "Open a model (.obj, .gltf, .glb, .fbx, .dae, .abc)."
+msgstr "Upanōną līką (.obj, .gltf, .glb, .fbx, .dae, .abc)."
+
+#: menubar.odin:25
+msgid "Save the unwrapped model next to the original."
+msgstr "Nazjaną unwundaną līką nēhwa frumistamma."
+
+#: menubar.odin:26
+msgid "Save the unwrapped model under a name and format you choose."
+msgstr "Nazjaną unwundaną līką undar namin jah skapi þatei kiusis."
+
+#: menubar.odin:31
+msgid "Back to the theme's own background (or none)."
+msgstr "Aftra du farwōs bredabiliþai (aiþþau ni ainamma)."
+
+#: menubar.odin:35
+msgid "A picture behind the settings panel."
+msgstr "Biliþą aftan satjungōbredai."
+
+#: menubar.odin:50
+msgid "Hide the views' small arrow buttons (this menu still moves the panes)."
+msgstr "Hūdijaną lītilōz strēlaknappanz sihtē (þata mēlarūnō farjiþ bredanz simlē)."
+
+#: ui/layout.odin:16
+msgid "Lay the window out from the right for a right-to-left language (Arabic, Hebrew), from the left otherwise."
+msgstr "Lagjaną augadurō fram tehswōn tungōi þiz wrītidōn tehswō und winstrō (Arabiskō, Hebraiskō), fram winstrōn anþar."
+
+#: ui/layout.odin:17
+msgid "Always lay the window out from the left."
+msgstr "Simlē lagjaną augadurō fram winstrōn."
+
+#: ui/layout.odin:18
+msgid "Always lay the window out from the right, mirrored."
+msgstr "Simlē lagjaną augadurō fram tehswōn, spiglaþą."
+
+#: ui/menubar.odin:71
+msgid "The built-in dark theme."
+msgstr "Inbūwidaz dimmaz farwō."
+
+#: ui/menubar.odin:72
+msgid "The built-in light theme."
+msgstr "Inbūwidaz liuhtaz farwō."
+
+#: ui/menubar.odin:75
+msgid "A theme file: colours and sizes over the dark or light theme."
+msgstr "Farwōbōkō: farwōz jah mikileiz ufar dimmamma aiþþau liuhtamma farwōn."
+
+#: ui/menubar.odin:85
+msgid "Use a theme file from anywhere (.ini)."
+msgstr "Brūkaną farwōbōkō hwaþrō hwanōh (.ini)."
+
+#: ui/menubar.odin:86
+msgid "Opens the folder for your theme files, with an example to copy. Each .ini there shows in this menu."
+msgstr "Upanōþ fatą farwōbōkō þīnō, mid bisunjai te wrītanai. Hwarjō .ini þar augijaz in þisamma mēlarūnai."
+
+#: ui/menubar.odin:95
+msgid "Makes a new language file from the template and opens its folder."
+msgstr "Taujiþ niujō tungōbōkō ūt furabiliþai jah upanōþ fatą izōs."

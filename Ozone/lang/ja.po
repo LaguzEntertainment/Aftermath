@@ -354,7 +354,7 @@ msgstr ""
 #: gui.odin:972 themefile.odin:331 themefile.odin:332
 #, c-format
 msgid "Theme: %s"
-msgstr ""
+msgstr "テーマ: %s"
 
 #: gui.odin:1172
 #, c-format
@@ -1359,7 +1359,7 @@ msgstr "数字をクリックして入力できます。"
 #: themefile.odin:341 themefile.odin:342
 #, c-format
 msgid "Language: %s"
-msgstr ""
+msgstr "言語: %s"
 
 #: udim.odin:122
 msgid "UDIM tile: click to select all charts on it (shown on the model too). Ctrl+arrow keys move a selection to the next tile."
@@ -1386,3 +1386,101 @@ msgstr ""
 #: unwrap.odin:74
 msgid "SLIM"
 msgstr ""
+
+#: menubar.odin:24
+msgid "Open a model (.obj, .gltf, .glb, .fbx, .dae, .abc)."
+msgstr "モデルを開きます (.obj, .gltf, .glb, .fbx, .dae, .abc)。"
+
+#: menubar.odin:25
+msgid "Save the unwrapped model next to the original."
+msgstr "展開したモデルを元のファイルの隣に保存します。"
+
+#: menubar.odin:26
+msgid "Save the unwrapped model under a name and format you choose."
+msgstr "展開したモデルを、選んだ名前と形式で保存します。"
+
+#: menubar.odin:31
+msgid "Back to the theme's own background (or none)."
+msgstr "テーマ本来の背景に戻します (または背景なし)。"
+
+#: menubar.odin:35
+msgid "A picture behind the settings panel."
+msgstr "設定パネルの背景に表示する画像。"
+
+#: menubar.odin:50
+msgid "Hide the views' small arrow buttons (this menu still moves the panes)."
+msgstr "ビューの小さな矢印ボタンを隠します (このメニューからは引き続きペインを移動できます)。"
+
+#: ui/layout.odin:14
+msgid "Mirror layout: automatic (by language)"
+msgstr "左右反転レイアウト: 自動 (言語に合わせる)"
+
+#: ui/layout.odin:14
+msgid "Left to right"
+msgstr "左から右"
+
+#: ui/layout.odin:14
+msgid "Right to left (mirrored)"
+msgstr "右から左 (反転)"
+
+#: ui/layout.odin:16
+msgid "Lay the window out from the right for a right-to-left language (Arabic, Hebrew), from the left otherwise."
+msgstr "右から左に書く言語 (アラビア語、ヘブライ語) ではウィンドウを右から、それ以外では左から配置します。"
+
+#: ui/layout.odin:17
+msgid "Always lay the window out from the left."
+msgstr "常にウィンドウを左から配置します。"
+
+#: ui/layout.odin:18
+msgid "Always lay the window out from the right, mirrored."
+msgstr "常にウィンドウを右から、反転して配置します。"
+
+#: ui/menubar.odin:71
+msgid "The built-in dark theme."
+msgstr "組み込みのダークテーマ。"
+
+#: ui/menubar.odin:72
+msgid "The built-in light theme."
+msgstr "組み込みのライトテーマ。"
+
+#: ui/menubar.odin:75
+msgid "A theme file: colours and sizes over the dark or light theme."
+msgstr "テーマファイル: ダークまたはライトテーマに重ねる色とサイズ。"
+
+#: ui/menubar.odin:85
+msgid "Load theme file..."
+msgstr "テーマファイルを読み込む..."
+
+#: ui/menubar.odin:85
+msgid "Use a theme file from anywhere (.ini)."
+msgstr "任意の場所のテーマファイルを使います (.ini)。"
+
+#: ui/menubar.odin:86
+msgid "Open themes folder"
+msgstr "テーマフォルダーを開く"
+
+#: ui/menubar.odin:86
+msgid "Opens the folder for your theme files, with an example to copy. Each .ini there shows in this menu."
+msgstr "自分のテーマファイル用のフォルダーを、コピー用の例付きで開きます。そこにある .ini はこのメニューに表示されます。"
+
+#: ui/menubar.odin:95
+msgid "Makes a new language file from the template and opens its folder."
+msgstr "テンプレートから新しい言語ファイルを作り、そのフォルダーを開きます。"
+
+#: ui/menubar.odin:132
+#, c-format
+msgid "Themes folder: %s. Each .ini there shows in the Theme menu; my_theme.ini is the Dark theme with every key, to copy and change."
+msgstr "テーマフォルダー: %s。そこにある .ini はテーマメニューに表示されます。my_theme.ini は全キー入りのダークテーマで、コピーして変更できます。"
+
+#: ui/menubar.odin:133
+msgid "Couldn't make the themes folder in the settings folder."
+msgstr "設定フォルダーにテーマフォルダーを作れませんでした。"
+
+#: ui/menubar.odin:138
+#, c-format
+msgid "A new language: %s is opened. Rename it to <code>.po (pt_BR.po...), fill in its name and translations; it then shows in this menu. docs/translating.md has the details."
+msgstr "新しい言語: %s を開きました。<code>.po (pt_BR.po...) に名前を変え、言語名と訳を入力すると、このメニューに表示されます。詳しくは docs/translating.md を参照してください。"
+
+#: ui/menubar.odin:139
+msgid "Couldn't make a language file in the settings folder."
+msgstr "設定フォルダーに言語ファイルを作れませんでした。"

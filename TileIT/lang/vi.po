@@ -1,0 +1,579 @@
+# TileIT: Vietnamese (complete draft; a native speaker's review is welcome). docs/translating.md says how to change it.
+msgid ""
+msgstr ""
+"Project-Id-Version: TileIT\n"
+"Language: vi\n"
+"X-TileIT-Name: Tiếng Việt\n"
+"X-TileIT-Font: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: main.odin:467
+#, c-format
+msgid "Could not load %s (%s)"
+msgstr "Không tải được %s (%s)"
+
+#: main.odin:481
+msgid "skipped"
+msgstr "đã bỏ qua"
+
+#: main.odin:483
+#, c-format
+msgid "%s  %dx%d  %s  seam score %.2f%s  -  press Tile it (or Space)"
+msgstr "%s  %dx%d  %s  điểm đường nối %.2f%s  -  bấm “Lát” (hoặc phím cách)"
+
+#: main.odin:536 main.odin:741
+msgid "Quick"
+msgstr "Nhanh"
+
+#: main.odin:536
+#, c-format
+msgid "Synth seed %d"
+msgstr "Synth, hạt giống %d"
+
+#: main.odin:536 main.odin:741
+msgid "Synth"
+msgstr "Synth"
+
+#: main.odin:537
+#, c-format
+msgid "%s %.1fs  %d map(s)  %s  seam %.2f -> %.2f  (Ctrl+S: save)"
+msgstr "%s %.1fs  %d bản đồ  %s  đường nối %.2f -> %.2f  (Ctrl+S: lưu)"
+
+#: main.odin:549
+msgid "Open texture(s) - several maps of one material can be picked together"
+msgstr "Mở texture - có thể chọn cùng lúc nhiều bản đồ của một vật liệu"
+
+#: main.odin:569
+msgid "Save tiled texture - other maps of the set go next to it"
+msgstr "Lưu texture đã lát - các bản đồ khác của bộ được lưu bên cạnh"
+
+#: main.odin:586
+#, c-format
+msgid "Saved %d map(s) to %s"
+msgstr "Đã lưu %d bản đồ vào %s"
+
+#: main.odin:587 main.odin:599
+#, c-format
+msgid "Saved %d, FAILED %d map(s) in %s"
+msgstr "Đã lưu %d, %d bản đồ THẤT BẠI trong %s"
+
+#: main.odin:598
+#, c-format
+msgid "Saved %d map(s) as *_tiled.png in %s"
+msgstr "Đã lưu %d bản đồ dưới dạng *_tiled.png trong %s"
+
+#: main.odin:650
+msgid "The texture as loaded. Drag on it to choose the part to use (Shift: a square), drag the selection to move it, right-click or Esc clears it. The thin outline is the trusted centre; a white one shows what the last result used."
+msgstr "Texture như khi tải. Kéo trên đó để chọn phần được dùng (Shift: hình vuông), kéo vùng chọn để di chuyển; nhấp chuột phải hoặc Esc để xóa. Khung mảnh là phần giữa đáng tin; khung trắng cho thấy phần mà kết quả gần nhất đã dùng."
+
+#: main.odin:651
+msgid "The result, repeated as often as Preview says, so you can check the seams. Save it with Ctrl+S."
+msgstr "Kết quả, lặp lại nhiều lần như Xem trước quy định, để kiểm tra đường nối. Lưu bằng Ctrl+S."
+
+#: main.odin:743
+msgid "Quick: smooth the seams only. Fast; good for noise-like textures (sand, gravel, concrete)."
+msgstr "Nhanh: chỉ làm mịn đường nối. Nhanh; hợp với texture dạng nhiễu (cát, sỏi, bê tông)."
+
+#: main.odin:744
+msgid "Synth: also rebuild the structure across the seams from patches of the texture. Slower; for bricks, planks, stones."
+msgstr "Synth: còn dựng lại cấu trúc qua đường nối từ các mảnh của texture. Chậm hơn; cho gạch, ván, đá."
+
+#: main.odin:746
+msgid "Full"
+msgstr "Toàn bộ"
+
+#: main.odin:746 main.odin:758
+msgid "1K"
+msgstr ""
+
+#: main.odin:746 main.odin:758
+msgid "2K"
+msgstr ""
+
+#: main.odin:746 main.odin:758
+msgid "4K"
+msgstr ""
+
+#: main.odin:748
+msgid "Use the whole image."
+msgstr "Dùng toàn bộ ảnh."
+
+#: main.odin:749
+msgid "Use a centred 1024 x 1024 part (drag it on the input to move it)."
+msgstr "Dùng một phần 1024 x 1024 ở giữa (kéo trên ảnh vào để di chuyển)."
+
+#: main.odin:750
+msgid "Use a centred 2048 x 2048 part (drag it on the input to move it)."
+msgstr "Dùng một phần 2048 x 2048 ở giữa (kéo trên ảnh vào để di chuyển)."
+
+#: main.odin:751
+msgid "Use a centred 4096 x 4096 part (drag it on the input to move it)."
+msgstr "Dùng một phần 4096 x 4096 ở giữa (kéo trên ảnh vào để di chuyển)."
+
+#: main.odin:753 main.odin:801
+msgid "Crop"
+msgstr "Cắt"
+
+#: main.odin:753
+msgid "Stretch"
+msgstr "Co giãn"
+
+#: main.odin:755
+msgid "Fit to whole repeats by cutting the tile down."
+msgstr "Khớp với số lần lặp nguyên bằng cách cắt bớt ô lát."
+
+#: main.odin:756
+msgid "Fit to whole repeats by rescaling the tile slightly (keeps the whole selection)."
+msgstr "Khớp với số lần lặp nguyên bằng cách co giãn nhẹ ô lát (giữ nguyên toàn bộ vùng chọn)."
+
+#: main.odin:758
+msgid "Fitted"
+msgstr "Đã khớp"
+
+#: main.odin:758
+msgid "Input"
+msgstr "Ảnh vào"
+
+#: main.odin:760
+msgid "The size the fit gave (whole repeats, straightened)."
+msgstr "Kích thước sau khi khớp (số lần lặp nguyên, đã làm thẳng)."
+
+#: main.odin:761
+msgid "The size of the selection, or of the whole photo."
+msgstr "Kích thước của vùng chọn, hoặc của cả ảnh."
+
+#: main.odin:762
+msgid "1024 x 1024 pixels."
+msgstr "1024 x 1024 điểm ảnh."
+
+#: main.odin:763
+msgid "2048 x 2048 pixels."
+msgstr "2048 x 2048 điểm ảnh."
+
+#: main.odin:764
+msgid "4096 x 4096 pixels."
+msgstr "4096 x 4096 điểm ảnh."
+
+#: main.odin:774
+msgid "FILE"
+msgstr "TỆP"
+
+#: main.odin:775 main.odin:905
+msgid "Tile it"
+msgstr "Lát"
+
+#: main.odin:775
+msgid "Make the texture tileable with the settings below (Space). Changing a setting afterwards runs it again by itself."
+msgstr "Làm texture lát liền với các thiết lập bên dưới (phím cách). Đổi một thiết lập sau đó sẽ tự chạy lại."
+
+#: main.odin:776 main.odin:904
+msgid "Open..."
+msgstr "Mở..."
+
+#: main.odin:776
+msgid "Open a texture, or several maps of one material at once (Ctrl+O). Dropping files into the window works too."
+msgstr "Mở một texture, hoặc nhiều bản đồ của một vật liệu cùng lúc (Ctrl+O). Thả tệp vào cửa sổ cũng được."
+
+#: main.odin:777 main.odin:906
+msgid "Save all"
+msgstr "Lưu tất cả"
+
+#: main.odin:777 main.odin:906
+msgid "Save"
+msgstr "Lưu"
+
+#: main.odin:777
+msgid "Save next to the input as <name>_tiled.png (Ctrl+S); for a material set, every map."
+msgstr "Lưu cạnh ảnh vào với tên <name>_tiled.png (Ctrl+S); với bộ vật liệu, mọi bản đồ."
+
+#: main.odin:778 main.odin:907
+msgid "Save as..."
+msgstr "Lưu thành..."
+
+#: main.odin:778 main.odin:907
+msgid "Choose where to save the shown map; the set's other maps go next to it."
+msgstr "Chọn nơi lưu bản đồ đang hiện; các bản đồ khác của bộ được lưu bên cạnh."
+
+#: main.odin:780
+msgid "TILING"
+msgstr "LÁT"
+
+#: main.odin:781
+msgid "How the seams are made to disappear."
+msgstr "Cách làm đường nối biến mất."
+
+#: main.odin:782
+msgid "Method"
+msgstr "Phương pháp"
+
+#: main.odin:787
+msgid "Synth only"
+msgstr "Chỉ Synth"
+
+#: main.odin:788
+msgid "Synth: how wide the rebuilt band along each seam is, as a share of the short side."
+msgstr "Synth: độ rộng của dải được dựng lại dọc mỗi đường nối, tính theo tỉ lệ cạnh ngắn."
+
+#: main.odin:789
+msgid "Band"
+msgstr "Dải"
+
+#: main.odin:791
+msgid "Synth: which random patches fill the seams. The same seed gives the same result; type one to get a result back."
+msgstr "Synth: những mảnh ngẫu nhiên nào lấp đường nối. Cùng hạt giống cho cùng kết quả; gõ một hạt giống để lấy lại một kết quả."
+
+#: main.odin:792
+msgid "Seed"
+msgstr "Hạt giống"
+
+#: main.odin:796
+msgid "New seed"
+msgstr "Hạt giống mới"
+
+#: main.odin:796
+msgid "Synth: try another random fill."
+msgstr "Synth: thử một cách lấp ngẫu nhiên khác."
+
+#: main.odin:799
+msgid "FIT"
+msgstr "KHỚP"
+
+#: main.odin:800
+msgid "Which part of the photo is used. Drag on the input to choose any part."
+msgstr "Phần nào của ảnh được dùng. Kéo trên ảnh vào để chọn phần bất kỳ."
+
+#: main.odin:824
+msgid "Find a regular repeat (bricks, tiles, planks) and fit the tile to whole repeats, so the pattern runs on across the seams."
+msgstr "Tìm sự lặp đều (gạch, ngói, ván) và khớp ô lát với số lần lặp nguyên, để hoa văn chạy liền qua đường nối."
+
+#: main.odin:825
+msgid "Repeat"
+msgstr "Lặp"
+
+#: main.odin:826
+msgid "Fit to repeat"
+msgstr "Khớp với lặp"
+
+#: main.odin:828
+msgid "Fit to repeat is off"
+msgstr "Khớp với lặp đang tắt"
+
+#: main.odin:834
+msgid "Rotate out a slight tilt (0.3 to 15 degrees) before tiling, so rows and joints run straight."
+msgstr "Xoay bỏ độ nghiêng nhẹ (0,3 đến 15 độ) trước khi lát, để hàng và mạch chạy thẳng."
+
+#: main.odin:835
+msgid "Tilt"
+msgstr "Nghiêng"
+
+#: main.odin:836
+msgid "Straighten"
+msgstr "Làm thẳng"
+
+#: main.odin:837
+msgid "The middle part of the selection that is trusted: the repeat is measured there, and Synth copies only from there (the thin outline on the input)."
+msgstr "Phần giữa đáng tin của vùng chọn: sự lặp được đo ở đó, và Synth chỉ sao chép từ đó (khung mảnh trên ảnh vào)."
+
+#: main.odin:838
+msgid "Trusted centre"
+msgstr "Giữa đáng tin"
+
+#: main.odin:841
+msgid "TONE"
+msgstr "SẮC ĐỘ"
+
+#: main.odin:842
+msgid "Even out the lighting: a vignette or a soft shadow would otherwise repeat visibly in every tile."
+msgstr "Cân bằng ánh sáng: nếu không, viền tối hay bóng mờ sẽ lặp lại rõ ở mỗi ô lát."
+
+#: main.odin:843
+msgid "Flatten"
+msgstr "Làm phẳng"
+
+#: main.odin:845
+msgid "Even out local contrast, so busy and calm areas look alike across the tile."
+msgstr "Cân bằng độ tương phản cục bộ, để vùng rối và vùng êm trông giống nhau trên cả ô lát."
+
+#: main.odin:846
+msgid "Even contrast"
+msgstr "Tương phản"
+
+#: main.odin:848
+msgid "How large the areas are that Flatten and Even contrast look at, as a share of the short side."
+msgstr "Kích thước các vùng mà Làm phẳng và Tương phản xem xét, tính theo tỉ lệ cạnh ngắn."
+
+#: main.odin:849
+msgid "Scale"
+msgstr "Tỉ lệ"
+
+#: main.odin:852 main.odin:1128
+msgid "OUTPUT"
+msgstr "ẢNH RA"
+
+#: main.odin:853
+msgid "The size of the saved tile."
+msgstr "Kích thước của ô lát được lưu."
+
+#: main.odin:854
+msgid "Size"
+msgstr "Kích thước"
+
+#: main.odin:859
+msgid "VIEW"
+msgstr "HIỂN THỊ"
+
+#: main.odin:860
+msgid "How many copies of the result are shown per side, to check the seams."
+msgstr "Hiện bao nhiêu bản sao của kết quả trên mỗi cạnh, để kiểm tra đường nối."
+
+#: main.odin:861
+msgid "Preview"
+msgstr "Xem trước"
+
+#: main.odin:864
+msgid "How the two panes show the pictures."
+msgstr "Cách hai khung hiển thị hình ảnh."
+
+#: main.odin:865
+msgid "Show"
+msgstr "Hiện"
+
+#: main.odin:866
+msgid "Tile input too"
+msgstr "Lát cả ảnh vào"
+
+#: main.odin:866
+msgid "Show the input repeated the same way, to compare it with the result."
+msgstr "Hiện ảnh vào được lặp theo cùng cách, để so với kết quả."
+
+#: main.odin:867
+msgid "Swap sides"
+msgstr "Đổi bên"
+
+#: main.odin:867 main.odin:916
+msgid "Show the result first and the input second."
+msgstr "Hiện kết quả trước và ảnh vào sau."
+
+#: main.odin:869
+msgid "Which map of the material set the panes show (Tab, or the keys 1 to 9)."
+msgstr "Bản đồ nào của bộ vật liệu được hiện trong các khung (Tab, hoặc phím 1 đến 9)."
+
+#: main.odin:870
+msgid "Map"
+msgstr "Bản đồ"
+
+#: main.odin:879
+#, c-format
+msgid "Selection %d x %d at %d, %d (right-click on the input clears it)"
+msgstr "Vùng chọn %d x %d tại %d, %d (nhấp chuột phải trên ảnh vào để xóa)"
+
+#: main.odin:882
+msgid "Drag on the input to use only part of it."
+msgstr "Kéo trên ảnh vào để chỉ dùng một phần."
+
+#: main.odin:904
+msgid "Open a texture, or several maps of one material at once."
+msgstr "Mở một texture, hoặc nhiều bản đồ của một vật liệu cùng lúc."
+
+#: main.odin:905
+msgid "Make the texture tileable with the panel's settings."
+msgstr "Làm texture lát liền với các thiết lập của bảng."
+
+#: main.odin:906
+msgid "Save next to the input as <name>_tiled.png (every map of a set)."
+msgstr "Lưu cạnh ảnh vào với tên <name>_tiled.png (mọi bản đồ của bộ)."
+
+#: main.odin:909
+msgid "Quit"
+msgstr "Thoát"
+
+#: main.odin:916
+msgid "Swap input and output"
+msgstr "Đổi ảnh vào và ảnh ra"
+
+#: main.odin:920 ui/themefile.odin:74
+msgid "File"
+msgstr "Tệp"
+
+#: main.odin:921
+msgid "Theme"
+msgstr "Giao diện"
+
+#: main.odin:922
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+#: main.odin:923
+msgid "Layout"
+msgstr "Bố cục"
+
+#: main.odin:999
+msgid "Drop a texture, or several maps of one material, into the window"
+msgstr "Thả một texture, hoặc nhiều bản đồ của một vật liệu, vào cửa sổ"
+
+#: main.odin:1000 ui/menubar.odin:153 ui/menubar.odin:154 ui/menubar.odin:156
+#, c-format
+msgid "Theme: %s"
+msgstr "Giao diện: %s"
+
+#: main.odin:1081
+#, c-format
+msgid "Will load %s when the current run finishes"
+msgstr "Sẽ tải %s khi lần chạy hiện tại xong"
+
+#: main.odin:1126
+msgid "INPUT"
+msgstr "ẢNH VÀO"
+
+#: main.odin:1126
+msgid "Drop a texture or material set here"
+msgstr "Thả texture hoặc bộ vật liệu vào đây"
+
+#: main.odin:1128
+msgid "Press \"Tile it\" (or Space)"
+msgstr "Bấm “Lát” (hoặc phím cách)"
+
+#: main.odin:1135
+msgid "Working..."
+msgstr "Đang xử lý..."
+
+#: main.odin:1135
+msgid "Rebuilding seams..."
+msgstr "Đang dựng lại đường nối..."
+
+#: ui/layout.odin:14
+msgid "Mirror layout: automatic (by language)"
+msgstr "Bố cục đảo chiều: tự động (theo ngôn ngữ)"
+
+#: ui/layout.odin:14
+msgid "Left to right"
+msgstr "Trái sang phải"
+
+#: ui/layout.odin:14
+msgid "Right to left (mirrored)"
+msgstr "Phải sang trái (đảo chiều)"
+
+#: ui/layout.odin:16
+msgid "Lay the window out from the right for a right-to-left language (Arabic, Hebrew), from the left otherwise."
+msgstr "Bố trí cửa sổ từ bên phải cho ngôn ngữ viết từ phải sang trái (Ả Rập, Do Thái), từ bên trái cho các ngôn ngữ khác."
+
+#: ui/layout.odin:17
+msgid "Always lay the window out from the left."
+msgstr "Luôn bố trí cửa sổ từ bên trái."
+
+#: ui/layout.odin:18
+msgid "Always lay the window out from the right, mirrored."
+msgstr "Luôn bố trí cửa sổ từ bên phải, đảo chiều."
+
+#: ui/menubar.odin:71 ui/themefile.odin:74
+msgid "Dark"
+msgstr "Tối"
+
+#: ui/menubar.odin:71
+msgid "The built-in dark theme."
+msgstr "Giao diện tối có sẵn."
+
+#: ui/menubar.odin:72 ui/themefile.odin:74
+msgid "Light"
+msgstr "Sáng"
+
+#: ui/menubar.odin:72
+msgid "The built-in light theme."
+msgstr "Giao diện sáng có sẵn."
+
+#: ui/menubar.odin:75
+msgid "A theme file: colours and sizes over the dark or light theme."
+msgstr "Tệp giao diện: màu và kích thước đặt lên giao diện tối hoặc sáng."
+
+#: ui/menubar.odin:76
+msgid "File (theme.ini)"
+msgstr "Tệp (theme.ini)"
+
+#: ui/menubar.odin:85
+msgid "Load theme file..."
+msgstr "Tải tệp giao diện..."
+
+#: ui/menubar.odin:85
+msgid "Use a theme file from anywhere (.ini)."
+msgstr "Dùng tệp giao diện từ bất kỳ đâu (.ini)."
+
+#: ui/menubar.odin:86
+msgid "Open themes folder"
+msgstr "Mở thư mục giao diện"
+
+#: ui/menubar.odin:86
+msgid "Opens the folder for your theme files, with an example to copy. Each .ini there shows in this menu."
+msgstr "Mở thư mục cho các tệp giao diện của bạn, kèm một ví dụ để sao chép. Mỗi tệp .ini ở đó hiện trong menu này."
+
+#: ui/menubar.odin:93
+msgid "English"
+msgstr ""
+
+#: ui/menubar.odin:95
+msgid "Add a language..."
+msgstr "Thêm ngôn ngữ..."
+
+#: ui/menubar.odin:95
+msgid "Makes a new language file from the template and opens its folder."
+msgstr "Tạo tệp ngôn ngữ mới từ mẫu và mở thư mục của nó."
+
+#: ui/menubar.odin:132
+#, c-format
+msgid "Themes folder: %s. Each .ini there shows in the Theme menu; my_theme.ini is the Dark theme with every key, to copy and change."
+msgstr "Thư mục giao diện: %s. Mỗi tệp .ini ở đó hiện trong menu Giao diện; my_theme.ini là giao diện tối với mọi khóa, để sao chép và sửa."
+
+#: ui/menubar.odin:133
+msgid "Couldn't make the themes folder in the settings folder."
+msgstr "Không tạo được thư mục giao diện trong thư mục cài đặt."
+
+#: ui/menubar.odin:138
+#, c-format
+msgid "A new language: %s is opened. Rename it to <code>.po (pt_BR.po...), fill in its name and translations; it then shows in this menu. docs/translating.md has the details."
+msgstr "Ngôn ngữ mới: đã mở %s. Đổi tên thành <code>.po (pt_BR.po...), điền tên và bản dịch; khi đó nó hiện trong menu này. docs/translating.md có chi tiết."
+
+#: ui/menubar.odin:139
+msgid "Couldn't make a language file in the settings folder."
+msgstr "Không tạo được tệp ngôn ngữ trong thư mục cài đặt."
+
+#: ui/menubar.odin:172 ui/menubar.odin:173
+#, c-format
+msgid "Language: %s"
+msgstr "Ngôn ngữ: %s"
+
+#: ui/panel.odin:237 ui/panel.odin:250
+msgid "Click the number to type one."
+msgstr "Nhấp vào số để gõ một số."
+
+#: ui/panel.odin:407
+msgid "Off"
+msgstr "Tắt"
+
+#: bitmap/tile_material.odin:29
+msgid "Albedo"
+msgstr "Albedo"
+
+#: bitmap/tile_material.odin:30
+msgid "Normal"
+msgstr "Pháp tuyến"
+
+#: bitmap/tile_material.odin:31
+msgid "Roughness"
+msgstr "Độ nhám"
+
+#: bitmap/tile_material.odin:32
+msgid "Metallic"
+msgstr "Kim loại"
+
+#: bitmap/tile_material.odin:33
+msgid "Height"
+msgstr "Độ cao"
+
+#: bitmap/tile_material.odin:34
+msgid "AO"
+msgstr "AO"
+
+#: bitmap/tile_material.odin:35
+msgid "Other"
+msgstr "Khác"

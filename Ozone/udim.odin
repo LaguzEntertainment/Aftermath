@@ -8,6 +8,7 @@ package ozone
 // that uses more tiles than before, the view frames all of them.
 
 import "core:fmt"
+import "aftermath:ui"
 import "core:slice"
 import rl "vendor:raylib"
 
@@ -54,8 +55,8 @@ udim_draw_tiles :: proc(app: ^App) {
 		rl.DrawTriangle3D({o.x, o.y, -1}, {o.x + 1, o.y + 1, -1}, {o.x, o.y + 1, -1}, theme.uv_square)
 		for i in 1 ..< 8 {
 			f := f32(i) / 8
-			rl.DrawLine3D({o.x + f, o.y, -0.5}, {o.x + f, o.y + 1, -0.5}, ACCENT_DARK)
-			rl.DrawLine3D({o.x, o.y + f, -0.5}, {o.x + 1, o.y + f, -0.5}, ACCENT_DARK)
+			rl.DrawLine3D({o.x + f, o.y, -0.5}, {o.x + f, o.y + 1, -0.5}, ui.ACCENT_DARK)
+			rl.DrawLine3D({o.x, o.y + f, -0.5}, {o.x + 1, o.y + f, -0.5}, ui.ACCENT_DARK)
 		}
 	}
 }
@@ -65,7 +66,7 @@ udim_draw_borders :: proc(app: ^App) {
 	for t in shown_tiles(app) {
 		o := [2]f32{f32(t.x), f32(t.y)}
 		sq := [5][3]f32{{o.x, o.y, 1}, {o.x + 1, o.y, 1}, {o.x + 1, o.y + 1, 1}, {o.x, o.y + 1, 1}, {o.x, o.y, 1}}
-		for i in 0 ..< 4 do rl.DrawLine3D(sq[i], sq[i + 1], ACCENT_MID)
+		for i in 0 ..< 4 do rl.DrawLine3D(sq[i], sq[i + 1], ui.ACCENT_MID)
 	}
 }
 
@@ -88,7 +89,7 @@ tile_labels :: proc(app: ^App, area: rl.Rectangle) -> []Tile_Label {
 	for t in tiles {
 		p := uv_to_screen(app, area, {f32(t.x), f32(t.y + 1)})
 		text := fmt.tprintf("%d", tile_udim(t))
-		r := rl.Rectangle{p.x + 3, p.y + 3, text_width(text, SMALL_SIZE) + 10, SMALL_SIZE + 6}
+		r := rl.Rectangle{p.x + 3, p.y + 3, text_width(text, ui.SMALL_SIZE) + 10, ui.SMALL_SIZE + 6}
 		if r.x + r.width < area.x || r.x > area.x + area.width || r.y + r.height < area.y || r.y > area.y + area.height do continue
 		append(&out, Tile_Label{r, t, text})
 	}
@@ -109,13 +110,13 @@ udim_label_input :: proc(app: ^App, area: rl.Rectangle, mouse: [2]f32) -> bool {
 
 udim_label_draw :: proc(app: ^App, area: rl.Rectangle) {
 	m := rl.GetMousePosition()
-	if ui_mouse_blocked do m = {-1e6, -1e6}
+	if ui.ui_mouse_blocked do m = {-1e6, -1e6}
 	rl.BeginScissorMode(i32(area.x), i32(area.y), i32(area.width), i32(area.height))
 	for l in tile_labels(app, area) {
 		hot := rl.CheckCollisionPointRec(m, l.rect)
-		rl.DrawRectangleRec(l.rect, hot ? PANEL_HOVER : {PANEL.r, PANEL.g, PANEL.b, 200})
-		rl.DrawRectangleLinesEx(l.rect, 1, hot ? ACCENT_MID : ACCENT_DARK)
-		draw_text(l.text, l.rect.x + 5, l.rect.y + 3, SMALL_SIZE, hot ? ACCENT_BRIGHT : ACCENT_MID)
+		rl.DrawRectangleRec(l.rect, hot ? ui.PANEL_HOVER : {ui.PANEL.r, ui.PANEL.g, ui.PANEL.b, 200})
+		rl.DrawRectangleLinesEx(l.rect, 1, hot ? ui.ACCENT_MID : ui.ACCENT_DARK)
+		draw_text(l.text, l.rect.x + 5, l.rect.y + 3, ui.SMALL_SIZE, hot ? ui.ACCENT_BRIGHT : ui.ACCENT_MID)
 		if hot do rl.SetMouseCursor(.POINTING_HAND)
 	}
 	rl.EndScissorMode()

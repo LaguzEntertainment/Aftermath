@@ -1,0 +1,579 @@
+# TileIT: Russian (complete draft; a native speaker's review is welcome). docs/translating.md says how to change it.
+msgid ""
+msgstr ""
+"Project-Id-Version: TileIT\n"
+"Language: ru\n"
+"X-TileIT-Name: Русский\n"
+"X-TileIT-Font: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: main.odin:467
+#, c-format
+msgid "Could not load %s (%s)"
+msgstr "Не удалось загрузить %s (%s)"
+
+#: main.odin:481
+msgid "skipped"
+msgstr "пропущено"
+
+#: main.odin:483
+#, c-format
+msgid "%s  %dx%d  %s  seam score %.2f%s  -  press Tile it (or Space)"
+msgstr "%s  %dx%d  %s  оценка швов %.2f%s  -  нажмите «Бесшовно» (или Пробел)"
+
+#: main.odin:536 main.odin:741
+msgid "Quick"
+msgstr "Быстро"
+
+#: main.odin:536
+#, c-format
+msgid "Synth seed %d"
+msgstr "Synth, зерно %d"
+
+#: main.odin:536 main.odin:741
+msgid "Synth"
+msgstr "Synth"
+
+#: main.odin:537
+#, c-format
+msgid "%s %.1fs  %d map(s)  %s  seam %.2f -> %.2f  (Ctrl+S: save)"
+msgstr "%s %.1fs  карт: %d  %s  шов %.2f -> %.2f  (Ctrl+S: сохранить)"
+
+#: main.odin:549
+msgid "Open texture(s) - several maps of one material can be picked together"
+msgstr "Открыть текстуры — несколько карт одного материала можно выбрать вместе"
+
+#: main.odin:569
+msgid "Save tiled texture - other maps of the set go next to it"
+msgstr "Сохранить бесшовную текстуру — остальные карты набора лягут рядом"
+
+#: main.odin:586
+#, c-format
+msgid "Saved %d map(s) to %s"
+msgstr "Сохранено карт: %d в %s"
+
+#: main.odin:587 main.odin:599
+#, c-format
+msgid "Saved %d, FAILED %d map(s) in %s"
+msgstr "Сохранено %d, карт с ОШИБКОЙ: %d в %s"
+
+#: main.odin:598
+#, c-format
+msgid "Saved %d map(s) as *_tiled.png in %s"
+msgstr "Сохранено карт: %d как *_tiled.png в %s"
+
+#: main.odin:650
+msgid "The texture as loaded. Drag on it to choose the part to use (Shift: a square), drag the selection to move it, right-click or Esc clears it. The thin outline is the trusted centre; a white one shows what the last result used."
+msgstr "Текстура как загружена. Протяните по ней, чтобы выбрать используемую часть (Shift: квадрат), перетащите выделение, чтобы сдвинуть его; правый щелчок или Esc снимает его. Тонкая рамка — доверенный центр; белая показывает, что взял последний результат."
+
+#: main.odin:651
+msgid "The result, repeated as often as Preview says, so you can check the seams. Save it with Ctrl+S."
+msgstr "Результат, повторённый столько раз, сколько задано в «Просмотре», чтобы проверить швы. Сохранить — Ctrl+S."
+
+#: main.odin:743
+msgid "Quick: smooth the seams only. Fast; good for noise-like textures (sand, gravel, concrete)."
+msgstr "Быстро: только сгладить швы. Скоро; хорошо для шумоподобных текстур (песок, гравий, бетон)."
+
+#: main.odin:744
+msgid "Synth: also rebuild the structure across the seams from patches of the texture. Slower; for bricks, planks, stones."
+msgstr "Synth: ещё и восстановить структуру через швы из кусочков текстуры. Медленнее; для кирпича, досок, камня."
+
+#: main.odin:746
+msgid "Full"
+msgstr "Целиком"
+
+#: main.odin:746 main.odin:758
+msgid "1K"
+msgstr ""
+
+#: main.odin:746 main.odin:758
+msgid "2K"
+msgstr ""
+
+#: main.odin:746 main.odin:758
+msgid "4K"
+msgstr ""
+
+#: main.odin:748
+msgid "Use the whole image."
+msgstr "Использовать всё изображение."
+
+#: main.odin:749
+msgid "Use a centred 1024 x 1024 part (drag it on the input to move it)."
+msgstr "Взять центральную часть 1024 x 1024 (перетащите её на входе, чтобы сдвинуть)."
+
+#: main.odin:750
+msgid "Use a centred 2048 x 2048 part (drag it on the input to move it)."
+msgstr "Взять центральную часть 2048 x 2048 (перетащите её на входе, чтобы сдвинуть)."
+
+#: main.odin:751
+msgid "Use a centred 4096 x 4096 part (drag it on the input to move it)."
+msgstr "Взять центральную часть 4096 x 4096 (перетащите её на входе, чтобы сдвинуть)."
+
+#: main.odin:753 main.odin:801
+msgid "Crop"
+msgstr "Обрезать"
+
+#: main.odin:753
+msgid "Stretch"
+msgstr "Растянуть"
+
+#: main.odin:755
+msgid "Fit to whole repeats by cutting the tile down."
+msgstr "Подогнать под целое число повторов, обрезав тайл."
+
+#: main.odin:756
+msgid "Fit to whole repeats by rescaling the tile slightly (keeps the whole selection)."
+msgstr "Подогнать под целое число повторов, слегка масштабировав тайл (всё выделение сохраняется)."
+
+#: main.odin:758
+msgid "Fitted"
+msgstr "Подогнанный"
+
+#: main.odin:758
+msgid "Input"
+msgstr "Вход"
+
+#: main.odin:760
+msgid "The size the fit gave (whole repeats, straightened)."
+msgstr "Размер после подгонки (целые повторы, выпрямлено)."
+
+#: main.odin:761
+msgid "The size of the selection, or of the whole photo."
+msgstr "Размер выделения или всего снимка."
+
+#: main.odin:762
+msgid "1024 x 1024 pixels."
+msgstr "1024 x 1024 пикселей."
+
+#: main.odin:763
+msgid "2048 x 2048 pixels."
+msgstr "2048 x 2048 пикселей."
+
+#: main.odin:764
+msgid "4096 x 4096 pixels."
+msgstr "4096 x 4096 пикселей."
+
+#: main.odin:774
+msgid "FILE"
+msgstr "ФАЙЛ"
+
+#: main.odin:775 main.odin:905
+msgid "Tile it"
+msgstr "Бесшовно"
+
+#: main.odin:775
+msgid "Make the texture tileable with the settings below (Space). Changing a setting afterwards runs it again by itself."
+msgstr "Сделать текстуру бесшовной с настройками ниже (Пробел). Если потом изменить настройку, расчёт запустится сам."
+
+#: main.odin:776 main.odin:904
+msgid "Open..."
+msgstr "Открыть..."
+
+#: main.odin:776
+msgid "Open a texture, or several maps of one material at once (Ctrl+O). Dropping files into the window works too."
+msgstr "Открыть текстуру или сразу несколько карт одного материала (Ctrl+O). Можно и перетащить файлы в окно."
+
+#: main.odin:777 main.odin:906
+msgid "Save all"
+msgstr "Сохранить все"
+
+#: main.odin:777 main.odin:906
+msgid "Save"
+msgstr "Сохранить"
+
+#: main.odin:777
+msgid "Save next to the input as <name>_tiled.png (Ctrl+S); for a material set, every map."
+msgstr "Сохранить рядом со входом как <name>_tiled.png (Ctrl+S); для набора материала — каждую карту."
+
+#: main.odin:778 main.odin:907
+msgid "Save as..."
+msgstr "Сохранить как..."
+
+#: main.odin:778 main.odin:907
+msgid "Choose where to save the shown map; the set's other maps go next to it."
+msgstr "Выбрать, куда сохранить показанную карту; остальные карты набора лягут рядом."
+
+#: main.odin:780
+msgid "TILING"
+msgstr "ШВЫ"
+
+#: main.odin:781
+msgid "How the seams are made to disappear."
+msgstr "Как заставить швы исчезнуть."
+
+#: main.odin:782
+msgid "Method"
+msgstr "Метод"
+
+#: main.odin:787
+msgid "Synth only"
+msgstr "Только Synth"
+
+#: main.odin:788
+msgid "Synth: how wide the rebuilt band along each seam is, as a share of the short side."
+msgstr "Synth: ширина восстанавливаемой полосы вдоль каждого шва, как доля короткой стороны."
+
+#: main.odin:789
+msgid "Band"
+msgstr "Полоса"
+
+#: main.odin:791
+msgid "Synth: which random patches fill the seams. The same seed gives the same result; type one to get a result back."
+msgstr "Synth: какие случайные кусочки заполняют швы. Одно и то же зерно даёт тот же результат; введите его, чтобы вернуть результат."
+
+#: main.odin:792
+msgid "Seed"
+msgstr "Зерно"
+
+#: main.odin:796
+msgid "New seed"
+msgstr "Новое зерно"
+
+#: main.odin:796
+msgid "Synth: try another random fill."
+msgstr "Synth: попробовать другое случайное заполнение."
+
+#: main.odin:799
+msgid "FIT"
+msgstr "ПОДГОНКА"
+
+#: main.odin:800
+msgid "Which part of the photo is used. Drag on the input to choose any part."
+msgstr "Какая часть снимка используется. Протяните по входу, чтобы выбрать любую часть."
+
+#: main.odin:824
+msgid "Find a regular repeat (bricks, tiles, planks) and fit the tile to whole repeats, so the pattern runs on across the seams."
+msgstr "Найти регулярный повтор (кирпич, плитка, доски) и подогнать тайл под целое число повторов, чтобы узор продолжался через швы."
+
+#: main.odin:825
+msgid "Repeat"
+msgstr "Повтор"
+
+#: main.odin:826
+msgid "Fit to repeat"
+msgstr "Подогнать под повтор"
+
+#: main.odin:828
+msgid "Fit to repeat is off"
+msgstr "«Подогнать под повтор» выключено"
+
+#: main.odin:834
+msgid "Rotate out a slight tilt (0.3 to 15 degrees) before tiling, so rows and joints run straight."
+msgstr "Убрать лёгкий наклон (от 0,3 до 15 градусов) перед расчётом, чтобы ряды и швы шли ровно."
+
+#: main.odin:835
+msgid "Tilt"
+msgstr "Наклон"
+
+#: main.odin:836
+msgid "Straighten"
+msgstr "Выпрямить"
+
+#: main.odin:837
+msgid "The middle part of the selection that is trusted: the repeat is measured there, and Synth copies only from there (the thin outline on the input)."
+msgstr "Средняя часть выделения, которой можно доверять: там измеряется повтор, и Synth копирует только оттуда (тонкая рамка на входе)."
+
+#: main.odin:838
+msgid "Trusted centre"
+msgstr "Доверенный центр"
+
+#: main.odin:841
+msgid "TONE"
+msgstr "ТОН"
+
+#: main.odin:842
+msgid "Even out the lighting: a vignette or a soft shadow would otherwise repeat visibly in every tile."
+msgstr "Выровнять освещение: виньетка или мягкая тень иначе заметно повторялись бы в каждом тайле."
+
+#: main.odin:843
+msgid "Flatten"
+msgstr "Ровный свет"
+
+#: main.odin:845
+msgid "Even out local contrast, so busy and calm areas look alike across the tile."
+msgstr "Выровнять локальный контраст, чтобы пёстрые и спокойные участки выглядели одинаково по всему тайлу."
+
+#: main.odin:846
+msgid "Even contrast"
+msgstr "Контраст"
+
+#: main.odin:848
+msgid "How large the areas are that Flatten and Even contrast look at, as a share of the short side."
+msgstr "Насколько велики участки, на которые смотрят «Ровный свет» и «Контраст», как доля короткой стороны."
+
+#: main.odin:849
+msgid "Scale"
+msgstr "Масштаб"
+
+#: main.odin:852 main.odin:1128
+msgid "OUTPUT"
+msgstr "ВЫХОД"
+
+#: main.odin:853
+msgid "The size of the saved tile."
+msgstr "Размер сохраняемого тайла."
+
+#: main.odin:854
+msgid "Size"
+msgstr "Размер"
+
+#: main.odin:859
+msgid "VIEW"
+msgstr "ВИД"
+
+#: main.odin:860
+msgid "How many copies of the result are shown per side, to check the seams."
+msgstr "Сколько копий результата показывать на сторону, чтобы проверить швы."
+
+#: main.odin:861
+msgid "Preview"
+msgstr "Просмотр"
+
+#: main.odin:864
+msgid "How the two panes show the pictures."
+msgstr "Как две панели показывают изображения."
+
+#: main.odin:865
+msgid "Show"
+msgstr "Показ"
+
+#: main.odin:866
+msgid "Tile input too"
+msgstr "Повторять и вход"
+
+#: main.odin:866
+msgid "Show the input repeated the same way, to compare it with the result."
+msgstr "Показывать вход, повторённый так же, чтобы сравнить его с результатом."
+
+#: main.odin:867
+msgid "Swap sides"
+msgstr "Поменять стороны"
+
+#: main.odin:867 main.odin:916
+msgid "Show the result first and the input second."
+msgstr "Показывать сначала результат, потом вход."
+
+#: main.odin:869
+msgid "Which map of the material set the panes show (Tab, or the keys 1 to 9)."
+msgstr "Какую карту набора показывают панели (Tab или клавиши 1–9)."
+
+#: main.odin:870
+msgid "Map"
+msgstr "Карта"
+
+#: main.odin:879
+#, c-format
+msgid "Selection %d x %d at %d, %d (right-click on the input clears it)"
+msgstr "Выделение %d x %d в %d, %d (правый щелчок по входу снимает его)"
+
+#: main.odin:882
+msgid "Drag on the input to use only part of it."
+msgstr "Протяните по входу, чтобы взять только его часть."
+
+#: main.odin:904
+msgid "Open a texture, or several maps of one material at once."
+msgstr "Открыть текстуру или сразу несколько карт одного материала."
+
+#: main.odin:905
+msgid "Make the texture tileable with the panel's settings."
+msgstr "Сделать текстуру бесшовной с настройками панели."
+
+#: main.odin:906
+msgid "Save next to the input as <name>_tiled.png (every map of a set)."
+msgstr "Сохранить рядом со входом как <name>_tiled.png (каждую карту набора)."
+
+#: main.odin:909
+msgid "Quit"
+msgstr "Выход"
+
+#: main.odin:916
+msgid "Swap input and output"
+msgstr "Поменять вход и выход местами"
+
+#: main.odin:920 ui/themefile.odin:74
+msgid "File"
+msgstr "Файл"
+
+#: main.odin:921
+msgid "Theme"
+msgstr "Тема"
+
+#: main.odin:922
+msgid "Language"
+msgstr "Язык"
+
+#: main.odin:923
+msgid "Layout"
+msgstr "Раскладка"
+
+#: main.odin:999
+msgid "Drop a texture, or several maps of one material, into the window"
+msgstr "Перетащите в окно текстуру или несколько карт одного материала"
+
+#: main.odin:1000 ui/menubar.odin:153 ui/menubar.odin:154 ui/menubar.odin:156
+#, c-format
+msgid "Theme: %s"
+msgstr "Тема: %s"
+
+#: main.odin:1081
+#, c-format
+msgid "Will load %s when the current run finishes"
+msgstr "%s загрузится, когда закончится текущий расчёт"
+
+#: main.odin:1126
+msgid "INPUT"
+msgstr "ВХОД"
+
+#: main.odin:1126
+msgid "Drop a texture or material set here"
+msgstr "Перетащите сюда текстуру или набор материала"
+
+#: main.odin:1128
+msgid "Press \"Tile it\" (or Space)"
+msgstr "Нажмите «Бесшовно» (или Пробел)"
+
+#: main.odin:1135
+msgid "Working..."
+msgstr "Работаю..."
+
+#: main.odin:1135
+msgid "Rebuilding seams..."
+msgstr "Восстанавливаю швы..."
+
+#: ui/layout.odin:14
+msgid "Mirror layout: automatic (by language)"
+msgstr "Зеркальная раскладка: автоматически (по языку)"
+
+#: ui/layout.odin:14
+msgid "Left to right"
+msgstr "Слева направо"
+
+#: ui/layout.odin:14
+msgid "Right to left (mirrored)"
+msgstr "Справа налево (зеркально)"
+
+#: ui/layout.odin:16
+msgid "Lay the window out from the right for a right-to-left language (Arabic, Hebrew), from the left otherwise."
+msgstr "Строить окно справа для языка, который пишется справа налево (арабский, иврит), иначе слева."
+
+#: ui/layout.odin:17
+msgid "Always lay the window out from the left."
+msgstr "Всегда строить окно слева."
+
+#: ui/layout.odin:18
+msgid "Always lay the window out from the right, mirrored."
+msgstr "Всегда строить окно справа, зеркально."
+
+#: ui/menubar.odin:71 ui/themefile.odin:74
+msgid "Dark"
+msgstr "Тёмная"
+
+#: ui/menubar.odin:71
+msgid "The built-in dark theme."
+msgstr "Встроенная тёмная тема."
+
+#: ui/menubar.odin:72 ui/themefile.odin:74
+msgid "Light"
+msgstr "Светлая"
+
+#: ui/menubar.odin:72
+msgid "The built-in light theme."
+msgstr "Встроенная светлая тема."
+
+#: ui/menubar.odin:75
+msgid "A theme file: colours and sizes over the dark or light theme."
+msgstr "Файл темы: цвета и размеры поверх тёмной или светлой темы."
+
+#: ui/menubar.odin:76
+msgid "File (theme.ini)"
+msgstr "Файл (theme.ini)"
+
+#: ui/menubar.odin:85
+msgid "Load theme file..."
+msgstr "Загрузить файл темы..."
+
+#: ui/menubar.odin:85
+msgid "Use a theme file from anywhere (.ini)."
+msgstr "Взять файл темы из любого места (.ini)."
+
+#: ui/menubar.odin:86
+msgid "Open themes folder"
+msgstr "Открыть папку тем"
+
+#: ui/menubar.odin:86
+msgid "Opens the folder for your theme files, with an example to copy. Each .ini there shows in this menu."
+msgstr "Открывает папку для ваших файлов тем, с примером для копирования. Каждый .ini там появляется в этом меню."
+
+#: ui/menubar.odin:93
+msgid "English"
+msgstr ""
+
+#: ui/menubar.odin:95
+msgid "Add a language..."
+msgstr "Добавить язык..."
+
+#: ui/menubar.odin:95
+msgid "Makes a new language file from the template and opens its folder."
+msgstr "Создаёт новый языковой файл из шаблона и открывает его папку."
+
+#: ui/menubar.odin:132
+#, c-format
+msgid "Themes folder: %s. Each .ini there shows in the Theme menu; my_theme.ini is the Dark theme with every key, to copy and change."
+msgstr "Папка тем: %s. Каждый .ini там появляется в меню «Тема»; my_theme.ini — тёмная тема со всеми ключами, чтобы копировать и менять."
+
+#: ui/menubar.odin:133
+msgid "Couldn't make the themes folder in the settings folder."
+msgstr "Не удалось создать папку тем в папке настроек."
+
+#: ui/menubar.odin:138
+#, c-format
+msgid "A new language: %s is opened. Rename it to <code>.po (pt_BR.po...), fill in its name and translations; it then shows in this menu. docs/translating.md has the details."
+msgstr "Новый язык: открыт %s. Переименуйте его в <code>.po (pt_BR.po...), впишите название и переводы; тогда он появится в этом меню. Подробности — в docs/translating.md."
+
+#: ui/menubar.odin:139
+msgid "Couldn't make a language file in the settings folder."
+msgstr "Не удалось создать языковой файл в папке настроек."
+
+#: ui/menubar.odin:172 ui/menubar.odin:173
+#, c-format
+msgid "Language: %s"
+msgstr "Язык: %s"
+
+#: ui/panel.odin:237 ui/panel.odin:250
+msgid "Click the number to type one."
+msgstr "Щёлкните по числу, чтобы ввести его."
+
+#: ui/panel.odin:407
+msgid "Off"
+msgstr "Выкл."
+
+#: bitmap/tile_material.odin:29
+msgid "Albedo"
+msgstr "Альбедо"
+
+#: bitmap/tile_material.odin:30
+msgid "Normal"
+msgstr "Нормали"
+
+#: bitmap/tile_material.odin:31
+msgid "Roughness"
+msgstr "Шероховатость"
+
+#: bitmap/tile_material.odin:32
+msgid "Metallic"
+msgstr "Металличность"
+
+#: bitmap/tile_material.odin:33
+msgid "Height"
+msgstr "Высота"
+
+#: bitmap/tile_material.odin:34
+msgid "AO"
+msgstr "AO"
+
+#: bitmap/tile_material.odin:35
+msgid "Other"
+msgstr "Другое"

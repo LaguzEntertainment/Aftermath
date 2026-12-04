@@ -265,7 +265,12 @@ measuring, `uv/xatlas` and the shared types (`Charts`, `Atlas`,
 has chart texture baking (without raylib). OzoneUV keeps its cutting, box cut,
 stacking and the pipeline around them. Step 7 done (2026-12-04): TileIT's
 image code is `bitmap`'s, and both tools use `platform`'s dialogs and command
-line. Next: step 8 (`ui`).
+line. Step 8 done (2026-12-04): OzoneUV and TileIT use `ui` for the theme,
+the panel, tooltips, the menu bar (Theme, Language and Layout are shared),
+fonts, translations and right-to-left layout; each registers its own theme
+struct and palette. OzoneUV looks the same (GUI screenshots, `tools/gui_shots.ps1`,
+identical to before the move) and TileIT gained OzoneUV's menus, themes, languages
+and tooltips. The migration is complete.
 
 Each step is one commit (or a few). After each, every tool builds, its selftest
 passes and its golden hashes are unchanged.

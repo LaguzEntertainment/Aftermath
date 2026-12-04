@@ -6,6 +6,7 @@ package ozone
 // unwrap yet, the file's own UVs are measured the same way.
 
 import "core:fmt"
+import "aftermath:ui"
 import rl "vendor:raylib"
 
 @(private = "file")
@@ -63,20 +64,20 @@ RESULT_H :: f32(28) // the result line's height
 
 // The result line in `area` (a strip across the window).
 result_bar_draw :: proc(app: ^App, area: rl.Rectangle) {
-	rl.DrawRectangleRec(area, PANEL)
-	rl.DrawRectangleRec({area.x, area.y, area.width, 1}, ACCENT_DARK)
+	rl.DrawRectangleRec(area, ui.PANEL)
+	rl.DrawRectangleRec({area.x, area.y, area.width, 1}, ui.ACCENT_DARK)
 	items, title := result_items(app)
 	if items == nil do return
 	m := rl.GetMousePosition()
-	if ui_mouse_blocked do m = {-1e6, -1e6}
-	size := SMALL_SIZE + 1
+	if ui.ui_mouse_blocked do m = {-1e6, -1e6}
+	size := ui.SMALL_SIZE + 1
 	x := area.x + 14
 	cy := area.y + area.height / 2
 	t := tr(title)
 	// Mirrored in a right-to-left language: from the right (window_mirror).
-	tr_ := window_mirror({x, area.y, text_width(t, SMALL_SIZE), area.height})
-	draw_text(t, tr_.x, cy - SMALL_SIZE / 2, SMALL_SIZE, ACCENT_MID)
-	x += text_width(t, SMALL_SIZE) + 12
+	tr_ := window_mirror({x, area.y, text_width(t, ui.SMALL_SIZE), area.height})
+	draw_text(t, tr_.x, cy - ui.SMALL_SIZE / 2, ui.SMALL_SIZE, ui.ACCENT_MID)
+	x += text_width(t, ui.SMALL_SIZE) + 12
 	for it in items {
 		label := tr(it.label)
 		lw := text_width(label, size)
@@ -85,12 +86,12 @@ result_bar_draw :: proc(app: ^App, area: rl.Rectangle) {
 		if x + w > area.x + area.width - 40 do break // the rest doesn't fit (the logo is at the right end)
 		r := window_mirror({x, area.y + 3, w, area.height - 6})
 		hot := rl.CheckCollisionPointRec(m, r)
-		if hot do rl.DrawRectangleRec(r, PANEL_HOVER)
-		rl.DrawRectangleLinesEx(r, 1, hot ? ACCENT_MID : ACCENT_DARK)
-		lx := ui_rtl ? r.x + r.width - 7 - lw : r.x + 7
-		vx := ui_rtl ? r.x + 7 : r.x + 7 + lw + 6
-		draw_text(label, lx, cy - size / 2, size, hot ? ACCENT : ACCENT_DIM)
-		if it.value != "" do draw_text(it.value, vx, cy - size / 2, size, it.warn ? SEAM : ACCENT_BRIGHT)
+		if hot do rl.DrawRectangleRec(r, ui.PANEL_HOVER)
+		rl.DrawRectangleLinesEx(r, 1, hot ? ui.ACCENT_MID : ui.ACCENT_DARK)
+		lx := ui.ui_rtl ? r.x + r.width - 7 - lw : r.x + 7
+		vx := ui.ui_rtl ? r.x + 7 : r.x + 7 + lw + 6
+		draw_text(label, lx, cy - size / 2, size, hot ? ui.ACCENT : ui.ACCENT_DIM)
+		if it.value != "" do draw_text(it.value, vx, cy - size / 2, size, it.warn ? theme.seam : ui.ACCENT_BRIGHT)
 		ui_tip(r, it.tip)
 		if hot && it.set_size > 0 {
 			rl.SetMouseCursor(.POINTING_HAND)

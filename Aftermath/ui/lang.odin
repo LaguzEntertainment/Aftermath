@@ -5,21 +5,23 @@ import "aftermath:platform"
 
 // Languages of the interface. English is built in (the texts in the source
 // are the English ones); every other language is a gettext .po file in a
-// "lang" folder next to OzoneUV.exe (else in the settings folder, as for
+// "lang" folder next to the program (else in the settings folder, as for
 // theme.ini). A .po file maps each English text (msgid) to its translation
 // (msgstr), so it can be written in any .po editor (Poedit, Weblate, a text
-// editor); lang/ozoneuv.pot lists every text, made by tools/potgen.
+// editor); the tool's lang/<tool>.pot (lang/ozoneuv.pot, lang/tileit.pot)
+// lists every text, made by tools/potgen.
 //
 // tr(english) looks a text up. The panel's controls (panel_field, _check,
 // _button, _choice, _section, _note, _slider, _number, ui_tip, set_status) call it
 // themselves, so most texts need no tr() where they are written. A text
 // without a translation (or a fuzzy one) stays English.
 //
-// The .po header names the language; two OzoneUV fields are optional:
+// The .po header names the language; the X- fields are optional and may
+// carry any tool's name (X-OzoneUV-Name, X-TileIT-Name):
 //   "Language: ja\n"                  the code (also the file's name: ja.po)
-//   "X-OzoneUV-Name: 日本語\n"          the name in the Language menu
-//   "X-OzoneUV-Font: C:/Windows/Fonts/meiryo.ttc\n"   a font with its letters
-//   "X-OzoneUV-Direction: rtl\n"     right to left, laid out mirrored (else
+//   "X-TileIT-Name: 日本語\n"           the name in the Language menu
+//   "X-TileIT-Font: C:/Windows/Fonts/meiryo.ttc\n"   a font with its letters
+//   "X-TileIT-Direction: rtl\n"      right to left, laid out mirrored (else
 //                                     known by the code: ar, he, fa, ur...)
 // Without a font of its own, a language whose letters the interface font
 // lacks (Chinese, Japanese, Korean, Devanagari...) gets a system font that
@@ -40,11 +42,11 @@ Lang_Info :: struct {
 
 langs: [dynamic]Lang_Info // the .po files found (English not included)
 lang_code: string // the language in use; "" = English
-lang_font: string // the language's own font (X-OzoneUV-Font), "" = none
+lang_font: string // the language's own font (X-<Tool>-Font), "" = none
 lang_runes: [dynamic]rune // the letters its translations use beyond ASCII (for the font)
 lang_version: int // changes when the language does (the font is reloaded)
 lang_rtl: bool // the language is written right to left (Layout > Mirror layout: Automatic mirrors it)
-ui_rtl: bool // the layout is mirrored now (panes.odin: ui_mirror_update)
+ui_rtl: bool // the layout is mirrored now (layout.odin: ui_mirror_update)
 @(private) lang_table: map[string]string
 @(private) lang_arena: [dynamic]string // owned strings of the table
 
@@ -62,15 +64,27 @@ exe_dir :: platform.exe_dir
 // lang folder. A file with the same code in a lang folder wins.
 builtin_po: []runtime.Load_Directory_File
 
-// The tool's name: its settings folder (lang/ for user languages) is named so.
+// The tool's name: its settings folder (settings_dir) is named so, and its
+// template is lang/<name in lower case>.pot. Set before anything else.
 app_name := "Aftermath"
+
+// The tool's settings folder: %LOCALAPPDATA%\<app_name> on Windows,
+// $XDG_CONFIG_HOME or ~/.config on Linux, ~/Library/Application Support on
+// macOS. "" when there is none. It holds the tool's own settings file, the
+// theme.ini, and the themes/ and lang/ folders the user adds to.
+settings_dir :: proc(allocator := context.temp_allocator) -> string {
+	dir, err := os.user_config_dir(allocator)
+	if err != nil || dir == "" do return ""
+	p, _ := filepath.join({dir, app_name}, allocator)
+	return p
+}
 BUILTIN_PREFIX :: "builtin:"
 
 // The folder for languages the user adds: lang/ in the settings folder (writable everywhere).
 lang_user_dir :: proc(allocator := context.temp_allocator) -> string {
-	dir, err := os.user_config_dir(allocator)
-	if err != nil || dir == "" do return ""
-	p, _ := filepath.join({dir, app_name, "lang"}, allocator)
+	dir := settings_dir(allocator)
+	if dir == "" do return ""
+	p, _ := filepath.join({dir, "lang"}, allocator)
 	return p
 }
 
@@ -145,7 +159,8 @@ lang_add_starter :: proc() -> string {
 	path, _ := filepath.join({dir, "new_language.po"}, context.temp_allocator)
 	if !os.exists(path) {
 		pot := ""
-		for f in builtin_po do if f.name == "ozoneuv.pot" do pot = string(f.data)
+		name := strings.concatenate({strings.to_lower(app_name, context.temp_allocator), ".pot"}, context.temp_allocator)
+		for f in builtin_po do if f.name == name do pot = string(f.data)
 		if os.write_entire_file(path, transmute([]u8)pot) != nil do return ""
 	}
 	open_in_file_manager(dir)
@@ -176,7 +191,7 @@ lang_set :: proc(code: string) -> (problem: string) {
 	h, n := lang_load_po(data)
 	if n == 0 do return fmt.tprintf("%s has no translations", filepath.base(path))
 	lang_code = strings.clone(h.code != "" ? h.code : code)
-	// Right to left: as the file says (X-OzoneUV-Direction: rtl / ltr), else by the language code.
+	// Right to left: as the file says (X-<Tool>-Direction: rtl / ltr), else by the language code.
 	switch h.dir {
 	case "rtl": lang_rtl = true
 	case "ltr": lang_rtl = false
@@ -191,7 +206,6 @@ lang_set :: proc(code: string) -> (problem: string) {
 	return ""
 }
 
-@(private)
 lang_clear :: proc() {
 	delete(lang_table)
 	lang_table = {}
@@ -306,11 +320,14 @@ po_header :: proc(text: string) -> (h: Po_Header) {
 		for line in strings.split_lines(e.str, context.temp_allocator) {
 			k, _, v := strings.partition(line, ":")
 			v = strings.trim_space(v)
-			switch strings.trim_space(k) {
-			case "Language": h.code = v
-			case "X-OzoneUV-Name": h.name = v
-			case "X-OzoneUV-Font": h.font = v
-			case "X-OzoneUV-Direction": h.dir = strings.to_lower(v, context.temp_allocator)
+			k = strings.trim_space(k)
+			if k == "Language" do h.code = v
+			if !strings.has_prefix(k, "X-") do continue
+			// X-<any tool>-Name / -Font / -Direction
+			switch {
+			case strings.has_suffix(k, "-Name"): h.name = v
+			case strings.has_suffix(k, "-Font"): h.font = v
+			case strings.has_suffix(k, "-Direction"): h.dir = strings.to_lower(v, context.temp_allocator)
 			}
 		}
 	}, &h)
@@ -318,7 +335,6 @@ po_header :: proc(text: string) -> (h: Po_Header) {
 }
 
 // Fills the table from a .po text; n: how many translations it holds.
-@(private)
 lang_load_po :: proc(text: string) -> (h: Po_Header, n: int) {
 	h = po_header(text)
 	po_parse(text, proc(e: Po_Entry, user: rawptr) {
