@@ -1,0 +1,276 @@
+# Changes
+
+Changes to Aftermath that change a tool's output, newest first (DESIGN.md §8).
+
+## 2026-12-01: first version
+
+Aftermath created from copies of OzoneUV and TileIT code (`par`, `solve`,
+`mesh`, `spatial`, `bitmap`, `model`, `platform`, `ui`). OzoneUV and TileIT
+don't use it yet, so no tool's output changed.
+
+## 2026-12-01: smooth borders
+
+New in `mesh`: `smooth_fields` (one implicit diffusion step on vertex
+fields, uniform weights, ordering cached per mesh) and `split_by_scores`
+(cuts triangles where two label scores are equal; shared crossing vertices,
+per-corner UVs and normals interpolated, crossings kept 5–95 % along an
+edge). No other tool uses them yet.
+
+## 2026-12-01: thread counts are options
+
+`solve`: the global thread settings (`solver_busy`, `solver_set_threads`)
+are replaced by `Cholesky.threads`. `par.parallel_for` takes `threads` and
+has `chunk_count` for sizing per-chunk results. Results unchanged (the
+tests compare 1 against 8 threads, now on a system that reaches the
+threaded code). Tests added for `par`, `spatial`, `bitmap`; `test.bat` runs
+them all.
+
+## 2026-12-01: repair and the half-edge mesh
+
+New in `mesh`: `repair` (any triangle soup becomes manifold; reports what
+it changed) and `Halfedge_Mesh` (directed edges; flip, split, collapse with
+link condition, boundary loops, `halfedge_validate`). Tested with 1000
+random edits per seed and on 13 real models (AI-generated, scans, game
+assets): all come out manifold and valid.
+
+`face_adjacency` now sorts with a stable radix sort (`radix_order`): same
+order as before, 1.3 s -> 0.19 s on a 647k-triangle mesh. Output unchanged.
+
+## 2026-12-02: Laplacian toolkit and hole filling
+
+New in `mesh`:
+- `Laplacian` (uniform, exact cotangent, clamped cotangent weights; lumped
+  mass), `harmonic_fill` (orders 1-3) and `fair`. Exact cotangent weights
+  reproduce linear functions to f32 precision; clamped ones are always
+  solvable.
+- `fill_holes`: zips slits (merging near-coincident boundary vertices one
+  edge apart), then fills each remaining loop after Liepa 2003 (written
+  from the paper; US 7,239,313 expired 2024-11-11): minimum-weight
+  triangulation (fan for loops over 300 edges), σ-refinement with Delaunay
+  flips, thin-plate fairing (order 3 optional: a 46° spherical cap comes out
+  1.3 % off instead of 5 %).
+- `split_face` on the half-edge mesh; `remove_small_pieces`;
+  `remove_unused_vertices`.
+
+On the goddess scan (2.4M triangles, 33,850 holes, 701 specks): specks
+removed, 48,997 slit pairs zipped, 3,093 holes filled in about 4 s; it ends
+as one closed piece. Without zipping, filling the slits had made 86,000
+sliver triangles.
+
+## 2026-12-02: taken from OzoneUV and TileIT (group A)
+
+Copied (OzoneUV and TileIT unchanged): `graph` (min-cut); in `mesh`
+feature lines, cross field, copies and symmetry (stack.odin's geometry),
+the triangle grid (mirrortransfer.odin's geometry); `spatial` hidden faces;
+`bake` (vertex AO, texture colour edges); in `bitmap` Canny, the TIFF/EXR
+writer and all of TileIT's image code as `Float_Image`; in `platform` the
+Linux/macOS dialogs and `pick_file_dialog`; in `ui` fonts, translations,
+right-to-left text, text shaping, spinner and theme files.
+
+Changed on the way: chart-specific code left behind (group C, the UV
+engine); environment-variable debugging became `log.debugf`, computed only
+when a debug logger listens; the lighting term of the AO is optional (`up`);
+translations take the tool's name and built-in languages as settings; the
+theme parser fills any struct from a key table. OzoneUV and TileIT selftests
+for these parts became unit tests.
+
+## 2026-12-03: file formats from OzoneUV (group B)
+
+`model.Scene` grew into OzoneUV's mesh: it embeds `mesh.Mesh` (`using`) and
+adds objects, per-face objects, polygons, OBJ material libraries and
+embedded textures. OzoneUV's parallel material lists are one `Material`
+(name, base colour, decoded image, texture path, embedded index).
+
+Taken from OzoneUV: the glTF, OBJ, Collada and Alembic readers, the glTF,
+OBJ, binary FBX and Alembic writers with their export preparation, polygon
+tracking, converter plugins (converters.ini; the paths are settings, not
+environment variables), and FBX reading as package `model/fbx` (ufbx), which
+registers itself with `model.load`. Lightmap and unwrap-related export
+helpers stay with OzoneUV (group C).
+
+Found on the way: build_deps.bat still pointed at the old image/ folder
+(fixed). Round trips through OBJ, GLB, glTF and FBX keep objects, names,
+materials per face, positions and UVs (tests in model/fbx).
+
+## 2026-12-03: OzoneUV uses `solve`, `graph`, `spatial` and `bake`
+
+OzoneUV's copies are gone: the solver (`sparse`, `cholesky`, `ordering`,
+`supernodal`, `cg`), `mincut`, the BVH and seam visibility (`ao.odin`) and
+`hidden_faces` / `hidden_borders`. Its `Mesh` now embeds `mesh.Mesh`
+(`using mesh: mesh.Mesh`, the same first five fields as before), so `m.mesh`
+goes to Aftermath without copying.
+
+- `solve`: OzoneUV's rule of giving each factorization the cores the other
+  flattening jobs leave idle stays in OzoneUV (`solverthreads.odin`, setting
+  `ch.threads`), as does `OZONE_SOLVER_THREADS`.
+- `spatial`: `raycast` and `occluded` share one ray test again, but with
+  their own determinant limits, 1e-20 and 1e-12, as in OzoneUV. The copy had
+  used 1e-20 for both, which could change `bake.vertex_visibility` (and so
+  OzoneUV's results) on tiny triangles.
+- `spatial`: `Hidden_Mode`, `HIDDEN_NAMES` and `HIDDEN_SHRINK` are OzoneUV
+  settings and went back to it.
+- OzoneUV's `OZONE_HIDDENDEBUG` printout is now Aftermath's debug log.
+
+Output unchanged: all 108 golden hashes identical to the baseline, the
+self-test passes, and the stress test gives one result for 24 runs.
+
+## 2026-12-03: OzoneUV uses `model`
+
+OzoneUV's readers and writers are gone (glTF, OBJ, FBX, Collada, Alembic,
+polygons, converters, export, the image decoder and texture edges); its
+`Mesh` is `model.Scene`. Its copies of ufbx and stb_image went with them.
+
+- New: `model.program_name` / `program_note`, the name written into
+  exported files (glTF generator, FBX Creator, Alembic application, the OBJ
+  comment). The writers had carried OzoneUV's name, except Alembic, which
+  said Aftermath. OzoneUV sets "OzoneUV" / "UV unwrapper".
+- New: `build_deps.sh` for Linux and macOS (`aftermath_image.a`,
+  `aftermath_fbx.a`); OzoneUV's calls it.
+- Behaviour, OzoneUV: FBX and Collada files now give every face its
+  material, as glTF and OBJ always did. OzoneUV's own FBX and Collada
+  readers had kept only materials with a base colour texture for material
+  squares, Parts and Texture edges (and none when no material had one).
+  Models with several untextured materials can now get a material square,
+  a part border or a texture-edge seam per material. None of the golden
+  cases changed.
+- Behaviour, edge cases: a texture that exists but can't be decoded no
+  longer makes the search try the next place; FBX takes the texture image
+  from the same file it records for export (OzoneUV looked at the absolute
+  path first). Material names in `--weight` now work for every format (they
+  did for OBJ only).
+
+Output unchanged on the golden set: all 108 hashes identical, the
+self-test passes, the stress test gives one result in 24 runs.
+
+## 2026-12-03: determinism fixes in `mesh`; OzoneUV uses its helpers
+
+- `mesh.cross_field` and `mesh.find_copies` had been copied from OzoneUV
+  before its fix of the same day: they iterated maps, whose order depends
+  on the map's address, so the field on models with open borders and the
+  stacking covariance could differ from run to run. Now in corner and face
+  order, as in OzoneUV. Results change only where they used to vary.
+- `mesh.cross_field` takes `lambda` (default `FIELD_LAMBDA`).
+- OzoneUV's copies are gone: cross field, feature lines, copy finding and
+  symmetry borders (stack.odin), the triangle grid (mirrortransfer.odin).
+  Its debug printouts for these (OZONE_FIELDDEBUG, OZONE_FLDEBUG,
+  OZONE_HIDDENDEBUG) are now Aftermath's debug log: `OZONE_DEBUG=1` shows it.
+  `OZONE_FIELD_LAMBDA` still works.
+- Checked every remaining loop over a map in Aftermath: each either sorts
+  afterwards or doesn't depend on the order.
+
+## 2026-12-03: `uv` (SLIM, polish) and `uv/xatlas`
+
+- New package `uv`: OzoneUV's SLIM (`slim_flatten`, now with a `threads`
+  option) and `polish_flat`, with a test (a curved patch flattens without
+  flips, the same bits on 1 and 8 threads, polish keeps it valid).
+- New package `uv/xatlas`: OzoneUV's xatlas binding with its source copy
+  (including OzoneUV's opt-in `incrementalGrowing` patch) and prebuilt
+  `lib/xatlas.lib`. The C names lose their prefix (`xatlasAtlas` is
+  `xatlas.Atlas`, linked through `link_prefix`). `build_deps.bat` / `.sh`
+  build it.
+- OzoneUV now has no C libraries of its own: its build_deps scripts call
+  Aftermath's.
+
+## 2026-12-03: `uv` types
+
+- `uv.Charts` (flattened charts before packing), `uv.Atlas` (packed
+  charts) and `uv.Pack_Options` (resolution, padding, rotation, up axis,
+  packer, density, material weights and squares, stack tile), with the
+  enums they use (`Up_Axis`, `Packer`, `Material_Squares`, `Stack_Tile`).
+- OzoneUV's `Uv_Charts`, `Unwrap_Result` and `Unwrap_Params` embed them
+  (`using`) and keep only their own fields. The packer value OzoneUV called
+  `.Ozone` is `.Own` (Aftermath's packer); `--packer ozoneuv` is unchanged.
+
+## 2026-12-03: `gpu` (exact rasterising, CPU and Direct3D 11)
+
+- New package `gpu`: OzoneUV's conservative integer rasteriser
+  (`raster_tri`, `raster_tris`) and its Direct3D 11 compute twin
+  (`gpu_windows.odin`; other systems use the CPU, `gpu_other.odin`). The
+  GPU is trusted only after a bit-for-bit check against the CPU, so results
+  never depend on the machine. Test: the same bits from `raster_tris` as
+  from the CPU alone.
+- The environment is the program's business: `gpu.disabled` (a reason
+  string) switches the GPU off before first use. OzoneUV sets it from
+  `OZONE_GPU=0`, as before.
+
+## 2026-12-03: the packer and measuring move into `uv`
+
+- `uv.pack`: weights per material, then the own packer (`pack_own`: one
+  square, tiles at a fixed density, one square per material, stable
+  repacks, stacked copies) or xatlas's (`pack_xatlas`). Its pieces are
+  public, so a program can add steps of its own: `pack_is_tiled`,
+  `pack_tiled`, `pack_untiled`, `chart_weights`, `scale_charts`,
+  `pack_into_free_space`, `charts_overlapping`, `pack_estimate_layout`.
+- `uv.measure`: Sander's L2 stretch, worst stretch, distorted share,
+  stretch per triangle and the seams. Its figures are now `Atlas` fields.
+  `measure_even` measures against each chart's intended density.
+- Debug output is switched on by the program: `uv.trace_packing`,
+  `uv.debug_stack`, `uv.debug_xatlas`. OzoneUV sets them from OZONE_TRACE,
+  OZONE_STACKDEBUG and OZONE_PREPACK.
+- OzoneUV keeps its box cut (cutting charts that hold the packing back),
+  wrapped around `uv.pack_untiled` in its `packing.odin`, and its tile
+  check and layout images.
+- Test: twelve rectangles pack into the square without touching, keep
+  their shape, and give the same bits twice.
+
+## 2026-12-03: LSCM and strip straightening move into `uv`
+
+- `uv.lscm_flatten`: least squares conformal maps on `solve`'s Cholesky,
+  one chart at a time, keeping the chart's 3D area.
+- `uv.straighten_strips`: long, thin charts (walls, bevels, rims cut open)
+  laid out with their long sides on two parallel lines when that adds less
+  stretch than the limit (`STRAIGHTEN_LIMIT`, 5%); marks `Charts.straight`
+  so the packer keeps them horizontal.
+- Both take `threads` (0: all cores); results are the same bits on any
+  number. Debug switches: `uv.debug_straighten`, `uv.force_straighten`
+  (OzoneUV: OZONE_STRAIGHTDEBUG, OZONE_STRAIGHTFORCE).
+- OzoneUV keeps `reflatten_with_lscm` (flattening an unwrap's charts again,
+  then packing) and thin wrappers that pass its solver threads.
+- Tests: LSCM flattens a leaning wall without flips, keeping its area;
+  straightening puts its long sides on lines, the same on 1 thread as on
+  all, and leaves a wide flat ring as it is.
+
+## 2026-12-03: chart texture baking moves into `bake`; step 6 done
+
+- `bake.chart_textures`: textures on charts baked into one atlas image
+  (each chart's own texture, else the whole model's), grown by the padding.
+  Images are `bitmap.Image`. It keeps its own repeating bilinear sampler
+  (unlike `bitmap.sample`: no wrapping of the coordinate first, 0..255), so
+  OzoneUV's baked textures stay the same bits. No raylib: reading the GUI's
+  textures back stays in OzoneUV.
+- Test: two triangles, each with its colour, grown by the padding, empty
+  elsewhere.
+
+## 2026-12-04: TileIT uses `par` and `bitmap`
+
+- TileIT's own copies of the tiling engine (FFT, Poisson, quilting, repeat
+  detection, synthesis, Quick mode, material sets, PNG16, GDI+ decoding)
+  and of `parallel_for` are deleted; it calls `bitmap` and `par`. The
+  copies were identical apart from the package names, so TileIT's output is
+  the same bits (golden run on its test materials: 22 lines, 0 differ).
+- Comments: three paper titles had been caught by the `Image` ->
+  `Float_Image` rename when the engine was copied ("Periodic plus Smooth
+  Image Decomposition", "Image Quilting", "Poisson Image Editing").
+
+## 2026-12-04: `platform` dialogs joined; OzoneUV and TileIT use them (step 7)
+
+- The file dialogs take the filter from the program, in the Windows form
+  ("Name\x00*.a;*.b\x00..."), on every system: the built-in `MESH_FILTER`
+  and `GLB_FILTER` (OzoneUV's old filters) and the hard-coded list of
+  OzoneUV's file types outside Windows are gone. Outside Windows zenity and
+  kdialog get one filter per entry, built from that string.
+  - For OzoneUV nothing changes on Windows. Outside Windows its open dialog
+    now also offers "Meshes" and "Textures (preview)" after the first
+    filter (the same as before), and kdialog's save dialog lists its five
+    save formats (it had a fixed list of four).
+  - `save_file_dialog` takes `filter` and `defext` without defaults.
+- OzoneUV's `dialogs.odin`, `dialogs_other.odin`, `args_*.odin` and its
+  `exe_dir` are gone; a short `dialogs.odin` keeps its filters and titles
+  and passes the raylib window. TileIT's Windows-only `dialogs.odin` is gone
+  too, so TileIT now type-checks for macOS (`odin check`; not built, linked or
+  run outside Windows, and CI has not run on the monorepo yet).
+- `solve/supernodal.odin` imported `core:sys/info` for the AVX check, which
+  exists on amd64 only, so `-vet` failed on Apple Silicon (OzoneUV's
+  `build.sh release` on macOS). Fixed; every package now type-checks with
+  `-vet` for macOS and, apart from Odin's stb libraries (not built on the
+  Windows machine), Linux. Not yet built or run there: no CI since the move.

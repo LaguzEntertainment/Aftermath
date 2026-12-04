@@ -1,0 +1,114 @@
+name: build
+
+# The monorepo's CI (Aftermath/DESIGN.md §2): Aftermath's tests, then OzoneUV
+# and TileIT built and run, on Windows, Linux and macOS. Runs on every push to
+# main and by hand (Actions -> build -> Run workflow).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  # Same Odin as the Windows development machine (dev-2026-10 = commit 84bc3fc).
+  ODIN_RELEASE: dev-2026-10
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            odin_asset: odin-windows-amd64
+            ext: .exe
+          - os: ubuntu-latest
+            odin_asset: odin-linux-amd64
+            ext: ""
+          - os: macos-latest
+            odin_asset: odin-macos-arm64
+            ext: ""
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y clang libx11-dev libgl-dev
+
+      - name: Install Odin
+        run: |
+          mkdir -p "$RUNNER_TEMP/odin"
+          cd "$RUNNER_TEMP/odin"
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            name="${{ matrix.odin_asset }}-$ODIN_RELEASE.zip"
+            curl -sSfL -o odin.zip "https://github.com/odin-lang/Odin/releases/download/$ODIN_RELEASE/$name"
+            unzip -q odin.zip
+            bin=$(dirname "$(find . -name odin.exe | head -n 1)")
+          else
+            name="${{ matrix.odin_asset }}-$ODIN_RELEASE.tar.gz"
+            curl -sSfL -o odin.tar.gz "https://github.com/odin-lang/Odin/releases/download/$ODIN_RELEASE/$name"
+            tar xzf odin.tar.gz
+            bin=$(dirname "$(find . -name odin -type f | head -n 1)")
+          fi
+          (cd "$bin" && pwd) >> "$GITHUB_PATH"
+
+      - name: Odin version
+        run: odin version
+
+      # Windows uses the .lib files kept in the repository. Elsewhere the C
+      # libraries are built first; on Linux this also builds Odin's
+      # vendor:stb, without which the compiler panics.
+      - name: Dependencies (Linux, macOS)
+        if: runner.os != 'Windows'
+        run: sh Ozone/build_deps.sh
+
+      - name: Aftermath tests
+        run: sh Aftermath/test.sh
+
+      - name: OzoneUV vet
+        working-directory: Ozone
+        run: odin check . -vet -collection:aftermath=../Aftermath
+
+      - name: OzoneUV build (Windows)
+        if: runner.os == 'Windows'
+        working-directory: Ozone
+        run: |
+          mkdir -p out
+          odin build . -collection:aftermath=../Aftermath -out:out/OzoneUV.exe -o:speed -resource:assets/OzoneUV.rc
+
+      - name: OzoneUV build (Linux, macOS)
+        if: runner.os != 'Windows'
+        working-directory: Ozone
+        run: sh ./build.sh
+
+      - name: OzoneUV self-test
+        working-directory: Ozone
+        run: ./out/OzoneUV${{ matrix.ext }} --selftest
+
+      - name: TileIT build
+        working-directory: TileIT
+        run: |
+          mkdir -p out
+          odin build . -collection:aftermath=../Aftermath -out:out/tileit${{ matrix.ext }} -o:speed -vet
+
+      # The self-test checks the FFT; then one real tiling of a generated
+      # texture, in both modes.
+      - name: TileIT self-test and a tiling run
+        working-directory: TileIT
+        run: |
+          ./out/tileit${{ matrix.ext }} --selftest
+          ./out/tileit${{ matrix.ext }} --make-test out/ci.png 256 256
+          ./out/tileit${{ matrix.ext }} out/ci.png out/ci_quick.png --mode quick
+          test -s out/ci_quick.png
+          ./out/tileit${{ matrix.ext }} out/ci.png out/ci_synth.png
+          test -s out/ci_synth.png
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tools-${{ runner.os }}
+          path: |
+            Ozone/out/OzoneUV${{ matrix.ext }}
+            TileIT/out/tileit${{ matrix.ext }}

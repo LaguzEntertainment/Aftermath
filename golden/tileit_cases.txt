@@ -1,0 +1,11 @@
+# TileIT golden cases on its test materials (TileIT/test_materials/,
+# not in git). name | input (relative to test_materials; set:DIR/FILE for a
+# material set) | options
+bricks_quick   | bricks.png  | --mode quick --crop 1024
+bricks_synth   | bricks.png  | --crop 1024 --repeat off
+sand_synth     | sand.png    | --crop 1024 --seed 7
+wood_flatten   | wood.png    | --crop 1024 --flatten 0.6 --even 0.3
+pattern        | muster.png  | --repeat stretch
+photo_jpg      | IMG_4537.jpg | --crop 1024
+photo_region   | alex-quezada-7CMD3RPcziM-unsplash.jpg | --region 400,300,1200,1000 --size 1024
+rotated_set    | set:bricks_rotated_3deg_set/Wall_Color.png | --crop 1024

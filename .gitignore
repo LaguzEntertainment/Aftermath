@@ -1,0 +1,17 @@
+# The monorepo's ignores (Aftermath/DESIGN.md §2).
+
+# TileIT's local material: test textures, preview images, Word documents.
+/TileIT/test_materials/
+/TileIT/previews/
+*.docx
+# The pre-monorepo .git folders, kept as a backup.
+/backup/
+
+# Build output, anywhere
+out/
+release/
+*.exe
+*.pdb
+*.ilk
+*.res
+test_assets/

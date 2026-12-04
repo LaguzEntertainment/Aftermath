@@ -1,0 +1,18 @@
+# Build output
+*.exe
+*.pdb
+*.ilk
+*.obj
+
+# Textures: sample photos, tiled results and previews stay local
+# (large, and photos carry their own licences).
+*.png
+*.jpg
+*.jpeg
+*.tga
+*.bmp
+*.psd
+*.hdr
+*.exr
+*.webp
+*.gif

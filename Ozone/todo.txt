@@ -1,0 +1,67 @@
+NEXT: 
+- Performance improvements
+- OS and Hardware agnostic bit-by-bit correctness of output (Linux version on a T470 should output the same as Windows version on this machine when same parameters & input)
+
+NEXT:
+- If texel density is set, ensure that UV map is filled appropriately / charts are properly resized. 
+- Density Slider and Size should be linked (e.g. if I set 2048 into density then it shoudl select that size and vice versa)
+- Density input box MUST NOT CLAMP TO FULL VALUES (rounding), but allow e.g. 2048 to be entered.
+
+NEXT:
+- Sliders: undo for settings (Ctrl+Z covers only brush strokes and UV edits), arrow keys / mouse
+  wheel to nudge, double-click to reset to the default
+- The lightmap resolution in the GUI (only --lightmap on the command line)
+- Shaping (shape.odin): other Indic scripts (Bengali, Gurmukhi, Tamil...), Arabic through the
+  font's GSUB instead of presentation forms; GPOS cursive attachment
+- Languages:
+  plurals (msgid_plural) instead of "chart%s"; tooltips built with fmt.tprintf aren't translated
+  yet; command-line messages; finish the 10 starter files (community)
+- Housekeeping: push main; remove the old agent worktrees in .claude/worktrees/
+
+
+NEXT(artist's list)
+- try in the GUI (only compiled / autotested so far): G/R/T chart editing with the mouse, Ctrl+click
+  multi-select, the menu bar (File, Theme, Language), Density / Materials / Strips / Pattern / Lightmap / Drop copies settings
+- Overlaid symmetric halves: the artist should try Mirror halves (and Pattern: Mirrored seams) on an
+  aircraft or a symmetric character
+- reloj fossil's own UV map is a standard to be reached, creating a sensible UV map for diosa-egicia is
+  another milestone (needs a per-chart measure to compare fairly)
+
+OPEN (from the research)
+1. Packer: charts that share a seam placed next to each other, in matching orientation
+2. Seam placement like pattern making:
+   - corner limit (6-8 near-right-angle corners per piece): corners are measured (OZONE_CORNERS),
+     nothing acts on them yet; charts over 8 corners are few but about half the surface (Lion, dog)
+   - darts and mirrored seams exist (off by default): darts make the Luger a 70 x 1 ribbon and raise
+     the Monster can's stretch; mirrored seams cost a second cut (dog 38 -> 56 s)
+   - explicitly traced loops / border-to-border paths as split candidates (Pietroni's tracing graph)
+   - curvature at a larger scale on noisy sculpts (90% of waifu026 counts as directional);
+     meaningless curvature at sharp steps (spyglass)
+   - Bang, Korosteleva & Lee 2021 (CGF 40, doi 10.1111/cgf.14272): garment / skin border as the zero
+     line of a signed geodesic distance, moved by a colour probability; better part borders than
+     our min-cut (jagged on large triangles; splitting declined)
+3. Straightening (off by default; packing -15..+14 points on 9 models):
+   - arcs over the limit cut into 2-3 straighter pieces
+   - strips of varying width (straight centre line keeping the width; Monster can bevels)
+   - straight edges on hard-surface charts
+
+USABILITY
+- Library (ozoneuv.dll): run examples/blender_ozoneuv.py in Blender; a Python ctypes test; packing
+  can't be cancelled; build_release.bat doesn't build the DLL; Windows only
+- Linux / macOS: only type-checked; first real build and selftest will be the GitHub workflow
+- Pack into an existing layout (--keep-existing): keep the file's valid charts, pack only new pieces
+- Density brush (more / less texels painted on faces); a GUI control for per-material weights
+- UDIM: a texture size per tile (hero tiles at higher resolution) when baking; OBJ materials name only
+  tile 1001 (Blender reads <UDIM> in image names, not in .mtl files)
+- Fixed density / one square per material: no Box Cutter cuts yet; a chart larger than a tile is
+  shrunk onto a tile of its own (a seam across it would keep the density)
+- Pins on the command line; editing the file's own UVs (today only the last unwrap's)
+- Alembic: read normals and face sets (materials), write Xform hierarchy and the lightmap UV set
+  (as an arbGeomParam); every frame of animated files
+- Export: node hierarchy (objects are written flat); lightmap on models of many small pieces
+  (ju52: 2% of a 128 map used) needs merged charts
+
+SMALLER FIXES
+- performance (waifu026 now 44 s): one 21k-face piece loses a few hundred faces per split (8 serial
+  1 s flattens); a better fill-reducing ordering; the cross field's single-threaded CG (2.8 s);
+  incremental Box Cutter estimates

@@ -1,0 +1,20 @@
+# OzoneUV golden cases on the shared test assets (test_assets/ at the repository root,
+# not in git). name | model (relative to test_assets) | output extension | options
+kompass      | Kompass_UV_Test.obj | glb |
+laterne      | Laterne_UV_Test.obj | glb |
+spyglass     | spyglass_UV_Test.obj | fbx |
+lion         | Lion.obj | glb |
+poulpe       | Poulpe_all.obj | glb |
+monster      | monster/scene.gltf | glb |
+teapot       | old_soviet_teapot/scene.gltf | fbx | --stack --mirror
+hammer       | hammer/scene.gltf | glb |
+luger        | luger_p08/scene.gltf | glb | --stack
+ju52         | ju52/source/ju52.glb | glb |
+dog          | generic_productfemale_dog_furry/scene.gltf | glb |
+staff        | Magic_Staff_LP.fbx | fbx |
+kroko        | Captian_Kroko_LP_v2.fbx | fbx |
+boat         | Ruderboot_LP.fbx | obj |
+book         | 25-05-2025_HSM_Magic_Book_LP_Collapsed.fbx | glb | --target game --density 256
+clock        | reloj-foxil/source/reloj fossil.glb | glb |
+duck         | d1l-duck-ukrainian-tailsitter-vtol-fpv-quad_AIGEN/source/model/base.obj | glb |
+waifu026     | teal-haired-anime-girl-png-to-stl-supavoxel-topology-research/source/waifu026.glb | glb |
