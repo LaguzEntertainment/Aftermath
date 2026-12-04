@@ -212,8 +212,10 @@ and saves screenshots; `TILEIT_THEME`, `TILEIT_LANG`, `TILEIT_MENU`, `TILEIT_TIP
 - The selection overlay is drawn axis-aligned on the original photo even when
   the photo was straightened.
 - Outside Windows the dialogs need zenity or kdialog (Linux) or osascript
-  (macOS); drag and drop works everywhere raylib does. TileIT type-checks
-  for macOS but has only been built and run on Windows.
+  (macOS); drag and drop works everywhere raylib does. CI builds and runs
+  TileIT on Windows and Linux. On macOS it does not link yet: Odin's
+  `vendor:stb` image libraries and raylib's static library both define
+  stb_image's functions.
 
 ## License
 
