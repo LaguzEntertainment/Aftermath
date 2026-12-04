@@ -1,15 +1,7 @@
 package mesh
 
 import "core:math"
-import "core:math/linalg"
 import "core:testing"
-
-@(private = "file")
-signed_volume :: proc(m: Mesh) -> f32 {
-	v: f32
-	for f in 0 ..< triangle_count(m) do v += linalg.dot(corner(m, f, 0), linalg.cross(corner(m, f, 1), corner(m, f, 2))) / 6
-	return v
-}
 
 @(private = "file")
 builds :: proc(t: ^testing.T, m: Mesh, what: string) {

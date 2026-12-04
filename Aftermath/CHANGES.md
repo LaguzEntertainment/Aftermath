@@ -446,3 +446,15 @@ filled with sheets spanning the model.
 On an 84k-triangle hand-made game character of 199 pieces (hair cards,
 armour plates, open cloth), at a quad size of 0.6 % of its height: 83 s ->
 15 s, 27.4k quads and 3.9k triangles, every open border of the input kept.
+
+## 2026-12-04: shells
+
+New in `mesh`: `solidify` (an open surface given thickness: the surface, an
+offset copy turned round, and a rim on every border edge; the offset
+follows angle-weighted vertex normals and is lengthened where the surface
+bends so the walls stay the given distance apart, at most twice), with
+`vertex_normals` (angle-weighted) and `signed_volume`. No tool's output
+changes. On a 647k-triangle character cut into seven garments (hair,
+top, shorts, gloves, boots, an armband, a choker) at 0.2 % of its size:
+every piece closed, double walls clean except where a fold is tighter than
+the thickness.
