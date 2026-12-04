@@ -1481,7 +1481,9 @@ gui :: proc(initial_file := "", autotest_out := "", autotest_texture := "") {
 			was := fixed
 			panel_check(&p, "Fixed", &fixed, "Off (default): charts are as large as fits one square. On: this many texels per model unit (per metre in a metre-scale file).", own_packer)
 			if fixed && !was {
-				d := app.has_result && app.result.texel_density > 0 ? app.result.texel_density : 512
+				d: f32 = 512
+				if app.has_result && app.result.texel_density > 0 do d = app.result.texel_density
+				else if app.has_mesh do d = fill_density(app.mesh, app.params.resolution) // no result yet: from the model's size
 				if target_of(app.params) == .Game {
 					// A game asset stays in its square: the power of two below the density that fills it.
 					app.params.one_square = true

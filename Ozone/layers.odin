@@ -212,4 +212,28 @@ target_selftest :: proc(check: proc(failures: ^int, ok: bool, what: string, args
 	udim := target_of(p)
 	p.density, p.material_squares = 0, .Overlap
 	check(failures, game == .Game && udim == .Udim && target_of(p) == .None, "the defaults are a game asset (%v), a fixed density is UDIM (%v), own squares per material without it neither (%v)", game, udim, target_of(p))
+
+	// UDIM without a result: the density comes from the model's size, so a
+	// model in centimetres gets the same tiles as in metres (not 512 px/unit).
+	cube := make_test_cube(4)
+	defer mesh_destroy(&cube)
+	d_m := udim_density(fill_density(cube, 2048))
+	for &q in cube.positions do q *= 100
+	d_cm := udim_density(fill_density(cube, 2048))
+	check(failures, d_m > 0 && d_m / d_cm >= 64 && d_m / d_cm <= 128, "UDIM density from the model's size: %.6g px/unit at 2 units, %.6g at 200", d_m, d_cm)
+
+	// A file's own UVs show their seams: each cube face mapped on its own,
+	// split along all 12 edges (4 segments each).
+	resize(&cube.uvs, len(cube.indices))
+	for t in 0 ..< triangle_count(cube) {
+		n := face_normal(cube, t)
+		ax := abs(n.x) > 0.5 ? 0 : abs(n.y) > 0.5 ? 1 : 2
+		for k in 0 ..< 3 {
+			q := cube.positions[cube.indices[3 * t + k]]
+			cube.uvs[3 * t + k] = [2]f32{q[(ax + 1) % 3], q[(ax + 2) % 3]} / 400 + 0.5 + [2]f32{f32(ax), n[ax] > 0 ? 1 : 0}
+		}
+	}
+	own, has_own := result_from_mesh_uvs(cube)
+	defer if has_own do unwrap_result_destroy(&own)
+	check(failures, has_own && own.chart_count == 6 && len(own.seams) == 48, "a file's own UVs keep their seam edges: %d charts (6), %d seam edges (48)", own.chart_count, len(own.seams))
 }

@@ -10,6 +10,7 @@ package ozone
 // (with its chart edits) instead of unwrapping again.
 
 import "core:math"
+import "core:math/linalg"
 import "core:slice"
 
 Target :: enum i32 { Game, Udim, None } // None: the settings match neither (changed by hand)
@@ -26,6 +27,28 @@ target_of :: proc(p: Unwrap_Params) -> Target {
 	if p.material_squares == .Off && !p.stack_offset && (p.density == 0 || p.one_square) do return .Game
 	if p.density > 0 && !p.one_square do return .Udim // a fixed density spills into tiles (each material in its own or not)
 	return .None
+}
+
+// --target udim without --density: udim_density once the model is loaded.
+UDIM_AUTO_DENSITY :: -1
+
+// About the texel density at which the charts fill one square (texels per
+// model unit at `resolution`), from the surface area alone: before any
+// unwrap, and the same for a model in centimetres as in metres.
+fill_density :: proc(m: Mesh, resolution: int) -> f32 {
+	area: f64
+	for t in 0 ..< triangle_count(m) {
+		a, b, c := m.positions[m.indices[3 * t]], m.positions[m.indices[3 * t + 1]], m.positions[m.indices[3 * t + 2]]
+		area += 0.5 * f64(linalg.length(linalg.cross(b - a, c - a)))
+	}
+	if !(area > 0) do return 256
+	return f32(f64(resolution) * math.sqrt(0.7 / area)) // packed charts cover about 70% of the square
+}
+
+// The UDIM target's density when none is set: twice the density that fills
+// one square, a power of two (about four tiles).
+udim_density :: proc(fill: f32) -> f32 {
+	return clamp(math.pow(2, math.round(math.log2(2 * max(fill, 1e-6)))), 4, 65536)
 }
 
 unwrap_result_clone :: proc(r: Unwrap_Result) -> Unwrap_Result {
@@ -76,9 +99,12 @@ apply_target :: proc(app: ^App, t: Target) {
 		case .Udim:
 			// Twice the density that fills one square now (a power of two): about four tiles.
 			if app.params.density <= 0 || app.params.one_square {
-				d: f32 = 512
-				if app.has_result && app.result.texel_density > 0 do d = app.result.texel_density * 2
-				app.params.density = math.pow(2, math.round(math.log2(d)))
+				// Without a result, from the model's size: a fixed 512 px/unit put every chart of a
+				// centimetre-scale model (an FBX from Blender) in a tile of its own, shrunk.
+				fill: f32 = 256
+				if app.has_result && app.result.texel_density > 0 do fill = app.result.texel_density
+				else if app.has_mesh do fill = fill_density(app.mesh, app.params.resolution)
+				app.params.density = udim_density(fill)
 			}
 			app.params.one_square = false
 			app.params.material_squares = .Udim

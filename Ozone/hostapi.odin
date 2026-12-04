@@ -203,6 +203,7 @@ host_unwrap :: proc(h: ^Host_Mesh, options: string, progress: Host_Progress, use
 	m, merr := host_mesh_build(h)
 	if merr != "" do return host_set_error(out, .Bad_Argument, merr)
 	defer mesh_destroy(&m)
+	if params.density == UDIM_AUTO_DENSITY do params.density = udim_density(fill_density(m, params.resolution))
 
 	np, nc := int(h.polygon_count), int(h.corner_count)
 	// First triangle of each polygon.

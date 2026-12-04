@@ -51,7 +51,8 @@ Packing
   --target game|udim   game: one UV map, all charts in 0-1 (materials share the
                        square; with --density after it, that density where
                        the charts fit the square, else the largest that fits);
-                       udim: VFX tiles, a fixed density (512 unless --density
+                       udim: VFX tiles, a fixed density (twice the one that
+                       fills one square, a power of two, unless --density
                        says) and each material in its own UDIM tiles
   --density T          fixed texel density: T texels per model unit at --res
                        (e.g. 1024 for 10.24 px/cm in a metre-scale file);
@@ -199,6 +200,7 @@ cli :: proc(args: []string) -> int {
 		for mode in ([]Parts_Mode{.Main, .All}) { part, _ := find_parts(m, mode, lines); delete(part) }
 		return 0
 	}
+	if params.density == UDIM_AUTO_DENSITY do params.density = udim_density(fill_density(m, params.resolution))
 	if own, has_own := result_from_mesh_uvs(m); has_own {
 		// The file's own UVs, measured the same way (to compare with an artist's map).
 		fmt.printfln("file's own UVs: %d charts  seams %.3g  stretch %.3f, %.0f%% over 10%%, worst %.2f",
@@ -410,7 +412,7 @@ parse_unwrap_options :: proc(args: []string) -> (params: Unwrap_Params, layout: 
 			case "udim":
 				params.material_squares = .Udim
 				params.one_square = false
-				if params.density <= 0 do params.density = 512
+				if params.density <= 0 do params.density = UDIM_AUTO_DENSITY // from the model's size once it is loaded
 			case: return params, layout, "--target takes game or udim", false, weights
 			}
 		case "--density":

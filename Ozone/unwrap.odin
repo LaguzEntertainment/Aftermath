@@ -607,8 +607,11 @@ result_from_mesh_uvs :: proc(m: Mesh) -> (r: Unwrap_Result, ok: bool) {
 	// The same numbers as after an unwrap (the result line): seams are mesh
 	// edges whose two triangles have different UVs on them; tiles are the UDIM
 	// squares the charts lie in (by each chart's lower corner).
+	// The seam edges are kept too: the 3D view draws r.seams, and without them a
+	// model's own UVs showed none of their seams until it was unwrapped.
 	Edge_Uv :: struct { a, b: u32 } // the UV ids at the edge's lower and higher vertex
 	seen := make(map[[2]u32]Edge_Uv, len(m.indices), context.temp_allocator)
+	seams: [dynamic][2]u32
 	for t in 0 ..< triangle_count(m) do for k in 0 ..< 3 {
 		c0, c1 := 3 * t + k, 3 * t + (k + 1) % 3
 		v0, v1 := m.indices[c0], m.indices[c1]
@@ -616,9 +619,13 @@ result_from_mesh_uvs :: proc(m: Mesh) -> (r: Unwrap_Result, ok: bool) {
 		if v0 > v1 { v0, v1 = v1, v0; u0, u1 = u1, u0 }
 		key := [2]u32{v0, v1}
 		if e, found := seen[key]; found {
-			if r.uvs[e.a] != r.uvs[u0] || r.uvs[e.b] != r.uvs[u1] do r.seam_length += linalg.length(m.positions[v1] - m.positions[v0])
+			if r.uvs[e.a] != r.uvs[u0] || r.uvs[e.b] != r.uvs[u1] {
+				r.seam_length += linalg.length(m.positions[v1] - m.positions[v0])
+				append(&seams, key)
+			}
 		} else do seen[key] = {u0, u1}
 	}
+	r.seams = seams[:]
 	lo := make([][2]f32, r.chart_count, context.temp_allocator)
 	for &l in lo do l = {1e30, 1e30}
 	for ch, t in r.face_chart do for k in 0 ..< 3 do lo[ch] = linalg.min(lo[ch], r.uvs[r.uv_index[3 * t + k]])
