@@ -312,3 +312,13 @@ self-test passes, the stress test gives one result in 24 runs.
   where it rests; OzoneUV's screenshots without a model are the same on
   every run (`golden/ozoneuv-gui-baseline-step8.txt`). TileIT's show timings
   and the tiling result, so they are checked by eye.
+
+## 2026-12-04: OBJ texture paths outside Windows
+
+- `model.relative_to` (the texture path an .mtl or glTF names) made paths
+  absolute with `filepath.abs`, which outside Windows asks the system
+  (realpath): it fails for a file not written yet, such as the baked chart
+  texture, and resolves symbolic links (macOS's /var). The .mtl then named
+  the texture by its absolute path. Paths are now made absolute from the
+  text alone there; Windows is unchanged. Found by the first CI run of the
+  public repository (OzoneUV's selftest, Linux and macOS).
