@@ -15,7 +15,8 @@ fixes for common problems.
 ## Building
 
 Needs an Odin compiler (any recent nightly). raylib and stb ship with Odin.
-TileIT uses [Aftermath](../Aftermath/README.md), the library it shares with OzoneUV, from the folder next to it (`build_release.bat` passes it for you):
+TileIT uses [Aftermath](../Aftermath/README.md), the library it shares with
+OzoneUV, from the folder next to it (`build_release.bat` passes it for you):
 
 ```
 odin build . -collection:aftermath=../Aftermath -o:speed
