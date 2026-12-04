@@ -38,6 +38,7 @@ Fill_Options :: struct {
 	zip_ratio:  f32,  // slits first: two boundary vertices one edge apart along a hole and closer
 	                  // than this share of their edges are merged, closing the crack with no
 	                  // new triangles; 0: no zipping
+	keep_open:  []bool, // per vertex (nil: none): a loop whose vertices are all marked is a border meant to be there and stays open
 }
 
 DEFAULT_FILL :: Fill_Options{refine = true, fair_order = 2, weights = .Cotan_Clamped, dp_limit = 300, zip_ratio = 0.1}
@@ -47,6 +48,7 @@ Fill_Report :: struct {
 	holes:           int, // boundary loops found after zipping
 	filled:          int,
 	skipped:         int, // longer than max_edges
+	kept_open:       int, // loops along vertices marked keep_open
 	fanned:          int, // filled by a fan from the centre (too long for the search, or no valid triangulation)
 	triangles_added: int,
 	vertices_added:  int,
@@ -77,6 +79,11 @@ fill_holes :: proc(m: ^Mesh, opts := DEFAULT_FILL) -> (r: Fill_Report, ok: bool)
 
 	for loop in loops {
 		if opts.max_edges > 0 && len(loop) > opts.max_edges { r.skipped += 1; continue }
+		if opts.keep_open != nil {
+			all := true
+			for h in loop do if !opts.keep_open[hm.vert[h]] { all = false; break }
+			if all { r.kept_open += 1; continue }
+		}
 		first := i32(len(hm.face_alive))
 		fanned := fill_loop(&hm, loop, opts.dp_limit)
 		if fanned {

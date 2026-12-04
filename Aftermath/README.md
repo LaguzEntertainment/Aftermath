@@ -15,7 +15,7 @@ MIT-licensed. The full design, the rules and the migration plan are in
 | `graph` | min s-t cut (Dinic) |
 | `bake` | per-vertex ambient occlusion; texture colour edges along mesh edges |
 | `spatial` | BVH: ray casts, occlusion tests and closest points (optionally only triangles facing a direction, or of one group); hidden faces (faces lying against another surface) |
-| `remesh` | **isotropic remeshing** (Botsch–Kobbelt: split, collapse, flip, relax, project back): even edges and near-equilateral triangles, keeping borders, UV seams, material changes and creases; UVs, normals and materials taken from the input per UV chart |
+| `remesh` | **isotropic remeshing** (Botsch–Kobbelt: split, collapse, flip, relax, project back): even edges and near-equilateral triangles, keeping borders, UV seams, material changes and creases; **quad remeshing** (Instant Meshes style: orientation and position fields, extraction; borders and creases exact, holes filled, quads kept through export as `face_poly`); UVs, normals and materials taken from the input per UV chart |
 | `bitmap` | RGBA8 images: decoding (private stb_image copy) and bilinear sampling; Canny edges; TIFF (16-bit) and EXR (half) writers; TileIT's float images (`Float_Image`): loading (16-bit, GDI+ fallback), 16-bit PNG writing, FFT, masked Poisson, quilting, repeat detection, material-set naming, the Quick and Synth tiling modes |
 | `model` | `Scene` (mesh + materials, objects, polygons, embedded textures); in: glTF/GLB, OBJ, Collada, Alembic, and through converters.ini (.blend, USD); out: glTF/GLB, OBJ, binary FBX, Alembic, GLB pieces |
 | `model/fbx` | FBX in (ufbx); importing it registers .fbx with `model.load` |

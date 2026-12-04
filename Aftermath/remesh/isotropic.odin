@@ -48,6 +48,7 @@ Options :: struct {
 	crease_angle: f32,  // degrees: edges whose faces fold more than this are kept (>= 180: none)
 	crease_min:   f32,  // crease lines shorter than this many target lengths are not kept (noise on scanned and generated meshes)
 	keep_border:  bool, // border edges are neither split nor collapsed
+	positions_only: bool, // no UVs, normals or materials in the result
 	threads:      int,  // 0: one per core (only the speed depends on it)
 }
 
@@ -82,9 +83,8 @@ key :: #force_inline proc "contextless" (a, b: u32) -> [2]u32 { return a < b ? {
 State :: struct {
 	hm:       mesh.Halfedge_Mesh,
 	feature:  map[[2]u32]u8,
-	bvh:      spatial.Bvh,
 	outer:    runtime.Allocator, // the caller's allocator (context.temp_allocator is scratch here)
-	ref:      mesh.Mesh,
+	ref:      Reference,
 	target:   f32,
 	lo, hi:   f32, // collapse below, split above
 	report:   ^Report,
@@ -92,9 +92,6 @@ State :: struct {
 	// per vertex, for the relax step
 	class:    []Vertex_Class,
 	next_pos: [][3]f32,
-	// per input face: its UV chart (faces joined by edges that are no UV seam
-	// and no material change); nil without UVs
-	chart:    []i32,
 }
 
 @(private = "file")
@@ -116,7 +113,6 @@ isotropic :: proc(m: mesh.Mesh, opts := DEFAULT_OPTIONS, allocator := context.al
 	s: State
 	s.report = &report
 	s.threads = opts.threads
-	s.ref = m
 	s.outer = outer_alloc
 	report.faces_in = nf
 	herr: mesh.Halfedge_Error
@@ -125,9 +121,8 @@ isotropic :: proc(m: mesh.Mesh, opts := DEFAULT_OPTIONS, allocator := context.al
 	defer mesh.halfedge_destroy(&s.hm)
 	s.feature = make(map[[2]u32]u8, 1024, outer_alloc)
 	defer delete(s.feature)
-	s.bvh = spatial.bvh_build(m, outer_alloc)
-	defer spatial.bvh_destroy(&s.bvh)
-	defer delete(s.chart, outer_alloc)
+	s.ref = reference_make(m, &s.hm, outer_alloc)
+	defer reference_destroy(&s.ref, outer_alloc)
 
 	// Target length.
 	target := opts.target
@@ -156,7 +151,7 @@ isotropic :: proc(m: mesh.Mesh, opts := DEFAULT_OPTIONS, allocator := context.al
 	}
 
 	positions_only, _ := mesh.halfedge_to_mesh(&s.hm, context.temp_allocator)
-	out = resample(&s, positions_only, allocator)
+	out = opts.positions_only ? clone_positions(positions_only, allocator) : transfer(&s.ref, positions_only, s.threads, allocator)
 	report.faces_out = mesh.triangle_count(out)
 	return out, report, .None
 }
@@ -194,21 +189,9 @@ canonical :: #force_inline proc(hm: ^mesh.Halfedge_Mesh, h: i32) -> bool {
 @(private = "file")
 find_features :: proc(s: ^State, m: mesh.Mesh, opts: Options) {
 	hm := &s.hm
-	has_uv := len(m.uvs) == len(m.indices)
 	has_mat := len(m.face_material) == mesh.triangle_count(m)
 	cos_crease := math.cos(math.to_radians(clamp(opts.crease_angle, 0, 180)))
 	use_crease := opts.crease_angle < 180
-	// Charts: union-find over faces, joined across edges that keep their UVs.
-	parent: []i32
-	if has_uv {
-		parent = make([]i32, mesh.triangle_count(m), context.temp_allocator)
-		for &p, i in parent do p = i32(i)
-	}
-	root :: proc(parent: []i32, x: i32) -> i32 {
-		x := x
-		for parent[x] != x { parent[x] = parent[parent[x]]; x = parent[x] }
-		return x
-	}
 	Crease :: struct { a, b: u32, len: f32 }
 	creases := make([dynamic]Crease, context.temp_allocator)
 	for h in 0 ..< i32(len(hm.vert)) {
@@ -221,13 +204,7 @@ find_features :: proc(s: ^State, m: mesh.Mesh, opts: Options) {
 		} else {
 			f, g := mesh.he_face(h), mesh.he_face(t)
 			if has_mat && m.face_material[f] != m.face_material[g] do kind = FEATURE
-			// UV seam: the corners at either end differ across the edge.
-			seam := has_uv && (m.uvs[h] != m.uvs[mesh.he_next(t)] || m.uvs[mesh.he_next(h)] != m.uvs[t])
-			if seam do kind = FEATURE
-			if has_uv && !seam && (!has_mat || m.face_material[f] == m.face_material[g]) {
-				ra, rb := root(parent, f), root(parent, g)
-				if ra != rb do parent[max(ra, rb)] = min(ra, rb) // the lower face is the root: the same charts on every run
-			}
+			if is_uv_seam(m, hm, h) do kind = FEATURE
 			if kind != 0 do s.report.seam_edges += 1
 			if kind == 0 && use_crease && linalg.dot(mesh.face_normal(m, int(f)), mesh.face_normal(m, int(g))) < cos_crease {
 				append(&creases, Crease{a, b, edge_length(hm, h)})
@@ -246,23 +223,19 @@ find_features :: proc(s: ^State, m: mesh.Mesh, opts: Options) {
 	line := make([]i32, len(hm.positions), context.temp_allocator)
 	for &x, i in line do x = i32(i)
 	for e in creases {
-		ra, rb := root(line, i32(e.a)), root(line, i32(e.b))
+		ra, rb := uf_root(line, i32(e.a)), uf_root(line, i32(e.b))
 		if ra != rb do line[max(ra, rb)] = min(ra, rb)
 	}
 	length := make([]f32, len(hm.positions), context.temp_allocator)
-	for e in creases do length[root(line, i32(e.a))] += e.len
+	for e in creases do length[uf_root(line, i32(e.a))] += e.len
 	for e in creases {
-		if length[root(line, i32(e.a))] < opts.crease_min * s.target {
+		if length[uf_root(line, i32(e.a))] < opts.crease_min * s.target {
 			s.report.crease_dropped += 1
 			continue
 		}
 		s.feature[key(e.a, e.b)] = FEATURE
 		s.report.feature_edges += 1
 		s.report.crease_edges += 1
-	}
-	if has_uv {
-		s.chart = make([]i32, len(parent), s.outer)
-		for i in 0 ..< len(parent) do s.chart[i] = root(parent, i32(i))
 	}
 }
 
@@ -523,7 +496,7 @@ relax_chunk :: proc(data: rawptr, begin, end, _: int) {
 			}
 			if count != 2 do continue
 			target := linalg.lerp(p, q / 2, 0.5)
-			c := spatial.closest_point(&s.bvh, target, n)
+			c := spatial.closest_point(&s.ref.bvh, target, n)
 			if c.face >= 0 do s.next_pos[v] = c.point
 		case .Free:
 			// Area-weighted centre of the faces around v, in v's tangent plane.
@@ -545,66 +518,17 @@ relax_chunk :: proc(data: rawptr, begin, end, _: int) {
 			n = linalg.normalize0(n)
 			d := centre - p
 			d -= linalg.dot(d, n) * n
-			c := spatial.closest_point(&s.bvh, p + d, n)
+			c := spatial.closest_point(&s.ref.bvh, p + d, n)
 			if c.face >= 0 do s.next_pos[v] = c.point
 		}
 	}
 }
 
-// ---------------------------------------------------------------------------
-// Attributes from the input
 
 @(private = "file")
-Resample :: struct {
-	s:   ^State,
-	m:   mesh.Mesh, // positions only
-	out: ^mesh.Mesh,
-	uv, nrm, mat: bool,
-}
-
-@(private = "file")
-resample :: proc(s: ^State, m: mesh.Mesh, allocator := context.allocator) -> (out: mesh.Mesh) {
+clone_positions :: proc(m: mesh.Mesh, allocator := context.allocator) -> (out: mesh.Mesh) {
 	context.allocator = allocator
-	ref := s.ref
 	append(&out.positions, ..m.positions[:])
 	append(&out.indices, ..m.indices[:])
-	r := Resample{s = s, m = m, out = &out}
-	r.uv = len(ref.uvs) == len(ref.indices)
-	r.nrm = len(ref.normals) == len(ref.indices)
-	r.mat = len(ref.face_material) == mesh.triangle_count(ref)
-	if r.uv do resize(&out.uvs, len(m.indices))
-	if r.nrm do resize(&out.normals, len(m.indices))
-	if r.mat do resize(&out.face_material, mesh.triangle_count(m))
-	if r.uv || r.nrm || r.mat do par.parallel_for(mesh.triangle_count(m), &r, resample_chunk, 256, s.threads)
 	return
-}
-
-@(private = "file")
-resample_chunk :: proc(data: rawptr, begin, end, _: int) {
-	r := (^Resample)(data)
-	ref := r.s.ref
-	for f in begin ..< end {
-		// The face's centre says which material and which UV chart it is on.
-		centre := mesh.face_centre(r.m, f)
-		n := linalg.cross(mesh.corner(r.m, f, 1) - mesh.corner(r.m, f, 0), mesh.corner(r.m, f, 2) - mesh.corner(r.m, f, 0))
-		home := spatial.closest_point(&r.s.bvh, centre, n)
-		if home.face < 0 do home = spatial.closest_point(&r.s.bvh, centre)
-		if home.face < 0 do continue
-		if r.mat do r.out.face_material[f] = ref.face_material[home.face]
-		// Each corner: the closest point of the input on that chart only. A
-		// straightened seam can run a little into the next chart; a corner
-		// there takes the nearest UV of its own chart, so its triangle never
-		// spans the gap between two charts in the texture.
-		chart := r.s.chart != nil ? r.s.chart[home.face] : 0
-		for k in 0 ..< 3 {
-			p := mesh.corner(r.m, f, k)
-			c := spatial.closest_point(&r.s.bvh, p, n, max(f32), r.s.chart, chart)
-			if c.face < 0 do c = spatial.closest_point(&r.s.bvh, p, {}, max(f32), r.s.chart, chart)
-			if c.face < 0 do continue
-			i := 3 * c.face
-			w := c.bary
-			if r.uv do r.out.uvs[3 * f + k] = w[0] * ref.uvs[i] + w[1] * ref.uvs[i + 1] + w[2] * ref.uvs[i + 2]
-			if r.nrm do r.out.normals[3 * f + k] = linalg.normalize0(w[0] * ref.normals[i] + w[1] * ref.normals[i + 1] + w[2] * ref.normals[i + 2])
-		}
-	}
 }

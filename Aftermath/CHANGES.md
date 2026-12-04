@@ -395,3 +395,32 @@ median), 3.9 s at three times that (94k triangles).
 `spatial`: `closest_point` (BVH nearest point with barycentric weights;
 optional facing direction and triangle-group filter) and
 `closest_on_triangle`. No tool's output changed.
+
+## 2026-12-04: quad remeshing
+
+New in `remesh`: `quad`, a quad-dominant remesh of one edge length after
+Instant Meshes (Jakob et al. 2015). The input is remeshed isotropically at
+half the quad size, a hierarchy of vertex graphs is built by merging
+neighbour pairs, the orientation field comes from `mesh.cross_field`, the
+position field is smoothed coarse to fine, and the quads are extracted from
+grid corners. Borders and creases guide both fields; border and crease
+vertices are then snapped exactly onto the input's lines and each corner
+takes a vertex. Doublets are dissolved, loose specks dropped, the holes
+extraction leaves are filled, and a quad whose other diagonal is an edge
+already is written as two triangles, so the result is the same mesh
+whichever way a file reader cuts the quads. The result is triangles in
+pairs with `face_poly`, so OBJ, FBX and Alembic export write quads.
+Deterministic for any thread count.
+
+On a 647k-triangle AI-generated character: 9.4 s at four times the mean
+edge length, 20.7k quads and 1.9k triangles, closed and manifold, and it
+reads back from OBJ unchanged.
+
+`remesh.transfer` takes an optional `face_poly`: each polygon takes one
+material and one UV chart, and each of its vertices one UV, so polygons
+stay whole on export. Without it the result is as before (isotropic output
+unchanged).
+
+`mesh`: `Fill_Options.keep_open` (per vertex: loops along marked vertices
+stay open) and `Fill_Report.kept_open`. Fill results are unchanged; a
+printed `Fill_Report` has the new field.
