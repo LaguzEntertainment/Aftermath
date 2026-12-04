@@ -8,7 +8,7 @@ dependencies.
 
 | Folder | What |
 |---|---|
-| [`Ozone/`](Ozone/README.md) | **OzoneUV**: a UV unwrapper. Drop a mesh in, press Unwrap, check the seams and the charts, save. **Important**:  OzoneUV should show seams on tools that cut UVs along seams. Tools that only mark seams as edge flats (Blender) the seams will **not** be preserved in OzoneUV unless unwrapping before exporting. We're working on a solution to this.|
+| [`Ozone/`](Ozone/README.md) | **OzoneUV**: a UV unwrapper. Drop a mesh in, press Unwrap, check the seams and the charts, save. **Important**: Seams from other tools: OzoneUV shows the seams of files whose UVs are cut along them. Tools that only mark seams as edge flags (such as Blender) don't put them in exported files, so unwrap before exporting to keep them. We're currently working on a solution to this problem...|
 | [`TileIT/`](TileIT/README.md) | **TileIT**: turns a texture or a whole material set into a seamlessly tiling one. |
 | [`Aftermath/`](Aftermath/README.md) | **Aftermath**: the shared library (solvers, BVH, meshes, model files, UV flattening and packing, images, the interface). Its [DESIGN.md](Aftermath/DESIGN.md) has the rules. |
 
