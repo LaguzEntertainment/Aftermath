@@ -1,6 +1,6 @@
 # Notices: bitmap
 
-`bitmap` contains a private copy of stb_image (third_party/stb/stb_image.h), built into lib/aftermath_image.lib.
+`bitmap` contains private copies of stb_image and stb_image_write (third_party/stb/stb_image.h, stb_image_write.h), built into lib/aftermath_image.lib (Windows, stb_image only) and lib/aftermath_image.a (Linux, macOS).
 
 
 Used under the MIT alternative (the public-domain alternative also applies):

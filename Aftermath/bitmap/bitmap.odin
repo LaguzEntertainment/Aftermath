@@ -15,7 +15,7 @@ when ODIN_OS == .Windows {
 	foreign import image_lib "lib/aftermath_image.a"
 }
 
-@(private = "file")
+@(private)
 foreign image_lib {
 	aftermath_image_load :: proc(data: [^]u8, len: c.int, w, h: ^c.int) -> [^]u8 ---
 	aftermath_image_free :: proc(pixels: rawptr) ---

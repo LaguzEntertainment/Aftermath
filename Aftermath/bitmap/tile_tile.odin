@@ -11,7 +11,6 @@ package bitmap
 
 import "core:math"
 import "core:strings"
-import stbi "vendor:stb/image"
 
 Float_Image :: struct {
 	w, h:     int,
@@ -78,26 +77,26 @@ load_error: string
 image_load :: proc(path: string) -> (img: Float_Image, ok: bool) {
 	cpath := strings.clone_to_cstring(path, context.temp_allocator)
 	x, y, ch: i32
-	defer if !ok do load_error = string(stbi.failure_reason())
-	if stbi.is_16_bit(cpath) {
-		data := stbi.load_16(cpath, &x, &y, &ch, 4)
+	defer if !ok do load_error = string(img_failure_reason())
+	if img_is_16_bit(cpath) {
+		data := img_load_16(cpath, &x, &y, &ch, 4)
 		if data == nil do return
-		defer stbi.image_free(data)
+		defer img_free(data)
 		img = image_make(int(x), int(y), int(ch))
 		img.bits16 = true
 		for i in 0 ..< len(img.px) do img.px[i] = f32(data[i]) / 65535
 	} else {
-		data := stbi.load(cpath, &x, &y, &ch, 4)
+		data := img_load(cpath, &x, &y, &ch, 4)
 		if data == nil {
 			// stb can't read it (inside tileit that includes every JPEG, see
 			// winimage.odin): let the operating system decode it.
-			reason := string(stbi.failure_reason())
+			reason := string(img_failure_reason())
 			if sys, sys_ok := os_image_load(path); sys_ok do return sys, true
 			load_error = reason
 			ok = false
 			return
 		}
-		defer stbi.image_free(data)
+		defer img_free(data)
 		img = image_make(int(x), int(y), int(ch))
 		for i in 0 ..< len(img.px) do img.px[i] = f32(data[i]) / 255
 	}
@@ -128,7 +127,7 @@ image_save_png :: proc(img: Float_Image, path: string) -> bool {
 		}
 	}
 	cpath := strings.clone_to_cstring(path, context.temp_allocator)
-	return stbi.write_png(cpath, i32(img.w), i32(img.h), i32(comp), raw_data(bytes), i32(img.w * comp)) != 0
+	return img_write_png(cpath, i32(img.w), i32(img.h), i32(comp), raw_data(bytes), i32(img.w * comp)) != 0
 }
 
 // ---------------------------------------------------------------------------

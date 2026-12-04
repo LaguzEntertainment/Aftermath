@@ -207,16 +207,14 @@ and saves screenshots; `TILEIT_THEME`, `TILEIT_LANG`, `TILEIT_MENU`, `TILEIT_TIP
 - Synth on stochastic textures (sand) can still produce a slightly softer patch
   now and then. **New seed** or Quick help.
 - No EXR / HDR output (PNG 8/16-bit only).
-- JPEGs are decoded by Windows (GDI+): raylib links its own copy of stb_image
-  without JPEG support, which shadows stb's. Elsewhere, convert JPEGs to PNG
-  first.
+- On Windows JPEGs are decoded by Windows (GDI+): raylib links its own copy
+  of stb_image without JPEG support, which shadows stb's. On Linux and macOS
+  TileIT reads images with Aftermath's private stb_image, which reads JPEG.
 - The selection overlay is drawn axis-aligned on the original photo even when
   the photo was straightened.
 - Outside Windows the dialogs need zenity or kdialog (Linux) or osascript
   (macOS); drag and drop works everywhere raylib does. CI builds and runs
-  TileIT on Windows and Linux. On macOS it does not link yet: Odin's
-  `vendor:stb` image libraries and raylib's static library both define
-  stb_image's functions.
+  TileIT on Windows, Linux and macOS.
 
 ## License
 

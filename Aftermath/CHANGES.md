@@ -322,3 +322,22 @@ self-test passes, the stress test gives one result in 24 runs.
   the texture by its absolute path. Paths are now made absolute from the
   text alone there; Windows is unchanged. Found by the first CI run of the
   public repository (OzoneUV's selftest, Linux and macOS).
+
+## 2026-12-04: TileIT links on macOS
+
+- TileIT did not link on macOS: it reached Odin's `vendor:stb/image`
+  through `bitmap` (Float_Image loading, `image_save_png`,
+  `save_image_rgba`), and Odin's macOS stb image libraries and raylib's
+  static library both define stb_image's functions (duplicate symbols).
+  OzoneUV linked because on macOS it never calls `vendor:stb/image`
+  (`png_darwin.odin` writes through raylib).
+- Outside Windows `bitmap` now uses its private, all-static stb copy for
+  this as well (`stb_other.odin`): `native/aftermath_image.c` gains 8/16-bit
+  loading with the file's channel count and a static stb_image_write
+  (v1.16, the version Odin ships, in `third_party/stb`). Windows keeps
+  `vendor:stb` (`stb_windows.odin`); the committed `aftermath_image.lib` is
+  not rebuilt. TileIT's Windows output is unchanged
+  (`golden/tileit-baseline-2285bee.txt`: 22 lines, 0 differ).
+- On Linux and macOS TileIT now reads JPEGs (Aftermath's copy has JPEG;
+  raylib's, which shadowed vendor:stb's before, does not). CI builds and
+  runs TileIT on macOS without `continue-on-error`.

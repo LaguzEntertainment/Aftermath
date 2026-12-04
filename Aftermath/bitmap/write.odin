@@ -11,7 +11,6 @@ package bitmap
 import "core:math"
 import "core:os"
 import "core:strings"
-import stbi "vendor:stb/image"
 
 Image_Format :: enum i32 { PNG, TIFF16, EXR }
 IMAGE_FORMAT_NAMES := []string{"PNG", "TIFF 16", "EXR"}
@@ -26,7 +25,7 @@ save_image_rgba :: proc(path: string, px: []u8, w, h: int) -> bool {
 	case "tif", "tiff": return write_tiff16(path, px, w, h)
 	case "exr": return write_exr(path, px, w, h)
 	}
-	return stbi.write_png(strings.clone_to_cstring(path, context.temp_allocator), i32(w), i32(h), 4, raw_data(px), auto_cast (w * 4)) != 0
+	return img_write_png(strings.clone_to_cstring(path, context.temp_allocator), i32(w), i32(h), 4, raw_data(px), auto_cast (w * 4)) != 0
 }
 
 @(private = "file")

@@ -4,9 +4,8 @@ import "core:os"
 import "core:path/filepath"
 import "core:strings"
 import "core:testing"
-import stbi "vendor:stb/image"
 
-// Writes a small PNG with Odin's stb_image_write, reads it back: same
+// Writes a small PNG with stb_image_write (img_write_png), reads it back: same
 // pixels, top row first; sampling at a pixel's centre gives that pixel.
 @(test)
 test_png_round_trip_and_sample :: proc(t: ^testing.T) {
@@ -20,7 +19,7 @@ test_png_round_trip_and_sample :: proc(t: ^testing.T) {
 	if dir == "" do dir = "."
 	path, _ := filepath.join({dir, "aftermath_bitmap_test.png"}, context.temp_allocator)
 	cpath := strings.clone_to_cstring(path, context.temp_allocator)
-	testing.expect(t, stbi.write_png(cpath, W, H, 4, &px[0], W * 4) != 0, "writing the PNG failed")
+	testing.expect(t, img_write_png(cpath, W, H, 4, &px[0], W * 4) != 0, "writing the PNG failed")
 	defer os.remove(path)
 
 	img, err := load(path)
