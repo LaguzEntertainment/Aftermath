@@ -5,7 +5,6 @@ import "core:math/linalg"
 import "core:testing"
 
 // A closed UV sphere of radius 1: `rings` bands, `segments` around, poles.
-@(private = "file")
 make_sphere :: proc(rings, segments: int) -> (m: Mesh) {
 	append(&m.positions, [3]f32{0, 1, 0})
 	for r in 1 ..< rings {

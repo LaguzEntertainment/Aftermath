@@ -82,3 +82,68 @@ test_laplacian_rows :: proc(t: ^testing.T) {
 		}
 	}
 }
+
+// A screened fill: screen 0 is the plain fill; a strong screen keeps the
+// targets; a weak one smooths a noisy cap of a sphere (the rest fixed) and
+// keeps it round.
+@(test)
+test_screened_fill :: proc(t: ^testing.T) {
+	m := make_sphere(24, 32)
+	defer destroy(&m)
+	l := laplacian_build(m, .Cotan_Clamped)
+	defer laplacian_destroy(&l)
+	nv := len(m.positions)
+
+	// Screen 0, prepared once: the same bits as harmonic_fill.
+	free := make([]bool, nv, context.temp_allocator)
+	for p, v in m.positions do free[v] = p.z > -0.2
+	a := make([]f64, nv, context.temp_allocator)
+	b := make([]f64, nv, context.temp_allocator)
+	for p, v in m.positions do a[v] = free[v] ? 0 : f64(p.x * p.x + p.z)
+	copy(b, a)
+	testing.expect(t, harmonic_fill(l, free, {a}, 2), "harmonic_fill failed")
+	s, ok := fill_prepare(l, free, 2)
+	testing.expect(t, ok, "fill_prepare failed")
+	fill_solve(&s, {b})
+	fill_destroy(&s)
+	same := true
+	for v in 0 ..< nv do if a[v] != b[v] do same = false
+	testing.expect(t, same, "fill_solve differs from harmonic_fill")
+
+	// The cap free; targets: the sphere with noise on the radius there.
+	cap_ := make([]bool, nv, context.temp_allocator)
+	for p, v in m.positions do cap_[v] = p.y > 0.3
+	target: [3][]f64
+	for d in 0 ..< 3 do target[d] = make([]f64, nv, context.temp_allocator)
+	for p, v in m.positions {
+		r := cap_[v] ? 1 + 0.05 * math.sin(f32(v) * 12.9898) : 1 // noise from vertex to vertex
+		for d in 0 ..< 3 do target[d][v] = f64(p[d] * r)
+	}
+	// How far the cap is from the true sphere (root mean square).
+	off_sphere :: proc(xyz: [3][]f64, cap_: []bool) -> f64 {
+		sum, n: f64
+		for v in 0 ..< len(xyz[0]) do if cap_[v] {
+			r := math.sqrt(xyz[0][v] * xyz[0][v] + xyz[1][v] * xyz[1][v] + xyz[2][v] * xyz[2][v])
+			sum += (r - 1) * (r - 1)
+			n += 1
+		}
+		return math.sqrt(sum / n)
+	}
+	noisy := off_sphere(target, cap_)
+	for screen in ([]f64{1e3, 1e-3}) {
+		out: [3][]f64
+		for d in 0 ..< 3 { out[d] = make([]f64, nv, context.temp_allocator); copy(out[d], target[d]) }
+		sv, okv := fill_prepare(l, cap_, 2, screen)
+		testing.expectf(t, okv, "screen %v: fill_prepare failed", screen)
+		fill_solve(&sv, out[:], target[:])
+		fill_destroy(&sv)
+		if screen > 1 {
+			worst: f64
+			for d in 0 ..< 3 do for v in 0 ..< nv do worst = max(worst, abs(out[d][v] - target[d][v]))
+			testing.expectf(t, worst < 1e-3, "strong screen: moved %v from the targets", worst)
+		} else {
+			off := off_sphere(out, cap_)
+			testing.expectf(t, off < noisy / 2, "weak screen: %v off the sphere (the noise: %v)", off, noisy)
+		}
+	}
+}

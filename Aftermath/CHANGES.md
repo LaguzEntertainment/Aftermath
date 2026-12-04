@@ -458,3 +458,14 @@ changes. On a 647k-triangle character cut into seven garments (hair,
 top, shorts, gloves, boots, an armband, a choker) at 0.2 % of its size:
 every piece closed, double walls clean except where a fold is tighter than
 the thickness.
+
+## 2026-12-04: factored and screened fills
+
+`mesh.Fill_Solver` (`fill_prepare`, `fill_solve`, `fill_destroy`): the
+system of `harmonic_fill` set up and factored once, then solved for any
+number of fields; with `screen` > 0 each free vertex is also pulled
+towards a target (a screened fill, the weight relative to the system's
+diagonal, so it has no units). Alternating solves with moved targets costs
+one factorisation. `harmonic_fill` is now prepare + solve, in the same
+order of operations: OzoneUV's golden run is unchanged (18 of 18 cases
+identical). The tests' `make_sphere` is shared within the package.

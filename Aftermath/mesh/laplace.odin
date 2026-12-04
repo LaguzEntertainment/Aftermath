@@ -8,6 +8,8 @@ package mesh
 //   harmonic_fill  values on free vertices from fixed ones: order 1
 //                  (harmonic, a membrane: ΔF = 0) or order 2 (biharmonic, a
 //                  thin plate: Δ²F = 0, smooth across the fixed border)
+//   Fill_Solver    the same, factored once and solved for many fields, with
+//                  an optional screen pulling each vertex towards a target
 //   fair           harmonic_fill on positions: smooth a patch in place
 //
 // Sign convention: K = -L is positive semidefinite, K_ii = Σ w_ij,
@@ -94,22 +96,48 @@ laplacian_build :: proc(m: Mesh, weights: Weights, allocator := context.allocato
 	for &x in l.mass do x = max(x, 1e-30)
 	return
 }
+// A factored fill: the system of harmonic_fill, set up once for a set of
+// free vertices, then solved for any number of fields and targets.
+// `screen` > 0 also pulls each free vertex towards a target value (a
+// screened fill: the result minimises the fill energy plus
+// screen * A_ii * (x_i - target_i)² per free vertex, with A_ii the system's
+// own diagonal, so `screen` has no units. About 1e-3 removes most noise
+// from vertex to vertex; weaker screens also pull the free vertices towards
+// the plain fill (a cap flattens, a surface with no fixed vertex shrinks);
+// 0 is the plain fill).
+Fill_Solver :: struct {
+	n, nfree: int,
+	index:    []i32, // per vertex: its row, or -1 if fixed
+	coupling: []Fill_Coupling, // the fixed vertices' share of each free row
+	screen:   []f64, // per free row: the weight pulling it to its target
+	matrix_:  solve.Sparse_Assembly,
+	ch:       solve.Cholesky,
+}
 
-// Fills the free entries of every field (one value per vertex) from the
-// fixed ones so that the field is harmonic (order 1), biharmonic (order 2) or
-// triharmonic (order 3) over the free vertices. Order k reaches k rings into
-// the fixed vertices: order 2 meets them with matching slope, order 3 also
-// with matching curvature. Every free vertex must reach a fixed one through
-// edges (else the system is singular and this returns false).
-harmonic_fill :: proc(l: Laplacian, free: []bool, fields: [][]f64, order := 2) -> bool {
+Fill_Coupling :: struct { row, vertex: i32, a: f64 }
+
+fill_destroy :: proc(s: ^Fill_Solver) {
+	delete(s.index)
+	delete(s.coupling)
+	delete(s.screen)
+	solve.sparse_assembly_destroy(&s.matrix_)
+	solve.cholesky_destroy(&s.ch)
+	s^ = {}
+}
+
+// Sets up and factors the fill of the free vertices (see harmonic_fill for
+// `order`). False if the system is singular (a free vertex that reaches no
+// fixed one, with no screen).
+fill_prepare :: proc(l: Laplacian, free: []bool, order := 2, screen: f64 = 0, allocator := context.allocator) -> (s: Fill_Solver, ok: bool) {
+	context.allocator = allocator
 	n := l.n
-	index := make([]i32, n, context.temp_allocator)
-	nfree := 0
+	s.n = n
+	s.index = make([]i32, n)
 	for v in 0 ..< n {
-		index[v] = -1
-		if free[v] { index[v] = i32(nfree); nfree += 1 }
+		s.index[v] = -1
+		if free[v] { s.index[v] = i32(s.nfree); s.nfree += 1 }
 	}
-	if nfree == 0 do return true
+	if s.nfree == 0 do return s, true
 	// K entries of a row as (column, value), the diagonal included.
 	Entry :: struct { j: i32, v: f64 }
 	row_k :: proc(l: Laplacian, i: int, out: ^[dynamic]Entry) {
@@ -118,8 +146,8 @@ harmonic_fill :: proc(l: Laplacian, free: []bool, fields: [][]f64, order := 2) -
 		for x in l.ptr[i] ..< l.ptr[i + 1] do append(out, Entry{l.nbr[x], -l.w[x]})
 	}
 	trip := make([dynamic]solve.Triplet, context.temp_allocator)
-	rhs := make([][]f64, len(fields), context.temp_allocator)
-	for &r in rhs do r = make([]f64, nfree, context.temp_allocator)
+	coupling := make([dynamic]Fill_Coupling)
+	if screen > 0 do s.screen = make([]f64, s.nfree)
 	rk := make([dynamic]Entry, context.temp_allocator)
 	// A sparse row as a map plus its columns in first-seen order (the map
 	// is only looked up, so the order of everything stays fixed).
@@ -127,7 +155,7 @@ harmonic_fill :: proc(l: Laplacian, free: []bool, fields: [][]f64, order := 2) -
 	cur := Row{make(map[i32]f64, 64, context.temp_allocator), make([dynamic]i32, context.temp_allocator)}
 	nxt := Row{make(map[i32]f64, 64, context.temp_allocator), make([dynamic]i32, context.temp_allocator)}
 	for i in 0 ..< n {
-		fi := index[i]
+		fi := s.index[i]
 		if fi < 0 do continue
 		// Row i of A = K (M⁻¹ K)^(order-1): start from row i of K, then
 		// multiply by M⁻¹ K once per extra order.
@@ -137,34 +165,64 @@ harmonic_fill :: proc(l: Laplacian, free: []bool, fields: [][]f64, order := 2) -
 		for _ in 1 ..< max(order, 1) {
 			clear(&nxt.acc); clear(&nxt.cols)
 			for k in cur.cols {
-				s := cur.acc[k] / l.mass[k]
+				sk := cur.acc[k] / l.mass[k]
 				row_k(l, int(k), &rk)
 				for e in rk {
 					if !(e.j in nxt.acc) do append(&nxt.cols, e.j)
-					nxt.acc[e.j] += s * e.v
+					nxt.acc[e.j] += sk * e.v
 				}
 			}
 			cur, nxt = nxt, cur
 		}
 		for j in cur.cols {
 			a := cur.acc[j]
-			if fj := index[j]; fj >= 0 {
+			if fj := s.index[j]; fj >= 0 {
+				if fj == fi && screen > 0 {
+					s.screen[fi] = screen * a
+					a += s.screen[fi]
+				}
 				if fj >= fi do append(&trip, solve.Triplet{fi, fj, a}) // upper triangle; symmetric
 			} else {
-				for f, d in fields do rhs[d][fi] -= a * f[j]
+				append(&coupling, Fill_Coupling{fi, j, a})
 			}
 		}
 	}
-	sa := solve.sparse_assemble(nfree, trip[:])
-	defer solve.sparse_assembly_destroy(&sa)
-	ch := solve.cholesky_analyze(sa.matrix_)
-	defer solve.cholesky_destroy(&ch)
-	if !solve.cholesky_factor(&ch, sa.matrix_) do return false
-	x := make([]f64, nfree, context.temp_allocator)
+	s.coupling = coupling[:]
+	s.matrix_ = solve.sparse_assemble(s.nfree, trip[:])
+	s.ch = solve.cholesky_analyze(s.matrix_.matrix_)
+	return s, solve.cholesky_factor(&s.ch, s.matrix_.matrix_)
+}
+
+// Fills the free entries of each field from its fixed entries (and, with a
+// screen, from `targets`: one per field, a value per vertex; nil: the
+// field's own values).
+fill_solve :: proc(s: ^Fill_Solver, fields: [][]f64, targets: [][]f64 = nil) {
+	if s.nfree == 0 do return
+	rhs := make([]f64, s.nfree, context.temp_allocator)
+	x := make([]f64, s.nfree, context.temp_allocator)
 	for f, d in fields {
-		solve.cholesky_solve(&ch, rhs[d], x)
-		for v in 0 ..< n do if index[v] >= 0 do f[v] = x[index[v]]
+		for &r in rhs do r = 0
+		for c in s.coupling do rhs[c.row] -= c.a * f[c.vertex]
+		if len(s.screen) > 0 {
+			t := targets != nil ? targets[d] : f
+			for v in 0 ..< s.n do if r := s.index[v]; r >= 0 do rhs[r] += s.screen[r] * t[v]
+		}
+		solve.cholesky_solve(&s.ch, rhs, x)
+		for v in 0 ..< s.n do if s.index[v] >= 0 do f[v] = x[s.index[v]]
 	}
+}
+
+// Fills the free entries of every field (one value per vertex) from the
+// fixed ones so that the field is harmonic (order 1), biharmonic (order 2) or
+// triharmonic (order 3) over the free vertices. Order k reaches k rings into
+// the fixed vertices: order 2 meets them with matching slope, order 3 also
+// with matching curvature. Every free vertex must reach a fixed one through
+// edges (else the system is singular and this returns false).
+harmonic_fill :: proc(l: Laplacian, free: []bool, fields: [][]f64, order := 2) -> bool {
+	s, ok := fill_prepare(l, free, order)
+	defer fill_destroy(&s)
+	if !ok do return false
+	fill_solve(&s, fields)
 	return true
 }
 
