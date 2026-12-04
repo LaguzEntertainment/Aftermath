@@ -1,12 +1,12 @@
 name: Feature request
-description: Something OzoneUV should do, or do differently.
+description: Something OzoneUV, TileIT or Aftermath should do, or do differently.
 labels: [enhancement]
 body:
   - type: textarea
     id: problem
     attributes:
       label: What you're trying to do
-      description: The task or workflow, and where OzoneUV gets in the way.
+      description: The task or workflow, and where the tool gets in the way.
     validations:
       required: true
   - type: textarea

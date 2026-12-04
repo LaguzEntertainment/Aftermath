@@ -53,8 +53,8 @@ Linux.
 **3. Build and check:**
 
 ```
-git clone https://github.com/sloppatech/OzoneUV.git
-cd OzoneUV
+git clone https://github.com/LaguzEntertainment/Aftermath.git
+cd Aftermath/Ozone
 ./build_deps.sh          # Aftermath's xatlas, ufbx, stb_image; vendor:stb
 ./build.sh release       # release/OzoneUV
 ./release/OzoneUV --selftest

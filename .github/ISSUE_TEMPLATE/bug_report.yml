@@ -1,5 +1,5 @@
 name: Bug report
-description: Something goes wrong, crashes, or gives bad UVs.
+description: Something goes wrong, crashes, or gives bad UVs or tiles.
 labels: [bug]
 body:
   - type: markdown
@@ -58,6 +58,9 @@ body:
         - GUI (OzoneUV)
         - Command line (OzoneUV-cli)
         - Library (ozoneuv.dll)
+        - TileIT (window)
+        - TileIT (command line)
+        - Aftermath (the library itself)
   - type: textarea
     id: log
     attributes:
