@@ -6,7 +6,6 @@ package remesh
 
 import "core:math"
 import "core:math/linalg"
-import "core:strings"
 import "aftermath:bitmap"
 import "aftermath:mesh"
 
@@ -85,5 +84,5 @@ debug_png :: proc(path: string, m: mesh.Mesh, poly: []i32, view: [3]f32, size :=
 			}
 		}
 	}
-	bitmap.img_write_png(strings.clone_to_cstring(path, context.temp_allocator), i32(W), i32(H), 4, &px[0], i32(W * 4))
+	bitmap.save_image_rgba(path, px, W, H)
 }
