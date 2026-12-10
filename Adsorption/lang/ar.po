@@ -1,0 +1,1073 @@
+# Adsorption: Arabic (complete draft; laid out right to left; a native speaker's review is welcome). docs/translating.md says how to change it.
+msgid ""
+msgstr ""
+"Project-Id-Version: Adsorption\n"
+"Language: ar\n"
+"X-Adsorption-Name: العربية\n"
+"X-Adsorption-Font: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: gui.odin:186 gui.odin:242 gui.odin:450
+msgid "Busy - wait until the current job is done"
+msgstr "مشغول - انتظر حتى تنتهي المهمة الحالية"
+
+#: gui.odin:213
+#, c-format
+msgid "Could not load %s"
+msgstr "تعذّر تحميل %s"
+
+#: gui.odin:236
+msgid "not loaded"
+msgstr "لم يُحمَّل"
+
+#: gui.odin:237
+#, c-format
+msgid "%s: %d map(s)%s%s"
+msgstr "%s: %d خريطة%s%s"
+
+#: gui.odin:244
+#, c-format
+msgid "Could not load %s (%s)"
+msgstr "تعذر تحميل %s (%s)"
+
+#: gui.odin:260 gui.odin:678
+msgid "inverted"
+msgstr "معكوس"
+
+#: gui.odin:306
+msgid "Open maps - one map brings its material set, or pick several"
+msgstr "فتح خرائط - خريطة واحدة تجلب مجموعة مادتها، أو اختر عدة خرائط"
+
+#: gui.odin:313
+msgid "Open the second map for"
+msgstr "فتح الخريطة الثانية لـ"
+
+#: gui.odin:313
+msgid "Open a map for"
+msgstr "فتح خريطة لـ"
+
+#: gui.odin:314 gui.odin:366 gui.odin:438
+msgid "Images"
+msgstr "صور"
+
+#: gui.odin:341 gui.odin:358
+msgid "Nothing to save: drop some maps first"
+msgstr "لا شيء للحفظ: اسحب بعض الخرائط أولاً"
+
+#: gui.odin:351
+#, c-format
+msgid "Saving %s..."
+msgstr "جارٍ حفظ %s..."
+
+#: gui.odin:359
+msgid "Save the packed texture"
+msgstr "حفظ النسيج المحزوم"
+
+#: gui.odin:366
+msgid "Pick any texture in the folder to pack"
+msgstr "اختر أي نسيج في المجلد المراد حزمه"
+
+#: gui.odin:371
+#, c-format
+msgid "Batch folder: %s"
+msgstr "مجلد الدفعة: %s"
+
+#: gui.odin:384
+#, c-format
+msgid "Packing the folder %s..."
+msgstr "جارٍ حزم المجلد %s..."
+
+#: gui.odin:426 gui.odin:505 gui.odin:521
+#, c-format
+msgid "Could not write %s"
+msgstr "تعذّرت كتابة %s"
+
+#: gui.odin:427
+#, c-format
+msgid "Saved %s  %dx%d %s %d-bit (%.1fs) - import it %s"
+msgstr "تم الحفظ %s  %dx%d %s %d بت (%.1fs) - استورده %s"
+
+#: gui.odin:428
+msgid "RGBA"
+msgstr "RGBA"
+
+#: gui.odin:428 gui.odin:860
+msgid "RGB"
+msgstr "RGB"
+
+#: gui.odin:429
+msgid "with sRGB off (linear)"
+msgstr "مع إيقاف sRGB (خطي)"
+
+#: gui.odin:429
+msgid "with sRGB on (colour in RGB)"
+msgstr "مع تشغيل sRGB (اللون في RGB)"
+
+#: gui.odin:432
+#, c-format
+msgid "Folder: %d packed, %d already there, %d without maps, %d failed (%.1fs)%s"
+msgstr "المجلد: حُزم %d، موجود مسبقاً %d، بلا خرائط %d، فشل %d (%.1fs)%s"
+
+#: gui.odin:438
+msgid "Split a packed texture into its channels"
+msgstr "تقسيم نسيج محزوم إلى قنواته"
+
+#: gui.odin:452
+#, c-format
+msgid "Could not split %s (%s)"
+msgstr "تعذّر تقسيم %s (%s)"
+
+#: gui.odin:456
+#, c-format
+msgid "Wrote %d greyscale file(s) next to %s (_R, _G, _B, _A)"
+msgstr "كُتب %d ملف رمادي بجانب %s (_R, _G, _B, _A)"
+
+#: gui.odin:487
+#, c-format
+msgid "%s looks like %s: its %d channels are loaded (and saved next to it as _R, _G...)"
+msgstr "يبدو أن %s هو %s: حُمّلت قنواته الـ %d (وحُفظت بجانبه باسم _R, _G...)"
+
+#: gui.odin:488
+#, c-format
+msgid "%s: its kind is not known from its name, so its %d channels are loaded as they are (Custom; saved next to it as _R, _G...)"
+msgstr "%s: لا يُعرف نوعه من اسمه، لذا حُمّلت قنواته الـ %d كما هي (مخصص؛ حُفظت بجانبه باسم _R, _G...)"
+
+#: gui.odin:493
+msgid "There is no settings folder to keep presets in"
+msgstr "لا يوجد مجلد إعدادات لحفظ الإعدادات المسبقة"
+
+#: gui.odin:496
+msgid "mine"
+msgstr "خاصتي"
+
+#: gui.odin:498
+msgid "Save preset - the file name is its name"
+msgstr "حفظ الإعداد المسبق - اسم الملف هو اسمه"
+
+#: gui.odin:510
+#, c-format
+msgid "Saved the preset %s (%s)"
+msgstr "حُفظ الإعداد المسبق %s (%s)"
+
+#: gui.odin:514
+msgid "Adsorption preset"
+msgstr "إعداد مسبق لـ Adsorption"
+
+#: gui.odin:514
+msgid "Import a preset"
+msgstr "استيراد إعداد مسبق"
+
+#: gui.odin:518
+#, c-format
+msgid "%s is not a preset"
+msgstr "%s ليس إعداداً مسبقاً"
+
+#: gui.odin:525
+#, c-format
+msgid "Imported the preset %s"
+msgstr "استُورد الإعداد المسبق %s"
+
+#: gui.odin:534
+#, c-format
+msgid "Click Delete again to delete the preset %s"
+msgstr "انقر حذف مرة أخرى لحذف الإعداد المسبق %s"
+
+#: gui.odin:539
+#, c-format
+msgid "Could not delete %s"
+msgstr "تعذّر حذف %s"
+
+#: gui.odin:542
+#, c-format
+msgid "Deleted the preset %s"
+msgstr "حُذف الإعداد المسبق %s"
+
+#: gui.odin:654
+msgid "Take the map's red channel (for a greyscale map: its grey)."
+msgstr "خذ القناة الحمراء للخريطة (للخريطة الرمادية: رماديها)."
+
+#: gui.odin:655
+msgid "Take the map's green channel (for a greyscale map: its grey)."
+msgstr "خذ القناة الخضراء للخريطة (للخريطة الرمادية: رماديها)."
+
+#: gui.odin:656
+msgid "Take the map's blue channel (for a greyscale map: its grey)."
+msgstr "خذ القناة الزرقاء للخريطة (للخريطة الرمادية: رماديها)."
+
+#: gui.odin:657
+msgid "Take the map's alpha channel (white where it has none)."
+msgstr "خذ قناة ألفا للخريطة (أبيض حيث لا توجد)."
+
+#: gui.odin:658
+msgid "Take the map's luminance: a colour map as grey (Rec. 709 weights on the stored values)."
+msgstr "خذ سطوع الخريطة: خريطة ملوّنة كرمادي (أوزان Rec. 709 على القيم المخزّنة)."
+
+#: gui.odin:661
+msgid "One channel of the packed texture, as it will be saved. Drop a map onto it (Shift: as its second map), double-click to open one, right-click to empty it."
+msgstr "قناة واحدة من النسيج المحزوم كما ستُحفظ. اسحب خريطة إليها (Shift: كخريطة ثانية)، انقر نقراً مزدوجاً لفتح واحدة، وانقر بالزر الأيمن لإفراغها."
+
+#: gui.odin:677
+msgid "Not written (Alpha is off)"
+msgstr "لا تُكتب (ألفا متوقفة)"
+
+#: gui.odin:701 gui.odin:746 gui.odin:747 gui.odin:976
+msgid "From"
+msgstr "المصدر"
+
+#: gui.odin:703 gui.odin:754 gui.odin:979
+msgid "Invert"
+msgstr "عكس"
+
+#: gui.odin:703 gui.odin:756 gui.odin:974 gui.odin:1013
+msgid "Clear"
+msgstr "مسح"
+
+#: gui.odin:715
+msgid "Alpha is off: this channel is not written."
+msgstr "ألفا متوقفة: هذه القناة لا تُكتب."
+
+#: gui.odin:725
+msgid "Empty:"
+msgstr "فارغة:"
+
+#: gui.odin:726
+msgid "Drop a map here, or double-click to open one"
+msgstr "اسحب خريطة إلى هنا، أو انقر نقراً مزدوجاً لفتح واحدة"
+
+#: gui.odin:742
+#, c-format
+msgid "%s emptied"
+msgstr "أُفرغت %s"
+
+#: gui.odin:747 gui.odin:976
+msgid "Which value of the map this channel takes."
+msgstr "أي قيمة من الخريطة تأخذها هذه القناة."
+
+#: gui.odin:754 gui.odin:981
+msgid "Write 1 - value (roughness <-> smoothness, a DirectX <-> OpenGL normal's green)."
+msgstr "اكتب 1 - القيمة (الخشونة <-> النعومة، أخضر خريطة normal بين DirectX و OpenGL)."
+
+#: gui.odin:756 gui.odin:974
+msgid "Remove the map: the channel writes its empty value."
+msgstr "أزل الخريطة: تكتب القناة قيمتها الفارغة."
+
+#: gui.odin:765
+msgid "PACKED TEXTURE"
+msgstr "النسيج المحزوم"
+
+#: gui.odin:774
+msgid "The packed texture: RGB together, or one channel as grey (View > Result). Alpha is not shown in RGB."
+msgstr "النسيج المحزوم: RGB معاً، أو قناة واحدة كرمادي (عرض > النتيجة). ألفا لا تظهر في RGB."
+
+#: gui.odin:830
+msgid "Largest"
+msgstr "الأكبر"
+
+#: gui.odin:830
+msgid "Smallest"
+msgstr "الأصغر"
+
+#: gui.odin:832
+msgid "The size of the largest map; smaller maps are enlarged."
+msgstr "حجم أكبر خريطة؛ الخرائط الأصغر تُكبَّر."
+
+#: gui.odin:833
+msgid "The size of the smallest map; larger maps are reduced."
+msgstr "حجم أصغر خريطة؛ الخرائط الأكبر تُصغَّر."
+
+#: gui.odin:835
+msgid "8-bit"
+msgstr "8 بت"
+
+#: gui.odin:835
+msgid "16-bit"
+msgstr "16 بت"
+
+#: gui.odin:837
+msgid "8 bits per channel: what game engines usually import."
+msgstr "8 بت لكل قناة: ما تستورده محركات الألعاب عادة."
+
+#: gui.odin:838
+msgid "16 bits per channel: for height and other maps that need the precision. Larger files."
+msgstr "16 بت لكل قناة: للارتفاع وغيره من الخرائط التي تحتاج إلى الدقة. ملفات أكبر."
+
+#: gui.odin:840
+msgid "Linear"
+msgstr "خطي"
+
+#: gui.odin:840
+msgid "sRGB"
+msgstr "sRGB"
+
+#: gui.odin:842
+msgid "Import the packed file with sRGB off: every channel is data (ORM, masks, normals). Shown as a reminder; the pixels are written as they are."
+msgstr "استورد الملف المحزوم مع إيقاف sRGB: كل قناة بيانات (ORM، أقنعة، normals). تذكير فقط؛ البكسلات تُكتب كما هي."
+
+#: gui.odin:843
+msgid "Import with sRGB on: RGB is colour, A stays linear data in every GPU format. Shown as a reminder; the pixels are written as they are."
+msgstr "استورد مع تشغيل sRGB: RGB لون، و A تبقى بيانات خطية في كل صيغ GPU. تذكير فقط؛ البكسلات تُكتب كما هي."
+
+#: gui.odin:845
+msgid "None"
+msgstr "لا شيء"
+
+#: gui.odin:845
+msgid "Multiply"
+msgstr "ضرب"
+
+#: gui.odin:845
+msgid "Min"
+msgstr "أدنى"
+
+#: gui.odin:845
+msgid "Max"
+msgstr "أعلى"
+
+#: gui.odin:845
+msgid "Add"
+msgstr "جمع"
+
+#: gui.odin:845
+msgid "Average"
+msgstr "متوسط"
+
+#: gui.odin:845
+msgid "Bits"
+msgstr "بتات"
+
+#: gui.odin:847
+msgid "Only the first map."
+msgstr "الخريطة الأولى فقط."
+
+#: gui.odin:848
+msgid "First map times the second (AO times cavity)."
+msgstr "الخريطة الأولى مضروبة في الثانية (AO في التجاويف)."
+
+#: gui.odin:849
+msgid "The darker of the two."
+msgstr "الأغمق بين الاثنتين."
+
+#: gui.odin:850
+msgid "The brighter of the two."
+msgstr "الأفتح بين الاثنتين."
+
+#: gui.odin:851
+msgid "Their sum, up to white."
+msgstr "مجموعهما، حتى الأبيض."
+
+#: gui.odin:852
+msgid "Their average."
+msgstr "متوسطهما."
+
+#: gui.odin:853
+msgid "Two maps in one channel: the first in the high bits, the second in the low bits (4 + 4 bits at 8-bit, 8 + 8 at 16-bit). Your shader splits them again."
+msgstr "خريطتان في قناة واحدة: الأولى في البتات العليا والثانية في الدنيا (4 + 4 بت عند 8 بت، و 8 + 8 عند 16 بت). يفصلهما الـ shader من جديد."
+
+#: gui.odin:855
+msgid "Channels"
+msgstr "القنوات"
+
+#: gui.odin:855 gui.odin:1077
+msgid "Result"
+msgstr "النتيجة"
+
+#: gui.odin:857
+msgid "The four channels, each as grey (Tab switches)."
+msgstr "القنوات الأربع، كل منها رمادية (Tab للتبديل)."
+
+#: gui.odin:858
+msgid "The packed texture (Tab switches)."
+msgstr "النسيج المحزوم (Tab للتبديل)."
+
+#: gui.odin:862
+msgid "The packed texture's colour (R, G and B together)."
+msgstr "لون النسيج المحزوم (R و G و B معاً)."
+
+#: gui.odin:863
+msgid "Only R, as grey."
+msgstr "R فقط، كرمادي."
+
+#: gui.odin:864
+msgid "Only G, as grey."
+msgstr "G فقط، كرمادي."
+
+#: gui.odin:865
+msgid "Only B, as grey."
+msgstr "B فقط، كرمادي."
+
+#: gui.odin:866
+msgid "Only A, as grey."
+msgstr "A فقط، كرمادي."
+
+#: gui.odin:869
+msgid "The channel layout. Your own: change anything and Save preset. Page Up / Page Down step through them."
+msgstr "توزيع القنوات. الخاصة بك: غيّر ما تشاء ثم «حفظ الإعداد المسبق». Page Up / Page Down للتنقل بينها."
+
+#: gui.odin:870
+msgid "The map this channel wants. A dropped material set fills each channel with the map named so (Bricks_Roughness.png...)."
+msgstr "الخريطة التي تريدها هذه القناة. مجموعة مادة مسحوبة تملأ كل قناة بالخريطة المسماة كذلك (Bricks_Roughness.png...)."
+
+#: gui.odin:871
+msgid "The map combined with the first one."
+msgstr "الخريطة التي تُدمج مع الأولى."
+
+#: gui.odin:934
+msgid "PRESET"
+msgstr "إعداد مسبق"
+
+#: gui.odin:935 gui.odin:1138
+msgid "Preset"
+msgstr "الإعداد المسبق"
+
+#: gui.odin:941 gui.odin:1127
+msgid "Save preset..."
+msgstr "حفظ إعداد مسبق..."
+
+#: gui.odin:941
+msgid "Save the layout and output settings as a preset of your own (a small file in the presets folder)."
+msgstr "احفظ التوزيع وإعدادات الإخراج كإعداد مسبق خاص بك (ملف صغير في مجلد الإعدادات المسبقة)."
+
+#: gui.odin:942
+msgid "Revert"
+msgstr "استرجاع"
+
+#: gui.odin:942
+msgid "Undo your changes to this preset."
+msgstr "تراجع عن تغييراتك على هذا الإعداد المسبق."
+
+#: gui.odin:943
+msgid "built-in presets stay"
+msgstr "الإعدادات المدمجة تبقى"
+
+#: gui.odin:945
+msgid "Really delete?"
+msgstr "حذف فعلاً؟"
+
+#: gui.odin:945
+msgid "Delete"
+msgstr "حذف"
+
+#: gui.odin:945
+msgid "Delete this preset of yours (click twice)."
+msgstr "احذف هذا الإعداد المسبق الخاص بك (انقر مرتين)."
+
+#: gui.odin:948
+msgid "FILE"
+msgstr "ملف"
+
+#: gui.odin:949
+msgid "Maps"
+msgstr "الخرائط"
+
+#: gui.odin:949
+msgid "Open the maps to pack."
+msgstr "افتح الخرائط المراد حزمها."
+
+#: gui.odin:950 gui.odin:972 gui.odin:1012 gui.odin:1110
+msgid "Open..."
+msgstr "فتح..."
+
+#: gui.odin:950
+msgid "Open maps (Ctrl+O): one map brings the rest of its material set by name, or pick several. Dropping files into the window works too."
+msgstr "فتح خرائط (Ctrl+O): خريطة واحدة تجلب بقية مجموعتها بالاسم، أو اختر عدة خرائط. سحب الملفات إلى النافذة يعمل أيضاً."
+
+#: gui.odin:951 gui.odin:1113
+msgid "Clear all"
+msgstr "إفراغ الكل"
+
+#: gui.odin:951
+msgid "Empty every channel and forget the loaded maps."
+msgstr "أفرغ كل القنوات وانسَ الخرائط المحمّلة."
+
+#: gui.odin:952
+msgid "Packed"
+msgstr "المحزوم"
+
+#: gui.odin:952
+msgid "Save the packed texture."
+msgstr "احفظ النسيج المحزوم."
+
+#: gui.odin:953
+msgid "no maps yet"
+msgstr "لا خرائط بعد"
+
+#: gui.odin:954 gui.odin:1111
+msgid "Save"
+msgstr "حفظ"
+
+#: gui.odin:954
+msgid "Save next to the maps as <material><suffix>.png (Ctrl+S)."
+msgstr "احفظ بجانب الخرائط باسم <المادة><اللاحقة>.png (Ctrl+S)."
+
+#: gui.odin:955 gui.odin:1112
+msgid "Save as..."
+msgstr "حفظ باسم..."
+
+#: gui.odin:955 gui.odin:1112
+msgid "Choose where to save the packed texture."
+msgstr "اختر مكان حفظ النسيج المحزوم."
+
+#: gui.odin:957
+msgid "Saves as"
+msgstr "يُحفظ باسم"
+
+#: gui.odin:964
+msgid "CHANNEL"
+msgstr "القناة"
+
+#: gui.odin:965
+msgid "Map"
+msgstr "الخريطة"
+
+#: gui.odin:971 gui.odin:1137 ui/themefile.odin:74
+msgid "File"
+msgstr "ملف"
+
+#: gui.odin:971
+msgid "The map in this channel."
+msgstr "الخريطة في هذه القناة."
+
+#: gui.odin:972
+msgid "Open a map for this channel (or drop one onto its tile)."
+msgstr "افتح خريطة لهذه القناة (أو اسحب واحدة إلى مربعها)."
+
+#: gui.odin:973 gui.odin:990 gui.odin:994 gui.odin:1000
+msgid "no map in this channel"
+msgstr "لا خريطة في هذه القناة"
+
+#: gui.odin:979
+msgid "Write 1 - value."
+msgstr "اكتب 1 - القيمة."
+
+#: gui.odin:981 gui.odin:1019
+msgid "1 - value"
+msgstr "1 - القيمة"
+
+#: gui.odin:983
+msgid "The value this channel writes where it has no map, and under the map's transparent parts (0 black, 1 white)."
+msgstr "القيمة التي تكتبها هذه القناة حيث لا خريطة لها، وتحت الأجزاء الشفافة من الخريطة (0 أسود، 1 أبيض)."
+
+#: gui.odin:984
+msgid "Empty value"
+msgstr "القيمة الفارغة"
+
+#: gui.odin:986
+#, c-format
+msgid "How strongly the map's transparent parts take the empty value (0%: not at all, 100%: fully)."
+msgstr "مدى أخذ الأجزاء الشفافة من الخريطة للقيمة الفارغة (0%: إطلاقاً، 100%: كلياً)."
+
+#: gui.odin:988
+msgid "the map has no transparent parts"
+msgstr "ليس في الخريطة أجزاء شفافة"
+
+#: gui.odin:989
+msgid "the channel takes the alpha itself"
+msgstr "القناة تأخذ ألفا بنفسها"
+
+#: gui.odin:991
+msgid "Fill"
+msgstr "ملء"
+
+#: gui.odin:993
+#, c-format
+msgid "Mix the whole map towards the empty value (0%: the map as it is, 100%: only the empty value)."
+msgstr "يمزج الخريطة كلها نحو القيمة الفارغة (0%: الخريطة كما هي، 100%: القيمة الفارغة فقط)."
+
+#: gui.odin:995
+msgid "Mix"
+msgstr "مزج"
+
+#: gui.odin:998
+msgid "Combine the map with a second one, or put two maps into this one channel (Bits)."
+msgstr "ادمج الخريطة مع ثانية، أو ضع خريطتين في هذه القناة الواحدة (بتات)."
+
+#: gui.odin:999
+msgid "Combine"
+msgstr "دمج"
+
+#: gui.odin:1005
+msgid "Second map"
+msgstr "الخريطة الثانية"
+
+#: gui.odin:1011
+msgid "Second file"
+msgstr "الملف الثاني"
+
+#: gui.odin:1012
+msgid "Open the second map (or Shift + drop one onto the tile)."
+msgstr "افتح الخريطة الثانية (أو Shift + اسحب واحدة إلى المربع)."
+
+#: gui.odin:1013
+msgid "Remove the second map."
+msgstr "أزل الخريطة الثانية."
+
+#: gui.odin:1015
+msgid "Second from"
+msgstr "المصدر الثاني"
+
+#: gui.odin:1015
+msgid "Which value of the second map is taken."
+msgstr "أي قيمة تؤخذ من الخريطة الثانية."
+
+#: gui.odin:1019
+msgid "Invert the second map before combining."
+msgstr "اعكس الخريطة الثانية قبل الدمج."
+
+#: gui.odin:1023
+msgid "OUTPUT"
+msgstr "المخرج"
+
+#: gui.odin:1024
+msgid "Added to the material's name: Bricks + _ORM = Bricks_ORM.png."
+msgstr "يُضاف إلى اسم المادة: Bricks + _ORM = Bricks_ORM.png."
+
+#: gui.odin:1025
+msgid "Suffix"
+msgstr "اللاحقة"
+
+#: gui.odin:1030
+msgid "The packed texture's size. Maps of other sizes are resized (smoothly when reduced)."
+msgstr "حجم النسيج المحزوم. الخرائط ذات الأحجام الأخرى يُغيَّر حجمها (بنعومة عند التصغير)."
+
+#: gui.odin:1031
+msgid "Size"
+msgstr "الحجم"
+
+#: gui.odin:1037
+msgid "The packed texture's long side in pixels, for odd and custom sizes; the other side keeps the maps' aspect. Drag or type a size, or pick Largest or Smallest again."
+msgstr "الضلع الطويل للنسيج المحزوم بالبكسل، للأحجام الغريبة والمخصصة؛ والضلع الآخر يحافظ على نسبة الخرائط. اسحب أو اكتب حجماً، أو اختر الأكبر أو الأصغر من جديد."
+
+#: gui.odin:1047
+msgid "Long side"
+msgstr "الضلع الطويل"
+
+#: gui.odin:1050
+msgid "Depth"
+msgstr "العمق"
+
+#: gui.odin:1050
+msgid "Bits per channel of the saved file."
+msgstr "البتات لكل قناة في الملف المحفوظ."
+
+#: gui.odin:1054
+msgid "Alpha"
+msgstr "ألفا"
+
+#: gui.odin:1054 gui.odin:1055
+msgid "Write an alpha channel (RGBA), or only RGB."
+msgstr "اكتب قناة ألفا (RGBA)، أو RGB فقط."
+
+#: gui.odin:1055
+msgid "Write alpha"
+msgstr "كتابة ألفا"
+
+#: gui.odin:1056
+msgid "Import as"
+msgstr "الاستيراد كـ"
+
+#: gui.odin:1056
+msgid "How the packed file should be imported in your engine."
+msgstr "كيف ينبغي استيراد الملف المحزوم في محركك."
+
+#: gui.odin:1061
+msgid "BATCH"
+msgstr "دفعة"
+
+#: gui.odin:1062
+msgid "Folder"
+msgstr "المجلد"
+
+#: gui.odin:1062
+msgid "Pack every material in a folder with this preset; each is saved next to its maps."
+msgstr "احزم كل مادة في مجلد بهذا الإعداد المسبق؛ كل منها يُحفظ بجانب خرائطها."
+
+#: gui.odin:1063
+msgid "Choose..."
+msgstr "اختيار..."
+
+#: gui.odin:1063
+msgid "Choose the folder (pick any texture in it), or drop the folder into the window."
+msgstr "اختر المجلد (أي نسيج فيه)، أو اسحب المجلد إلى النافذة."
+
+#: gui.odin:1064
+msgid "no folder chosen"
+msgstr "لم يُختر مجلد"
+
+#: gui.odin:1065 gui.odin:1116
+msgid "Pack folder"
+msgstr "حزم المجلد"
+
+#: gui.odin:1065
+msgid "Pack every material in the folder with this preset."
+msgstr "احزم كل مادة في المجلد بهذا الإعداد المسبق."
+
+#: gui.odin:1069
+msgid "Subfolders"
+msgstr "المجلدات الفرعية"
+
+#: gui.odin:1069
+msgid "Also pack the materials in subfolders."
+msgstr "احزم المواد في المجلدات الفرعية أيضاً."
+
+#: gui.odin:1070
+msgid "Overwrite"
+msgstr "الكتابة فوقها"
+
+#: gui.odin:1070
+msgid "Replace packed files that are there already (else they are skipped)."
+msgstr "استبدل الملفات المحزومة الموجودة (وإلا تُتخطى)."
+
+#: gui.odin:1072
+msgid "VIEW"
+msgstr "عرض"
+
+#: gui.odin:1073
+msgid "Show"
+msgstr "طريقة العرض"
+
+#: gui.odin:1073
+msgid "The four channels, or the packed texture."
+msgstr "القنوات الأربع، أو النسيج المحزوم."
+
+#: gui.odin:1076
+msgid "Show is Channels"
+msgstr "العرض على القنوات"
+
+#: gui.odin:1077
+msgid "What the result view shows."
+msgstr "ما يعرضه عرض النتيجة."
+
+#: gui.odin:1081
+msgid "TOOLS"
+msgstr "أدوات"
+
+#: gui.odin:1082
+msgid "Unpack"
+msgstr "فك الحزم"
+
+#: gui.odin:1082
+msgid "The other way round."
+msgstr "في الاتجاه المعاكس."
+
+#: gui.odin:1083 gui.odin:1117
+msgid "Split channels..."
+msgstr "تقسيم القنوات..."
+
+#: gui.odin:1083
+msgid "Write each channel of a packed texture as a greyscale PNG next to it (_R, _G, _B, _A) and load them. When the name tells the kind (Bricks_ORM: ORM), that preset is chosen, so another preset repacks the maps at once."
+msgstr "اكتب كل قناة من نسيج محزوم كملف PNG رمادي بجانبه (_R, _G, _B, _A) وحمّلها. إن دلّ الاسم على النوع (Bricks_ORM: ORM) اختير ذلك الإعداد المسبق، فيعيد إعداد مسبق آخر حزم الخرائط فوراً."
+
+#: gui.odin:1085
+msgid "Import with sRGB on: RGB is colour; A stays linear data."
+msgstr "استورد مع تشغيل sRGB: RGB لون؛ و A تبقى بيانات خطية."
+
+#: gui.odin:1086
+msgid "Import with sRGB off (linear): the channels are data."
+msgstr "استورد مع إيقاف sRGB (خطي): القنوات بيانات."
+
+#: gui.odin:1110
+msgid "Open maps: one brings the rest of its material set by name."
+msgstr "فتح خرائط: خريطة واحدة تجلب بقية مجموعتها بالاسم."
+
+#: gui.odin:1111
+msgid "Save next to the maps as <material><suffix>.png."
+msgstr "احفظ بجانب الخرائط باسم <المادة><اللاحقة>.png."
+
+#: gui.odin:1113
+msgid "Empty every channel."
+msgstr "أفرغ كل القنوات."
+
+#: gui.odin:1115
+msgid "Batch folder..."
+msgstr "مجلد الدفعة..."
+
+#: gui.odin:1115
+msgid "Choose a folder to pack every material in."
+msgstr "اختر مجلداً لحزم كل مادة فيه."
+
+#: gui.odin:1116
+msgid "Pack every material in the batch folder."
+msgstr "احزم كل مادة في مجلد الدفعة."
+
+#: gui.odin:1117
+msgid "Write each channel of a packed texture as a greyscale PNG and load them."
+msgstr "اكتب كل قناة من نسيج محزوم كملف PNG رمادي وحمّلها."
+
+#: gui.odin:1119
+msgid "Quit"
+msgstr "خروج"
+
+#: gui.odin:1127
+msgid "Save the current layout as a preset of your own."
+msgstr "احفظ التوزيع الحالي كإعداد مسبق خاص بك."
+
+#: gui.odin:1128
+msgid "Import preset..."
+msgstr "استيراد إعداد مسبق..."
+
+#: gui.odin:1128
+msgid "Add a preset file someone shared with you."
+msgstr "أضف ملف إعداد مسبق شاركه أحدهم معك."
+
+#: gui.odin:1129
+msgid "Open presets folder"
+msgstr "فتح مجلد الإعدادات المسبقة"
+
+#: gui.odin:1129
+msgid "Where your presets are kept, one .ini file each."
+msgstr "حيث تُحفظ إعداداتك المسبقة، ملف .ini لكل منها."
+
+#: gui.odin:1139
+msgid "Theme"
+msgstr "السمة"
+
+#: gui.odin:1140
+msgid "Language"
+msgstr "اللغة"
+
+#: gui.odin:1141
+msgid "Layout"
+msgstr "التخطيط"
+
+#: gui.odin:1207
+#, c-format
+msgid "Batch folder: %s - press Pack folder"
+msgstr "مجلد الدفعة: %s - اضغط حزم المجلد"
+
+#: gui.odin:1248
+msgid "Drop the maps of a material into the window, or one map onto a channel"
+msgstr "اسحب خرائط مادة إلى النافذة، أو خريطة واحدة إلى قناة"
+
+#: gui.odin:1249 ui/menubar.odin:153 ui/menubar.odin:154 ui/menubar.odin:156
+#, c-format
+msgid "Theme: %s"
+msgstr "السمة: %s"
+
+#: gui.odin:1362
+msgid "Saving..."
+msgstr "جارٍ الحفظ..."
+
+#: gui.odin:1366
+msgid "Packing the folder..."
+msgstr "جارٍ حزم المجلد..."
+
+#: pack.odin:56 presets.odin:280
+msgid "Custom"
+msgstr "مخصص"
+
+#: pack.odin:57
+msgid "Albedo"
+msgstr "ألبيدو"
+
+#: pack.odin:58
+msgid "Normal"
+msgstr "العمودي"
+
+#: pack.odin:59
+msgid "Ambient occlusion"
+msgstr "الحجب المحيطي"
+
+#: pack.odin:60
+msgid "Roughness"
+msgstr "الخشونة"
+
+#: pack.odin:61
+msgid "Smoothness"
+msgstr "النعومة"
+
+#: pack.odin:62
+msgid "Metallic"
+msgstr "المعدنية"
+
+#: pack.odin:63
+msgid "Height"
+msgstr "الارتفاع"
+
+#: pack.odin:64
+msgid "Opacity"
+msgstr "العتامة"
+
+#: pack.odin:65
+msgid "Specular"
+msgstr "الانعكاس"
+
+#: pack.odin:66
+msgid "Emissive"
+msgstr "الإشعاع"
+
+#: pack.odin:67
+msgid "Cavity"
+msgstr "التجاويف"
+
+#: pack.odin:68
+msgid "Curvature"
+msgstr "الانحناء"
+
+#: pack.odin:69
+msgid "Thickness"
+msgstr "السماكة"
+
+#: pack.odin:70
+msgid "Mask"
+msgstr "قناع"
+
+#: presets.odin:277
+msgid "ORM (glTF, Unreal)"
+msgstr "ORM (glTF, Unreal)"
+
+#: presets.odin:277
+msgid "RMA"
+msgstr "RMA"
+
+#: presets.odin:277
+msgid "Unity HDRP mask map"
+msgstr "خريطة قناع Unity HDRP"
+
+#: presets.odin:277
+msgid "Unity metallic + smoothness"
+msgstr "Unity معدني + نعومة"
+
+#: presets.odin:278
+msgid "Colour + roughness (A)"
+msgstr "لون + خشونة (A)"
+
+#: presets.odin:278
+msgid "Colour + opacity (A)"
+msgstr "لون + عتامة (A)"
+
+#: presets.odin:278
+msgid "Colour + height (A)"
+msgstr "لون + ارتفاع (A)"
+
+#: presets.odin:279
+msgid "NOH: normal XY, AO, height"
+msgstr "NOH: normal XY، AO، ارتفاع"
+
+#: presets.odin:279
+msgid "Normal XY + roughness + AO"
+msgstr "Normal XY + خشونة + AO"
+
+#: presets.odin:279
+msgid "Specular + gloss (A)"
+msgstr "انعكاس + لمعان (A)"
+
+#: presets.odin:280
+msgid "Gothic: FX (specular)"
+msgstr "Gothic: FX (الانعكاس)"
+
+#: presets.odin:280
+msgid "Gothic: ORM (DX12)"
+msgstr "Gothic: ORM (DX12)"
+
+#: presets.odin:280
+msgid "Gothic: OR (DX12)"
+msgstr "Gothic: OR (DX12)"
+
+#: ui/layout.odin:14
+msgid "Mirror layout: automatic (by language)"
+msgstr "التخطيط المعكوس: تلقائي (حسب اللغة)"
+
+#: ui/layout.odin:14
+msgid "Left to right"
+msgstr "من اليسار إلى اليمين"
+
+#: ui/layout.odin:14
+msgid "Right to left (mirrored)"
+msgstr "من اليمين إلى اليسار (معكوس)"
+
+#: ui/layout.odin:16
+msgid "Lay the window out from the right for a right-to-left language (Arabic, Hebrew), from the left otherwise."
+msgstr "ابدأ تخطيط النافذة من اليمين للغة تكتب من اليمين إلى اليسار (العربية، العبرية)، ومن اليسار في غير ذلك."
+
+#: ui/layout.odin:17
+msgid "Always lay the window out from the left."
+msgstr "ابدأ تخطيط النافذة دائما من اليسار."
+
+#: ui/layout.odin:18
+msgid "Always lay the window out from the right, mirrored."
+msgstr "ابدأ تخطيط النافذة دائما من اليمين، معكوسا."
+
+#: ui/menubar.odin:71 ui/themefile.odin:74
+msgid "Dark"
+msgstr "داكن"
+
+#: ui/menubar.odin:71
+msgid "The built-in dark theme."
+msgstr "السمة الداكنة المدمجة."
+
+#: ui/menubar.odin:72 ui/themefile.odin:74
+msgid "Light"
+msgstr "فاتح"
+
+#: ui/menubar.odin:72
+msgid "The built-in light theme."
+msgstr "السمة الفاتحة المدمجة."
+
+#: ui/menubar.odin:75
+msgid "A theme file: colours and sizes over the dark or light theme."
+msgstr "ملف سمة: ألوان وأحجام فوق السمة الداكنة أو الفاتحة."
+
+#: ui/menubar.odin:76
+msgid "File (theme.ini)"
+msgstr "ملف (theme.ini)"
+
+#: ui/menubar.odin:85
+msgid "Load theme file..."
+msgstr "تحميل ملف سمة..."
+
+#: ui/menubar.odin:85
+msgid "Use a theme file from anywhere (.ini)."
+msgstr "استخدم ملف سمة من أي مكان (.ini)."
+
+#: ui/menubar.odin:86
+msgid "Open themes folder"
+msgstr "فتح مجلد السمات"
+
+#: ui/menubar.odin:86
+msgid "Opens the folder for your theme files, with an example to copy. Each .ini there shows in this menu."
+msgstr "يفتح مجلد ملفات السمات الخاصة بك، مع مثال للنسخ. كل ملف .ini هناك يظهر في هذه القائمة."
+
+#: ui/menubar.odin:93
+msgid "English"
+msgstr "English"
+
+#: ui/menubar.odin:95
+msgid "Add a language..."
+msgstr "إضافة لغة..."
+
+#: ui/menubar.odin:95
+msgid "Makes a new language file from the template and opens its folder."
+msgstr "ينشئ ملف لغة جديدا من القالب ويفتح مجلده."
+
+#: ui/menubar.odin:132
+#, c-format
+msgid "Themes folder: %s. Each .ini there shows in the Theme menu; my_theme.ini is the Dark theme with every key, to copy and change."
+msgstr "مجلد السمات: %s. كل ملف .ini هناك يظهر في قائمة السمة؛ my_theme.ini هي السمة الداكنة بكل المفاتيح، للنسخ والتعديل."
+
+#: ui/menubar.odin:133
+msgid "Couldn't make the themes folder in the settings folder."
+msgstr "تعذر إنشاء مجلد السمات في مجلد الإعدادات."
+
+#: ui/menubar.odin:138
+#, c-format
+msgid "A new language: %s is opened. Rename it to <code>.po (pt_BR.po...), fill in its name and translations; it then shows in this menu. docs/translating.md has the details."
+msgstr "لغة جديدة: %s مفتوح. أعد تسميته إلى <code>.po (pt_BR.po...)، واملأ اسمها وترجماتها؛ عندها تظهر في هذه القائمة. التفاصيل في docs/translating.md."
+
+#: ui/menubar.odin:139
+msgid "Couldn't make a language file in the settings folder."
+msgstr "تعذر إنشاء ملف لغة في مجلد الإعدادات."
+
+#: ui/menubar.odin:172 ui/menubar.odin:173
+#, c-format
+msgid "Language: %s"
+msgstr "اللغة: %s"
+
+#: ui/panel.odin:243 ui/panel.odin:256
+msgid "Click the number to type one."
+msgstr "انقر على الرقم لكتابة رقم."
+
+#: ui/panel.odin:413
+msgid "Off"
+msgstr "إيقاف"

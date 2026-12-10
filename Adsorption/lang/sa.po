@@ -1,0 +1,1073 @@
+# Adsorption: Sanskrit (complete; technical words kept in English where no Sanskrit term fits). docs/translating.md says how to change it.
+msgid ""
+msgstr ""
+"Project-Id-Version: Adsorption\n"
+"Language: sa\n"
+"X-Adsorption-Name: संस्कृतम्\n"
+"X-Adsorption-Font: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: gui.odin:186 gui.odin:242 gui.odin:450
+msgid "Busy - wait until the current job is done"
+msgstr "व्यापृतम् - वर्तमानकार्यस्य समाप्तिं प्रतीक्षस्व"
+
+#: gui.odin:213
+#, c-format
+msgid "Could not load %s"
+msgstr "%s भारयितुं न शक्यते"
+
+#: gui.odin:236
+msgid "not loaded"
+msgstr "न भारितम्"
+
+#: gui.odin:237
+#, c-format
+msgid "%s: %d map(s)%s%s"
+msgstr "%s: %d चित्रपटाः%s%s"
+
+#: gui.odin:244
+#, c-format
+msgid "Could not load %s (%s)"
+msgstr "%s आनेतुं न शक्यते (%s)"
+
+#: gui.odin:260 gui.odin:678
+msgid "inverted"
+msgstr "विपरीतम्"
+
+#: gui.odin:306
+msgid "Open maps - one map brings its material set, or pick several"
+msgstr "चित्रपटान् उद्घाटय - एकः चित्रपटः स्वद्रव्यसमूहम् आनयति, अथवा बहून् चिनु"
+
+#: gui.odin:313
+msgid "Open the second map for"
+msgstr "द्वितीयं चित्रपटम् उद्घाटय -"
+
+#: gui.odin:313
+msgid "Open a map for"
+msgstr "चित्रपटम् उद्घाटय -"
+
+#: gui.odin:314 gui.odin:366 gui.odin:438
+msgid "Images"
+msgstr "चित्राणि"
+
+#: gui.odin:341 gui.odin:358
+msgid "Nothing to save: drop some maps first"
+msgstr "रक्षितव्यं किमपि नास्ति: प्रथमं चित्रपटान् आकर्ष"
+
+#: gui.odin:351
+#, c-format
+msgid "Saving %s..."
+msgstr "%s रक्ष्यते..."
+
+#: gui.odin:359
+msgid "Save the packed texture"
+msgstr "पूरितं वयनचित्रं रक्ष"
+
+#: gui.odin:366
+msgid "Pick any texture in the folder to pack"
+msgstr "पूरणार्थं सञ्चिकायां किमपि वयनचित्रं चिनु"
+
+#: gui.odin:371
+#, c-format
+msgid "Batch folder: %s"
+msgstr "समूहसञ्चिका: %s"
+
+#: gui.odin:384
+#, c-format
+msgid "Packing the folder %s..."
+msgstr "सञ्चिका %s पूर्यते..."
+
+#: gui.odin:426 gui.odin:505 gui.odin:521
+#, c-format
+msgid "Could not write %s"
+msgstr "%s लेखितुं न शक्यते"
+
+#: gui.odin:427
+#, c-format
+msgid "Saved %s  %dx%d %s %d-bit (%.1fs) - import it %s"
+msgstr "रक्षितम् %s  %dx%d %s %d बिट् (%.1fs) - आयातय %s"
+
+#: gui.odin:428
+msgid "RGBA"
+msgstr "RGBA"
+
+#: gui.odin:428 gui.odin:860
+msgid "RGB"
+msgstr "RGB"
+
+#: gui.odin:429
+msgid "with sRGB off (linear)"
+msgstr "sRGB निष्क्रियेण (रेखीयम्)"
+
+#: gui.odin:429
+msgid "with sRGB on (colour in RGB)"
+msgstr "sRGB सक्रियेण (RGB मध्ये वर्णः)"
+
+#: gui.odin:432
+#, c-format
+msgid "Folder: %d packed, %d already there, %d without maps, %d failed (%.1fs)%s"
+msgstr "सञ्चिका: %d पूरिताः, %d पूर्वमेव सन्ति, %d चित्रपटहीनाः, %d विफलाः (%.1fs)%s"
+
+#: gui.odin:438
+msgid "Split a packed texture into its channels"
+msgstr "पूरितं वयनचित्रं तस्य प्रणालीषु विभज"
+
+#: gui.odin:452
+#, c-format
+msgid "Could not split %s (%s)"
+msgstr "%s विभक्तुं न शक्यते (%s)"
+
+#: gui.odin:456
+#, c-format
+msgid "Wrote %d greyscale file(s) next to %s (_R, _G, _B, _A)"
+msgstr "%d धूसरसञ्चिकाः %s समीपे लिखिताः (_R, _G, _B, _A)"
+
+#: gui.odin:487
+#, c-format
+msgid "%s looks like %s: its %d channels are loaded (and saved next to it as _R, _G...)"
+msgstr "%s %s इव दृश्यते: तस्य %d प्रणाल्यः भारिताः (समीपे _R, _G... इति रक्षिताः च)"
+
+#: gui.odin:488
+#, c-format
+msgid "%s: its kind is not known from its name, so its %d channels are loaded as they are (Custom; saved next to it as _R, _G...)"
+msgstr "%s: नाम्नः प्रकारः न ज्ञायते, अतः तस्य %d प्रणाल्यः यथावत् भारिताः (स्वनिर्मितम्; समीपे _R, _G... इति रक्षिताः)"
+
+#: gui.odin:493
+msgid "There is no settings folder to keep presets in"
+msgstr "पूर्वनिर्धारणानि रक्षितुं विन्याससञ्चिका नास्ति"
+
+#: gui.odin:496
+msgid "mine"
+msgstr "मम"
+
+#: gui.odin:498
+msgid "Save preset - the file name is its name"
+msgstr "पूर्वनिर्धारणं रक्ष - सञ्चिकानाम एव तस्य नाम"
+
+#: gui.odin:510
+#, c-format
+msgid "Saved the preset %s (%s)"
+msgstr "पूर्वनिर्धारणं %s रक्षितम् (%s)"
+
+#: gui.odin:514
+msgid "Adsorption preset"
+msgstr "Adsorption पूर्वनिर्धारणम्"
+
+#: gui.odin:514
+msgid "Import a preset"
+msgstr "पूर्वनिर्धारणम् आयातय"
+
+#: gui.odin:518
+#, c-format
+msgid "%s is not a preset"
+msgstr "%s पूर्वनिर्धारणं नास्ति"
+
+#: gui.odin:525
+#, c-format
+msgid "Imported the preset %s"
+msgstr "पूर्वनिर्धारणं %s आयातितम्"
+
+#: gui.odin:534
+#, c-format
+msgid "Click Delete again to delete the preset %s"
+msgstr "पूर्वनिर्धारणं %s अपाकर्तुं पुनः अपाकुरु इति नुद"
+
+#: gui.odin:539
+#, c-format
+msgid "Could not delete %s"
+msgstr "%s अपाकर्तुं न शक्यते"
+
+#: gui.odin:542
+#, c-format
+msgid "Deleted the preset %s"
+msgstr "पूर्वनिर्धारणं %s अपाकृतम्"
+
+#: gui.odin:654
+msgid "Take the map's red channel (for a greyscale map: its grey)."
+msgstr "चित्रपटस्य रक्तप्रणालीं गृहाण (धूसरचित्रपटे: तस्य धूसरम्)."
+
+#: gui.odin:655
+msgid "Take the map's green channel (for a greyscale map: its grey)."
+msgstr "चित्रपटस्य हरितप्रणालीं गृहाण (धूसरचित्रपटे: तस्य धूसरम्)."
+
+#: gui.odin:656
+msgid "Take the map's blue channel (for a greyscale map: its grey)."
+msgstr "चित्रपटस्य नीलप्रणालीं गृहाण (धूसरचित्रपटे: तस्य धूसरम्)."
+
+#: gui.odin:657
+msgid "Take the map's alpha channel (white where it has none)."
+msgstr "चित्रपटस्य अल्फाप्रणालीं गृहाण (यत्र नास्ति तत्र श्वेतम्)."
+
+#: gui.odin:658
+msgid "Take the map's luminance: a colour map as grey (Rec. 709 weights on the stored values)."
+msgstr "चित्रपटस्य दीप्तिं गृहाण: वर्णचित्रपटं धूसररूपेण (रक्षितमूल्येषु Rec. 709 भाराः)."
+
+#: gui.odin:661
+msgid "One channel of the packed texture, as it will be saved. Drop a map onto it (Shift: as its second map), double-click to open one, right-click to empty it."
+msgstr "पूरितवयनचित्रस्य एका प्रणाली, यथा रक्ष्यते. अत्र चित्रपटम् आकर्ष (Shift: द्वितीयचित्रपटरूपेण), द्विवारं नुदित्वा एकम् उद्घाटय, दक्षिणनोदनेन रिक्तीकुरु."
+
+#: gui.odin:677
+msgid "Not written (Alpha is off)"
+msgstr "न लिख्यते (अल्फा निष्क्रिया)"
+
+#: gui.odin:701 gui.odin:746 gui.odin:747 gui.odin:976
+msgid "From"
+msgstr "स्रोतः"
+
+#: gui.odin:703 gui.odin:754 gui.odin:979
+msgid "Invert"
+msgstr "विपर्यय"
+
+#: gui.odin:703 gui.odin:756 gui.odin:974 gui.odin:1013
+msgid "Clear"
+msgstr "रिक्तीकुरु"
+
+#: gui.odin:715
+msgid "Alpha is off: this channel is not written."
+msgstr "अल्फा निष्क्रिया: इयं प्रणाली न लिख्यते."
+
+#: gui.odin:725
+msgid "Empty:"
+msgstr "रिक्तम्:"
+
+#: gui.odin:726
+msgid "Drop a map here, or double-click to open one"
+msgstr "अत्र चित्रपटम् आकर्ष, अथवा द्विवारं नुदित्वा एकम् उद्घाटय"
+
+#: gui.odin:742
+#, c-format
+msgid "%s emptied"
+msgstr "%s रिक्तीकृतम्"
+
+#: gui.odin:747 gui.odin:976
+msgid "Which value of the map this channel takes."
+msgstr "चित्रपटस्य किं मूल्यम् इयं प्रणाली गृह्णाति."
+
+#: gui.odin:754 gui.odin:981
+msgid "Write 1 - value (roughness <-> smoothness, a DirectX <-> OpenGL normal's green)."
+msgstr "1 - मूल्यं लिख (खरता <-> मसृणता, DirectX तथा OpenGL मध्ये normal-हरितम्)."
+
+#: gui.odin:756 gui.odin:974
+msgid "Remove the map: the channel writes its empty value."
+msgstr "चित्रपटम् अपनय: प्रणाली स्वरिक्तमूल्यं लिखति."
+
+#: gui.odin:765
+msgid "PACKED TEXTURE"
+msgstr "पूरितं वयनचित्रम्"
+
+#: gui.odin:774
+msgid "The packed texture: RGB together, or one channel as grey (View > Result). Alpha is not shown in RGB."
+msgstr "पूरितं वयनचित्रम्: RGB सह, अथवा एका प्रणाली धूसररूपेण (दृश्यम् > फलम्). अल्फा RGB मध्ये न दृश्यते."
+
+#: gui.odin:830
+msgid "Largest"
+msgstr "बृहत्तमम्"
+
+#: gui.odin:830
+msgid "Smallest"
+msgstr "लघुतमम्"
+
+#: gui.odin:832
+msgid "The size of the largest map; smaller maps are enlarged."
+msgstr "बृहत्तमचित्रपटस्य परिमाणम्; लघुतराः वर्ध्यन्ते."
+
+#: gui.odin:833
+msgid "The size of the smallest map; larger maps are reduced."
+msgstr "लघुतमचित्रपटस्य परिमाणम्; बृहत्तराः ह्रास्यन्ते."
+
+#: gui.odin:835
+msgid "8-bit"
+msgstr "8 बिट्"
+
+#: gui.odin:835
+msgid "16-bit"
+msgstr "16 बिट्"
+
+#: gui.odin:837
+msgid "8 bits per channel: what game engines usually import."
+msgstr "प्रतिप्रणालि 8 बिट्: क्रीडायन्त्राणि प्रायः यद् आयातयन्ति."
+
+#: gui.odin:838
+msgid "16 bits per channel: for height and other maps that need the precision. Larger files."
+msgstr "प्रतिप्रणालि 16 बिट्: उच्चतायै अन्येभ्यः सूक्ष्मतापेक्षिभ्यः चित्रपटेभ्यः च. बृहत्तराः सञ्चिकाः."
+
+#: gui.odin:840
+msgid "Linear"
+msgstr "रेखीयम्"
+
+#: gui.odin:840
+msgid "sRGB"
+msgstr "sRGB"
+
+#: gui.odin:842
+msgid "Import the packed file with sRGB off: every channel is data (ORM, masks, normals). Shown as a reminder; the pixels are written as they are."
+msgstr "पूरितसञ्चिकां sRGB निष्क्रियेण आयातय: प्रत्येका प्रणाली दत्तांशः (ORM, मुखावरणानि, normals). स्मारकमात्रम्; बिन्दवः यथावत् लिख्यन्ते."
+
+#: gui.odin:843
+msgid "Import with sRGB on: RGB is colour, A stays linear data in every GPU format. Shown as a reminder; the pixels are written as they are."
+msgstr "sRGB सक्रियेण आयातय: RGB वर्णः, A सर्वेषु GPU-रूपेषु रेखीयदत्तांशः एव. स्मारकमात्रम्; बिन्दवः यथावत् लिख्यन्ते."
+
+#: gui.odin:845
+msgid "None"
+msgstr "किमपि न"
+
+#: gui.odin:845
+msgid "Multiply"
+msgstr "गुणय"
+
+#: gui.odin:845
+msgid "Min"
+msgstr "न्यूनतमम्"
+
+#: gui.odin:845
+msgid "Max"
+msgstr "अधिकतमम्"
+
+#: gui.odin:845
+msgid "Add"
+msgstr "योजय"
+
+#: gui.odin:845
+msgid "Average"
+msgstr "मध्यमम्"
+
+#: gui.odin:845
+msgid "Bits"
+msgstr "बिट्"
+
+#: gui.odin:847
+msgid "Only the first map."
+msgstr "केवलं प्रथमचित्रपटः."
+
+#: gui.odin:848
+msgid "First map times the second (AO times cavity)."
+msgstr "प्रथमचित्रपटः द्वितीयेन गुणितः (AO गुणितं कोटरैः)."
+
+#: gui.odin:849
+msgid "The darker of the two."
+msgstr "द्वयोः श्यामतरम्."
+
+#: gui.odin:850
+msgid "The brighter of the two."
+msgstr "द्वयोः उज्ज्वलतरम्."
+
+#: gui.odin:851
+msgid "Their sum, up to white."
+msgstr "तयोः योगः, श्वेतपर्यन्तम्."
+
+#: gui.odin:852
+msgid "Their average."
+msgstr "तयोः मध्यमम्."
+
+#: gui.odin:853
+msgid "Two maps in one channel: the first in the high bits, the second in the low bits (4 + 4 bits at 8-bit, 8 + 8 at 16-bit). Your shader splits them again."
+msgstr "एकस्यां प्रणाल्यां द्वौ चित्रपटौ: प्रथमः उच्चबिट्सु, द्वितीयः निम्नबिट्सु (8 बिट् मध्ये 4 + 4, 16 बिट् मध्ये 8 + 8). तव shader तौ पुनः पृथक्करोति."
+
+#: gui.odin:855
+msgid "Channels"
+msgstr "प्रणाल्यः"
+
+#: gui.odin:855 gui.odin:1077
+msgid "Result"
+msgstr "फलम्"
+
+#: gui.odin:857
+msgid "The four channels, each as grey (Tab switches)."
+msgstr "चतस्रः प्रणाल्यः, प्रत्येका धूसररूपेण (Tab परिवर्तयति)."
+
+#: gui.odin:858
+msgid "The packed texture (Tab switches)."
+msgstr "पूरितं वयनचित्रम् (Tab परिवर्तयति)."
+
+#: gui.odin:862
+msgid "The packed texture's colour (R, G and B together)."
+msgstr "पूरितवयनचित्रस्य वर्णः (R, G, B सह)."
+
+#: gui.odin:863
+msgid "Only R, as grey."
+msgstr "केवलं R, धूसररूपेण."
+
+#: gui.odin:864
+msgid "Only G, as grey."
+msgstr "केवलं G, धूसररूपेण."
+
+#: gui.odin:865
+msgid "Only B, as grey."
+msgstr "केवलं B, धूसररूपेण."
+
+#: gui.odin:866
+msgid "Only A, as grey."
+msgstr "केवलं A, धूसररूपेण."
+
+#: gui.odin:869
+msgid "The channel layout. Your own: change anything and Save preset. Page Up / Page Down step through them."
+msgstr "प्रणालीविन्यासः. तव: यत्किमपि परिवर्त्य „पूर्वनिर्धारणं रक्ष“. Page Up / Page Down तेषु चलति."
+
+#: gui.odin:870
+msgid "The map this channel wants. A dropped material set fills each channel with the map named so (Bricks_Roughness.png...)."
+msgstr "यं चित्रपटम् इयं प्रणाली इच्छति. आकृष्टः द्रव्यसमूहः प्रत्येकां प्रणालीं तन्नाम्ना चित्रपटेन पूरयति (Bricks_Roughness.png...)."
+
+#: gui.odin:871
+msgid "The map combined with the first one."
+msgstr "प्रथमेन सह मिश्रितः चित्रपटः."
+
+#: gui.odin:934
+msgid "PRESET"
+msgstr "पूर्वनिर्धारणम्"
+
+#: gui.odin:935 gui.odin:1138
+msgid "Preset"
+msgstr "पूर्वनिर्धारणम्"
+
+#: gui.odin:941 gui.odin:1127
+msgid "Save preset..."
+msgstr "पूर्वनिर्धारणं रक्ष..."
+
+#: gui.odin:941
+msgid "Save the layout and output settings as a preset of your own (a small file in the presets folder)."
+msgstr "विन्यासं निर्गमविकल्पान् च स्वकीयपूर्वनिर्धारणरूपेण रक्ष (पूर्वनिर्धारणसञ्चिकायां लघुसञ्चिका)."
+
+#: gui.odin:942
+msgid "Revert"
+msgstr "प्रत्यावर्तय"
+
+#: gui.odin:942
+msgid "Undo your changes to this preset."
+msgstr "अस्मिन् पूर्वनिर्धारणे तव परिवर्तनानि निवर्तय."
+
+#: gui.odin:943
+msgid "built-in presets stay"
+msgstr "अन्तर्निर्मितानि तिष्ठन्ति"
+
+#: gui.odin:945
+msgid "Really delete?"
+msgstr "सत्यम् अपाकरोषि?"
+
+#: gui.odin:945
+msgid "Delete"
+msgstr "अपाकुरु"
+
+#: gui.odin:945
+msgid "Delete this preset of yours (click twice)."
+msgstr "इदं स्वकीयं पूर्वनिर्धारणम् अपाकुरु (द्विवारं नुद)."
+
+#: gui.odin:948
+msgid "FILE"
+msgstr "सञ्चिका"
+
+#: gui.odin:949
+msgid "Maps"
+msgstr "चित्रपटाः"
+
+#: gui.odin:949
+msgid "Open the maps to pack."
+msgstr "पूरणीयान् चित्रपटान् उद्घाटय."
+
+#: gui.odin:950 gui.odin:972 gui.odin:1012 gui.odin:1110
+msgid "Open..."
+msgstr "उद्घाटय..."
+
+#: gui.odin:950
+msgid "Open maps (Ctrl+O): one map brings the rest of its material set by name, or pick several. Dropping files into the window works too."
+msgstr "चित्रपटान् उद्घाटय (Ctrl+O): एकः चित्रपटः नाम्ना स्वसमूहस्य शेषम् आनयति, अथवा बहून् चिनु. सञ्चिकाः गवाक्षे आकर्षणम् अपि कार्यं करोति."
+
+#: gui.odin:951 gui.odin:1113
+msgid "Clear all"
+msgstr "सर्वं रिक्तीकुरु"
+
+#: gui.odin:951
+msgid "Empty every channel and forget the loaded maps."
+msgstr "सर्वाः प्रणालीः रिक्तीकुरु भारितान् चित्रपटान् विस्मर च."
+
+#: gui.odin:952
+msgid "Packed"
+msgstr "पूरितम्"
+
+#: gui.odin:952
+msgid "Save the packed texture."
+msgstr "पूरितं वयनचित्रं रक्ष."
+
+#: gui.odin:953
+msgid "no maps yet"
+msgstr "अद्यापि चित्रपटाः न सन्ति"
+
+#: gui.odin:954 gui.odin:1111
+msgid "Save"
+msgstr "रक्ष"
+
+#: gui.odin:954
+msgid "Save next to the maps as <material><suffix>.png (Ctrl+S)."
+msgstr "चित्रपटानां समीपे <द्रव्यम्><प्रत्ययः>.png इति रक्ष (Ctrl+S)."
+
+#: gui.odin:955 gui.odin:1112
+msgid "Save as..."
+msgstr "अन्यथा रक्ष..."
+
+#: gui.odin:955 gui.odin:1112
+msgid "Choose where to save the packed texture."
+msgstr "पूरितवयनचित्रं कुत्र रक्षेत् इति चिनु."
+
+#: gui.odin:957
+msgid "Saves as"
+msgstr "इति रक्ष्यते"
+
+#: gui.odin:964
+msgid "CHANNEL"
+msgstr "प्रणाली"
+
+#: gui.odin:965
+msgid "Map"
+msgstr "मानचित्रम्"
+
+#: gui.odin:971 gui.odin:1137 ui/themefile.odin:74
+msgid "File"
+msgstr "सञ्चिका"
+
+#: gui.odin:971
+msgid "The map in this channel."
+msgstr "अस्यां प्रणाल्यां चित्रपटः."
+
+#: gui.odin:972
+msgid "Open a map for this channel (or drop one onto its tile)."
+msgstr "अस्यै प्रणाल्यै चित्रपटम् उद्घाटय (अथवा तस्याः फलके एकम् आकर्ष)."
+
+#: gui.odin:973 gui.odin:990 gui.odin:994 gui.odin:1000
+msgid "no map in this channel"
+msgstr "अस्यां प्रणाल्यां चित्रपटः नास्ति"
+
+#: gui.odin:979
+msgid "Write 1 - value."
+msgstr "1 - मूल्यं लिख."
+
+#: gui.odin:981 gui.odin:1019
+msgid "1 - value"
+msgstr "1 - मूल्यम्"
+
+#: gui.odin:983
+msgid "The value this channel writes where it has no map, and under the map's transparent parts (0 black, 1 white)."
+msgstr "यत्र चित्रपटः नास्ति तत्र, चित्रपटस्य पारदर्शिभागानाम् अधः च इयं प्रणाली यत् मूल्यं लिखति (0 कृष्णम्, 1 श्वेतम्)."
+
+#: gui.odin:984
+msgid "Empty value"
+msgstr "रिक्तमूल्यम्"
+
+#: gui.odin:986
+#, c-format
+msgid "How strongly the map's transparent parts take the empty value (0%: not at all, 100%: fully)."
+msgstr "चित्रपटस्य पारदर्शिभागाः रिक्तमूल्यं कियत् गृह्णन्ति (0%: सर्वथा न, 100%: पूर्णतया)."
+
+#: gui.odin:988
+msgid "the map has no transparent parts"
+msgstr "चित्रपटे पारदर्शिभागाः न सन्ति"
+
+#: gui.odin:989
+msgid "the channel takes the alpha itself"
+msgstr "प्रणाली स्वयम् अल्फां गृह्णाति"
+
+#: gui.odin:991
+msgid "Fill"
+msgstr "पूरणम्"
+
+#: gui.odin:993
+#, c-format
+msgid "Mix the whole map towards the empty value (0%: the map as it is, 100%: only the empty value)."
+msgstr "सम्पूर्णं चित्रपटं रिक्तमूल्यं प्रति मिश्रय (0%: चित्रपटः यथावत्, 100%: केवलं रिक्तमूल्यम्)."
+
+#: gui.odin:995
+msgid "Mix"
+msgstr "मिश्रणम्"
+
+#: gui.odin:998
+msgid "Combine the map with a second one, or put two maps into this one channel (Bits)."
+msgstr "चित्रपटं द्वितीयेन सह मिश्रय, अथवा अस्याम् एकस्यां प्रणाल्यां द्वौ चित्रपटौ स्थापय (बिट्)."
+
+#: gui.odin:999
+msgid "Combine"
+msgstr "मिश्रय"
+
+#: gui.odin:1005
+msgid "Second map"
+msgstr "द्वितीयचित्रपटः"
+
+#: gui.odin:1011
+msgid "Second file"
+msgstr "द्वितीयसञ्चिका"
+
+#: gui.odin:1012
+msgid "Open the second map (or Shift + drop one onto the tile)."
+msgstr "द्वितीयचित्रपटम् उद्घाटय (अथवा Shift + फलके आकर्ष)."
+
+#: gui.odin:1013
+msgid "Remove the second map."
+msgstr "द्वितीयचित्रपटम् अपनय."
+
+#: gui.odin:1015
+msgid "Second from"
+msgstr "द्वितीयस्रोतः"
+
+#: gui.odin:1015
+msgid "Which value of the second map is taken."
+msgstr "द्वितीयचित्रपटस्य किं मूल्यं गृह्यते."
+
+#: gui.odin:1019
+msgid "Invert the second map before combining."
+msgstr "मिश्रणात् पूर्वं द्वितीयचित्रपटं विपर्यय."
+
+#: gui.odin:1023
+msgid "OUTPUT"
+msgstr "निर्गमः"
+
+#: gui.odin:1024
+msgid "Added to the material's name: Bricks + _ORM = Bricks_ORM.png."
+msgstr "द्रव्यनाम्नि योज्यते: Bricks + _ORM = Bricks_ORM.png."
+
+#: gui.odin:1025
+msgid "Suffix"
+msgstr "प्रत्ययः"
+
+#: gui.odin:1030
+msgid "The packed texture's size. Maps of other sizes are resized (smoothly when reduced)."
+msgstr "पूरितवयनचित्रस्य परिमाणम्. अन्यपरिमाणाः चित्रपटाः पुनःपरिमीयन्ते (ह्रासे मसृणतया)."
+
+#: gui.odin:1031
+msgid "Size"
+msgstr "परिमाणम्"
+
+#: gui.odin:1037
+msgid "The packed texture's long side in pixels, for odd and custom sizes; the other side keeps the maps' aspect. Drag or type a size, or pick Largest or Smallest again."
+msgstr "पूरितवयनचित्रस्य दीर्घपार्श्वः बिन्दुभिः, विचित्रेभ्यः स्वनिर्मितेभ्यः च परिमाणेभ्यः; अन्यः पार्श्वः चित्रपटानाम् अनुपातं रक्षति. आकर्ष परिमाणं वा लिख, अथवा पुनः बृहत्तमम् लघुतमम् वा चिनु."
+
+#: gui.odin:1047
+msgid "Long side"
+msgstr "दीर्घपार्श्वः"
+
+#: gui.odin:1050
+msgid "Depth"
+msgstr "गभीरता"
+
+#: gui.odin:1050
+msgid "Bits per channel of the saved file."
+msgstr "रक्षितसञ्चिकायां प्रतिप्रणालि बिट्."
+
+#: gui.odin:1054
+msgid "Alpha"
+msgstr "अल्फा"
+
+#: gui.odin:1054 gui.odin:1055
+msgid "Write an alpha channel (RGBA), or only RGB."
+msgstr "अल्फाप्रणालीं लिख (RGBA), अथवा केवलं RGB."
+
+#: gui.odin:1055
+msgid "Write alpha"
+msgstr "अल्फां लिख"
+
+#: gui.odin:1056
+msgid "Import as"
+msgstr "इति आयातय"
+
+#: gui.odin:1056
+msgid "How the packed file should be imported in your engine."
+msgstr "तव यन्त्रे पूरितसञ्चिका कथम् आयातितव्या."
+
+#: gui.odin:1061
+msgid "BATCH"
+msgstr "समूहः"
+
+#: gui.odin:1062
+msgid "Folder"
+msgstr "सञ्चिका"
+
+#: gui.odin:1062
+msgid "Pack every material in a folder with this preset; each is saved next to its maps."
+msgstr "अनेन पूर्वनिर्धारणेन सञ्चिकायां प्रत्येकं द्रव्यं पूरय; प्रत्येकं स्वचित्रपटानां समीपे रक्ष्यते."
+
+#: gui.odin:1063
+msgid "Choose..."
+msgstr "चिनु..."
+
+#: gui.odin:1063
+msgid "Choose the folder (pick any texture in it), or drop the folder into the window."
+msgstr "सञ्चिकां चिनु (तस्यां किमपि वयनचित्रम्), अथवा सञ्चिकां गवाक्षे आकर्ष."
+
+#: gui.odin:1064
+msgid "no folder chosen"
+msgstr "सञ्चिका न चिता"
+
+#: gui.odin:1065 gui.odin:1116
+msgid "Pack folder"
+msgstr "सञ्चिकां पूरय"
+
+#: gui.odin:1065
+msgid "Pack every material in the folder with this preset."
+msgstr "अनेन पूर्वनिर्धारणेन सञ्चिकायां प्रत्येकं द्रव्यं पूरय."
+
+#: gui.odin:1069
+msgid "Subfolders"
+msgstr "उपसञ्चिकाः"
+
+#: gui.odin:1069
+msgid "Also pack the materials in subfolders."
+msgstr "उपसञ्चिकासु द्रव्याणि अपि पूरय."
+
+#: gui.odin:1070
+msgid "Overwrite"
+msgstr "अधिलिख"
+
+#: gui.odin:1070
+msgid "Replace packed files that are there already (else they are skipped)."
+msgstr "विद्यमानाः पूरितसञ्चिकाः प्रतिस्थापय (अन्यथा त्यज्यन्ते)."
+
+#: gui.odin:1072
+msgid "VIEW"
+msgstr "दृश्यम्"
+
+#: gui.odin:1073
+msgid "Show"
+msgstr "दर्शय"
+
+#: gui.odin:1073
+msgid "The four channels, or the packed texture."
+msgstr "चतस्रः प्रणाल्यः, अथवा पूरितं वयनचित्रम्."
+
+#: gui.odin:1076
+msgid "Show is Channels"
+msgstr "दृश्यं प्रणाल्यः"
+
+#: gui.odin:1077
+msgid "What the result view shows."
+msgstr "फलदृश्यं किं दर्शयति."
+
+#: gui.odin:1081
+msgid "TOOLS"
+msgstr "उपकरणानि"
+
+#: gui.odin:1082
+msgid "Unpack"
+msgstr "विपूरणम्"
+
+#: gui.odin:1082
+msgid "The other way round."
+msgstr "विपरीतदिशि."
+
+#: gui.odin:1083 gui.odin:1117
+msgid "Split channels..."
+msgstr "प्रणालीः विभज..."
+
+#: gui.odin:1083
+msgid "Write each channel of a packed texture as a greyscale PNG next to it (_R, _G, _B, _A) and load them. When the name tells the kind (Bricks_ORM: ORM), that preset is chosen, so another preset repacks the maps at once."
+msgstr "पूरितवयनचित्रस्य प्रत्येकां प्रणालीं तत्समीपे धूसर PNG रूपेण लिखित्वा (_R, _G, _B, _A) भारय. यदि नाम प्रकारं वदति (Bricks_ORM: ORM) तत् पूर्वनिर्धारणं चीयते, अतः अन्यत् पूर्वनिर्धारणं चित्रपटान् सद्यः पुनः पूरयति."
+
+#: gui.odin:1085
+msgid "Import with sRGB on: RGB is colour; A stays linear data."
+msgstr "sRGB सक्रियेण आयातय: RGB वर्णः; A रेखीयदत्तांशः एव."
+
+#: gui.odin:1086
+msgid "Import with sRGB off (linear): the channels are data."
+msgstr "sRGB निष्क्रियेण (रेखीयम्) आयातय: प्रणाल्यः दत्तांशः."
+
+#: gui.odin:1110
+msgid "Open maps: one brings the rest of its material set by name."
+msgstr "चित्रपटान् उद्घाटय: एकः नाम्ना स्वसमूहस्य शेषम् आनयति."
+
+#: gui.odin:1111
+msgid "Save next to the maps as <material><suffix>.png."
+msgstr "चित्रपटानां समीपे <द्रव्यम्><प्रत्ययः>.png इति रक्ष."
+
+#: gui.odin:1113
+msgid "Empty every channel."
+msgstr "सर्वाः प्रणालीः रिक्तीकुरु."
+
+#: gui.odin:1115
+msgid "Batch folder..."
+msgstr "समूहसञ्चिका..."
+
+#: gui.odin:1115
+msgid "Choose a folder to pack every material in."
+msgstr "यस्यां प्रत्येकं द्रव्यं पूरणीयं तां सञ्चिकां चिनु."
+
+#: gui.odin:1116
+msgid "Pack every material in the batch folder."
+msgstr "समूहसञ्चिकायां प्रत्येकं द्रव्यं पूरय."
+
+#: gui.odin:1117
+msgid "Write each channel of a packed texture as a greyscale PNG and load them."
+msgstr "पूरितवयनचित्रस्य प्रत्येकां प्रणालीं धूसर PNG रूपेण लिखित्वा भारय."
+
+#: gui.odin:1119
+msgid "Quit"
+msgstr "निर्गच्छ"
+
+#: gui.odin:1127
+msgid "Save the current layout as a preset of your own."
+msgstr "वर्तमानविन्यासं स्वकीयपूर्वनिर्धारणरूपेण रक्ष."
+
+#: gui.odin:1128
+msgid "Import preset..."
+msgstr "पूर्वनिर्धारणम् आयातय..."
+
+#: gui.odin:1128
+msgid "Add a preset file someone shared with you."
+msgstr "केनचित् त्वया सह विभक्तां पूर्वनिर्धारणसञ्चिकां योजय."
+
+#: gui.odin:1129
+msgid "Open presets folder"
+msgstr "पूर्वनिर्धारणसञ्चिकाम् उद्घाटय"
+
+#: gui.odin:1129
+msgid "Where your presets are kept, one .ini file each."
+msgstr "यत्र तव पूर्वनिर्धारणानि रक्ष्यन्ते, प्रत्येकस्य एका .ini सञ्चिका."
+
+#: gui.odin:1139
+msgid "Theme"
+msgstr "वर्णविन्यासः"
+
+#: gui.odin:1140
+msgid "Language"
+msgstr "भाषा"
+
+#: gui.odin:1141
+msgid "Layout"
+msgstr "विन्यासः"
+
+#: gui.odin:1207
+#, c-format
+msgid "Batch folder: %s - press Pack folder"
+msgstr "समूहसञ्चिका: %s - सञ्चिकां पूरय इति नुद"
+
+#: gui.odin:1248
+msgid "Drop the maps of a material into the window, or one map onto a channel"
+msgstr "द्रव्यस्य चित्रपटान् गवाक्षे आकर्ष, अथवा एकं चित्रपटं प्रणाल्यां"
+
+#: gui.odin:1249 ui/menubar.odin:153 ui/menubar.odin:154 ui/menubar.odin:156
+#, c-format
+msgid "Theme: %s"
+msgstr "वर्णविन्यासः: %s"
+
+#: gui.odin:1362
+msgid "Saving..."
+msgstr "रक्ष्यते..."
+
+#: gui.odin:1366
+msgid "Packing the folder..."
+msgstr "सञ्चिका पूर्यते..."
+
+#: pack.odin:56 presets.odin:280
+msgid "Custom"
+msgstr "स्वनिर्मितम्"
+
+#: pack.odin:57
+msgid "Albedo"
+msgstr "अल्बेडो"
+
+#: pack.odin:58
+msgid "Normal"
+msgstr "लम्बः"
+
+#: pack.odin:59
+msgid "Ambient occlusion"
+msgstr "परिवेशच्छाया"
+
+#: pack.odin:60
+msgid "Roughness"
+msgstr "खरता"
+
+#: pack.odin:61
+msgid "Smoothness"
+msgstr "मसृणता"
+
+#: pack.odin:62
+msgid "Metallic"
+msgstr "धातुता"
+
+#: pack.odin:63
+msgid "Height"
+msgstr "उच्चता"
+
+#: pack.odin:64
+msgid "Opacity"
+msgstr "अपारदर्शिता"
+
+#: pack.odin:65
+msgid "Specular"
+msgstr "स्पेक्युलर्"
+
+#: pack.odin:66
+msgid "Emissive"
+msgstr "उत्सर्जनम्"
+
+#: pack.odin:67
+msgid "Cavity"
+msgstr "कोटराः"
+
+#: pack.odin:68
+msgid "Curvature"
+msgstr "वक्रता"
+
+#: pack.odin:69
+msgid "Thickness"
+msgstr "स्थूलता"
+
+#: pack.odin:70
+msgid "Mask"
+msgstr "मुखावरणम्"
+
+#: presets.odin:277
+msgid "ORM (glTF, Unreal)"
+msgstr "ORM (glTF, Unreal)"
+
+#: presets.odin:277
+msgid "RMA"
+msgstr "RMA"
+
+#: presets.odin:277
+msgid "Unity HDRP mask map"
+msgstr "Unity HDRP मुखावरणचित्रपटः"
+
+#: presets.odin:277
+msgid "Unity metallic + smoothness"
+msgstr "Unity धातुता + मसृणता"
+
+#: presets.odin:278
+msgid "Colour + roughness (A)"
+msgstr "वर्णः + खरता (A)"
+
+#: presets.odin:278
+msgid "Colour + opacity (A)"
+msgstr "वर्णः + अपारदर्शिता (A)"
+
+#: presets.odin:278
+msgid "Colour + height (A)"
+msgstr "वर्णः + उच्चता (A)"
+
+#: presets.odin:279
+msgid "NOH: normal XY, AO, height"
+msgstr "NOH: normal XY, AO, उच्चता"
+
+#: presets.odin:279
+msgid "Normal XY + roughness + AO"
+msgstr "Normal XY + खरता + AO"
+
+#: presets.odin:279
+msgid "Specular + gloss (A)"
+msgstr "स्पेक्युलर् + दीप्तिः (A)"
+
+#: presets.odin:280
+msgid "Gothic: FX (specular)"
+msgstr "Gothic: FX (स्पेक्युलर्)"
+
+#: presets.odin:280
+msgid "Gothic: ORM (DX12)"
+msgstr "Gothic: ORM (DX12)"
+
+#: presets.odin:280
+msgid "Gothic: OR (DX12)"
+msgstr "Gothic: OR (DX12)"
+
+#: ui/layout.odin:14
+msgid "Mirror layout: automatic (by language)"
+msgstr "दर्पणविन्यासः: स्वयम् (भाषानुसारम्)"
+
+#: ui/layout.odin:14
+msgid "Left to right"
+msgstr "वामतः दक्षिणम्"
+
+#: ui/layout.odin:14
+msgid "Right to left (mirrored)"
+msgstr "दक्षिणतः वामम् (दर्पणवत्)"
+
+#: ui/layout.odin:16
+msgid "Lay the window out from the right for a right-to-left language (Arabic, Hebrew), from the left otherwise."
+msgstr "दक्षिणतः वामं लिख्यमानायै भाषायै (अरबी, हिब्रू) गवाक्षं दक्षिणतः रचय, अन्यथा वामतः।"
+
+#: ui/layout.odin:17
+msgid "Always lay the window out from the left."
+msgstr "सदा गवाक्षं वामतः रचय।"
+
+#: ui/layout.odin:18
+msgid "Always lay the window out from the right, mirrored."
+msgstr "सदा गवाक्षं दक्षिणतः दर्पणवत् रचय।"
+
+#: ui/menubar.odin:71 ui/themefile.odin:74
+msgid "Dark"
+msgstr "कृष्णम्"
+
+#: ui/menubar.odin:71
+msgid "The built-in dark theme."
+msgstr "अन्तर्निर्मितः कृष्णवर्णविन्यासः।"
+
+#: ui/menubar.odin:72 ui/themefile.odin:74
+msgid "Light"
+msgstr "शुक्लम्"
+
+#: ui/menubar.odin:72
+msgid "The built-in light theme."
+msgstr "अन्तर्निर्मितः शुक्लवर्णविन्यासः।"
+
+#: ui/menubar.odin:75
+msgid "A theme file: colours and sizes over the dark or light theme."
+msgstr "वर्णविन्याससञ्चिका: कृष्णस्य शुक्लस्य वा उपरि वर्णाः परिमाणानि च।"
+
+#: ui/menubar.odin:76
+msgid "File (theme.ini)"
+msgstr "सञ्चिका (theme.ini)"
+
+#: ui/menubar.odin:85
+msgid "Load theme file..."
+msgstr "वर्णविन्याससञ्चिकां आनय..."
+
+#: ui/menubar.odin:85
+msgid "Use a theme file from anywhere (.ini)."
+msgstr "कुतश्चित् वर्णविन्याससञ्चिकाम् उपयुङ्क्ष्व (.ini)।"
+
+#: ui/menubar.odin:86
+msgid "Open themes folder"
+msgstr "वर्णविन्यासकोशम् उद्घाटय"
+
+#: ui/menubar.odin:86
+msgid "Opens the folder for your theme files, with an example to copy. Each .ini there shows in this menu."
+msgstr "तव वर्णविन्याससञ्चिकानां कोशम् उद्घाटयति, प्रतिलिपियोग्येन उदाहरणेन सह। तत्रस्था प्रत्येका .ini अस्मिन् सूच्यां दृश्यते।"
+
+#: ui/menubar.odin:93
+msgid "English"
+msgstr "English"
+
+#: ui/menubar.odin:95
+msgid "Add a language..."
+msgstr "भाषां योजय..."
+
+#: ui/menubar.odin:95
+msgid "Makes a new language file from the template and opens its folder."
+msgstr "प्रतिमानात् नवां भाषासञ्चिकां रचयित्वा तस्याः कोशम् उद्घाटयति।"
+
+#: ui/menubar.odin:132
+#, c-format
+msgid "Themes folder: %s. Each .ini there shows in the Theme menu; my_theme.ini is the Dark theme with every key, to copy and change."
+msgstr "वर्णविन्यासकोशः: %s। तत्रस्था प्रत्येका .ini वर्णविन्याससूच्यां दृश्यते; my_theme.ini सर्वकुञ्चिकायुक्तः कृष्णवर्णविन्यासः, प्रतिलेखितुं परिवर्तयितुं च।"
+
+#: ui/menubar.odin:133
+msgid "Couldn't make the themes folder in the settings folder."
+msgstr "विन्यासकोशे वर्णविन्यासकोशः रचयितुं न शक्यः।"
+
+#: ui/menubar.odin:138
+#, c-format
+msgid "A new language: %s is opened. Rename it to <code>.po (pt_BR.po...), fill in its name and translations; it then shows in this menu. docs/translating.md has the details."
+msgstr "नवा भाषा: %s उद्घाटिता। तस्याः नाम <code>.po (pt_BR.po...) इति परिवर्तय, नाम अनुवादान् च पूरय; ततः सा अस्यां सूच्यां दृश्यते। docs/translating.md इत्यत्र विस्तरः।"
+
+#: ui/menubar.odin:139
+msgid "Couldn't make a language file in the settings folder."
+msgstr "विन्यासकोशे भाषासञ्चिका रचयितुं न शक्या।"
+
+#: ui/menubar.odin:172 ui/menubar.odin:173
+#, c-format
+msgid "Language: %s"
+msgstr "भाषा: %s"
+
+#: ui/panel.odin:243 ui/panel.odin:256
+msgid "Click the number to type one."
+msgstr "सङ्ख्यां लेखितुं तां नुद।"
+
+#: ui/panel.odin:413
+msgid "Off"
+msgstr "निष्क्रियम्"

@@ -4,8 +4,8 @@
 # dist/TileIT-1a2b3c4-Linux-ubuntu24.04-x86_64.zip. Each zip holds one folder
 # of that name with the program(s), the licence and the notices. Run after
 # the release builds (Ozone/build_release.bat or build.sh release, and
-# TileIT's). Used by CI (.github/workflows/build.yml); with GITHUB_OUTPUT
-# set it also names the zips there (ozoneuv=..., tileit=...).
+# TileIT's and Adsorption's). Used by CI (.github/workflows/build.yml); with GITHUB_OUTPUT
+# set it also names the zips there (ozoneuv=..., tileit=..., adsorption=...).
 set -e
 cd "$(dirname "$0")/.."
 
@@ -39,3 +39,4 @@ pack() { # key, tool name, release folder
 }
 pack ozoneuv OzoneUV Ozone/release
 pack tileit TileIT TileIT/release
+pack adsorption Adsorption Adsorption/release

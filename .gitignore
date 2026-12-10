@@ -3,6 +3,8 @@
 # TileIT's local material: test textures, preview images, Word documents.
 /TileIT/test_materials/
 /TileIT/previews/
+# Adsorption's research reports (local background reading).
+/Adsorption/*.pdf
 *.docx
 # The pre-monorepo .git folders, kept as a backup.
 /backup/

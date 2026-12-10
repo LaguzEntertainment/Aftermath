@@ -1,7 +1,7 @@
 name: build
 
-# The monorepo's CI (Aftermath/DESIGN.md §2): Aftermath's tests, then OzoneUV
-# and TileIT built and run, on Windows, Linux and macOS, and their release
+# The monorepo's CI (Aftermath/DESIGN.md §2): Aftermath's tests, then OzoneUV,
+# TileIT and Adsorption built and run, on Windows, Linux and macOS, and their release
 # zips as artifacts. Runs on every push to main and by hand (Actions -> build
 # -> Run workflow).
 on:
@@ -112,22 +112,42 @@ jobs:
           ./out/tileit${{ matrix.ext }} out/ci.png out/ci_synth.png
           test -s out/ci_synth.png
 
+      - name: Adsorption build
+        working-directory: Adsorption
+        run: |
+          mkdir -p out
+          odin build . -collection:aftermath=../Aftermath -out:out/adsorption${{ matrix.ext }} -o:speed -vet
+
+      # The self-test checks routing, resizing, Bits through a real PNG,
+      # presets and names; then one real pack and split, of the texture
+      # TileIT generated above.
+      - name: Adsorption self-test and a packing run
+        working-directory: Adsorption
+        run: |
+          ./out/adsorption${{ matrix.ext }} --selftest
+          ./out/adsorption${{ matrix.ext }} --preset ORM --r ../TileIT/out/ci.png:r --g ../TileIT/out/ci.png:l --b ../TileIT/out/ci.png:b -o out/ci_ORM.png
+          test -s out/ci_ORM.png
+          ./out/adsorption${{ matrix.ext }} --split out/ci_ORM.png out
+          test -s out/ci_ORM_G.png
+
       # The release builds, as a user downloads them: each tool's zip with its
       # programs, licence and notices, named after the commit and the platform
       # (tools/package_release.sh). On Windows the GUI programs have no
       # console window (raylib's messages go to a log file in the settings
-      # folder); OzoneUV-cli.exe and tileit-cli.exe are for the command line.
+      # folder); OzoneUV-cli.exe, tileit-cli.exe and adsorption-cli.exe are for the command line.
       - name: Release builds (Windows)
         if: runner.os == 'Windows'
         run: |
           (cd Ozone && cmd.exe //c build_release.bat)
           (cd TileIT && cmd.exe //c build_release.bat)
+          (cd Adsorption && cmd.exe //c build_release.bat)
 
       - name: Release builds (Linux, macOS)
         if: runner.os != 'Windows'
         run: |
           sh Ozone/build.sh release
           sh TileIT/build.sh release
+          sh Adsorption/build.sh release
 
       - name: Release zips
         id: zips
@@ -141,4 +161,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           path: ${{ steps.zips.outputs.tileit }}
+          archive: false
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ steps.zips.outputs.adsorption }}
           archive: false

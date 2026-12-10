@@ -1,0 +1,1073 @@
+# Adsorption: Chinese, simplified (complete draft; a native speaker's review is welcome). docs/translating.md says how to change it.
+msgid ""
+msgstr ""
+"Project-Id-Version: Adsorption\n"
+"Language: zh_CN\n"
+"X-Adsorption-Name: 中文 (简体)\n"
+"X-Adsorption-Font: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: gui.odin:186 gui.odin:242 gui.odin:450
+msgid "Busy - wait until the current job is done"
+msgstr "忙碌中 - 请等待当前任务完成"
+
+#: gui.odin:213
+#, c-format
+msgid "Could not load %s"
+msgstr "无法加载 %s"
+
+#: gui.odin:236
+msgid "not loaded"
+msgstr "未加载"
+
+#: gui.odin:237
+#, c-format
+msgid "%s: %d map(s)%s%s"
+msgstr "%s：%d 张贴图%s%s"
+
+#: gui.odin:244
+#, c-format
+msgid "Could not load %s (%s)"
+msgstr "无法载入 %s（%s）"
+
+#: gui.odin:260 gui.odin:678
+msgid "inverted"
+msgstr "已反转"
+
+#: gui.odin:306
+msgid "Open maps - one map brings its material set, or pick several"
+msgstr "打开贴图 - 一张贴图会带上它的材质组，也可多选"
+
+#: gui.odin:313
+msgid "Open the second map for"
+msgstr "打开第二张贴图："
+
+#: gui.odin:313
+msgid "Open a map for"
+msgstr "打开贴图："
+
+#: gui.odin:314 gui.odin:366 gui.odin:438
+msgid "Images"
+msgstr "图像"
+
+#: gui.odin:341 gui.odin:358
+msgid "Nothing to save: drop some maps first"
+msgstr "没有可保存的内容：请先拖入贴图"
+
+#: gui.odin:351
+#, c-format
+msgid "Saving %s..."
+msgstr "正在保存 %s..."
+
+#: gui.odin:359
+msgid "Save the packed texture"
+msgstr "保存打包后的纹理"
+
+#: gui.odin:366
+msgid "Pick any texture in the folder to pack"
+msgstr "在要打包的文件夹中任选一张纹理"
+
+#: gui.odin:371
+#, c-format
+msgid "Batch folder: %s"
+msgstr "批处理文件夹：%s"
+
+#: gui.odin:384
+#, c-format
+msgid "Packing the folder %s..."
+msgstr "正在打包文件夹 %s..."
+
+#: gui.odin:426 gui.odin:505 gui.odin:521
+#, c-format
+msgid "Could not write %s"
+msgstr "无法写入 %s"
+
+#: gui.odin:427
+#, c-format
+msgid "Saved %s  %dx%d %s %d-bit (%.1fs) - import it %s"
+msgstr "已保存 %s  %dx%d %s %d 位 (%.1fs) - 请%s导入"
+
+#: gui.odin:428
+msgid "RGBA"
+msgstr "RGBA"
+
+#: gui.odin:428 gui.odin:860
+msgid "RGB"
+msgstr "RGB"
+
+#: gui.odin:429
+msgid "with sRGB off (linear)"
+msgstr "关闭 sRGB（线性）"
+
+#: gui.odin:429
+msgid "with sRGB on (colour in RGB)"
+msgstr "开启 sRGB（RGB 为颜色）"
+
+#: gui.odin:432
+#, c-format
+msgid "Folder: %d packed, %d already there, %d without maps, %d failed (%.1fs)%s"
+msgstr "文件夹：已打包 %d，已存在 %d，无贴图 %d，失败 %d (%.1fs)%s"
+
+#: gui.odin:438
+msgid "Split a packed texture into its channels"
+msgstr "把打包的纹理拆分为各通道"
+
+#: gui.odin:452
+#, c-format
+msgid "Could not split %s (%s)"
+msgstr "无法拆分 %s (%s)"
+
+#: gui.odin:456
+#, c-format
+msgid "Wrote %d greyscale file(s) next to %s (_R, _G, _B, _A)"
+msgstr "已在 %[1]s 旁写入 %[0]d 个灰度文件 (_R, _G, _B, _A)"
+
+#: gui.odin:487
+#, c-format
+msgid "%s looks like %s: its %d channels are loaded (and saved next to it as _R, _G...)"
+msgstr "%s 看起来是 %s：已加载其 %d 个通道（并以 _R、_G... 保存在旁边）"
+
+#: gui.odin:488
+#, c-format
+msgid "%s: its kind is not known from its name, so its %d channels are loaded as they are (Custom; saved next to it as _R, _G...)"
+msgstr "%s：无法从名称判断类型，因此其 %d 个通道按原样加载（自定义；以 _R、_G... 保存在旁边）"
+
+#: gui.odin:493
+msgid "There is no settings folder to keep presets in"
+msgstr "没有可存放预设的设置文件夹"
+
+#: gui.odin:496
+msgid "mine"
+msgstr "我的"
+
+#: gui.odin:498
+msgid "Save preset - the file name is its name"
+msgstr "保存预设 - 文件名即预设名"
+
+#: gui.odin:510
+#, c-format
+msgid "Saved the preset %s (%s)"
+msgstr "已保存预设 %s (%s)"
+
+#: gui.odin:514
+msgid "Adsorption preset"
+msgstr "Adsorption 预设"
+
+#: gui.odin:514
+msgid "Import a preset"
+msgstr "导入预设"
+
+#: gui.odin:518
+#, c-format
+msgid "%s is not a preset"
+msgstr "%s 不是预设"
+
+#: gui.odin:525
+#, c-format
+msgid "Imported the preset %s"
+msgstr "已导入预设 %s"
+
+#: gui.odin:534
+#, c-format
+msgid "Click Delete again to delete the preset %s"
+msgstr "再次点击“删除”以删除预设 %s"
+
+#: gui.odin:539
+#, c-format
+msgid "Could not delete %s"
+msgstr "无法删除 %s"
+
+#: gui.odin:542
+#, c-format
+msgid "Deleted the preset %s"
+msgstr "已删除预设 %s"
+
+#: gui.odin:654
+msgid "Take the map's red channel (for a greyscale map: its grey)."
+msgstr "使用贴图的红色通道（灰度贴图：其灰度）。"
+
+#: gui.odin:655
+msgid "Take the map's green channel (for a greyscale map: its grey)."
+msgstr "使用贴图的绿色通道（灰度贴图：其灰度）。"
+
+#: gui.odin:656
+msgid "Take the map's blue channel (for a greyscale map: its grey)."
+msgstr "使用贴图的蓝色通道（灰度贴图：其灰度）。"
+
+#: gui.odin:657
+msgid "Take the map's alpha channel (white where it has none)."
+msgstr "使用贴图的 Alpha 通道（没有时为白色）。"
+
+#: gui.odin:658
+msgid "Take the map's luminance: a colour map as grey (Rec. 709 weights on the stored values)."
+msgstr "使用贴图的亮度：彩色贴图转为灰度（对存储值使用 Rec. 709 权重）。"
+
+#: gui.odin:661
+msgid "One channel of the packed texture, as it will be saved. Drop a map onto it (Shift: as its second map), double-click to open one, right-click to empty it."
+msgstr "打包纹理的一个通道，与保存结果一致。把贴图拖到这里（Shift：作为第二张），双击打开，右键清空。"
+
+#: gui.odin:677
+msgid "Not written (Alpha is off)"
+msgstr "不写入（Alpha 已关闭）"
+
+#: gui.odin:701 gui.odin:746 gui.odin:747 gui.odin:976
+msgid "From"
+msgstr "来源"
+
+#: gui.odin:703 gui.odin:754 gui.odin:979
+msgid "Invert"
+msgstr "反转"
+
+#: gui.odin:703 gui.odin:756 gui.odin:974 gui.odin:1013
+msgid "Clear"
+msgstr "清除"
+
+#: gui.odin:715
+msgid "Alpha is off: this channel is not written."
+msgstr "Alpha 已关闭：此通道不会写入。"
+
+#: gui.odin:725
+msgid "Empty:"
+msgstr "空："
+
+#: gui.odin:726
+msgid "Drop a map here, or double-click to open one"
+msgstr "把贴图拖到这里，或双击打开"
+
+#: gui.odin:742
+#, c-format
+msgid "%s emptied"
+msgstr "已清空 %s"
+
+#: gui.odin:747 gui.odin:976
+msgid "Which value of the map this channel takes."
+msgstr "此通道取贴图的哪个值。"
+
+#: gui.odin:754 gui.odin:981
+msgid "Write 1 - value (roughness <-> smoothness, a DirectX <-> OpenGL normal's green)."
+msgstr "写入 1 - 值（粗糙度 <-> 光滑度，DirectX <-> OpenGL 法线的绿色）。"
+
+#: gui.odin:756 gui.odin:974
+msgid "Remove the map: the channel writes its empty value."
+msgstr "移除贴图：通道写入其空值。"
+
+#: gui.odin:765
+msgid "PACKED TEXTURE"
+msgstr "打包后的纹理"
+
+#: gui.odin:774
+msgid "The packed texture: RGB together, or one channel as grey (View > Result). Alpha is not shown in RGB."
+msgstr "打包后的纹理：RGB 合在一起，或单个通道以灰度显示（视图 > 结果）。RGB 中不显示 Alpha。"
+
+#: gui.odin:830
+msgid "Largest"
+msgstr "最大"
+
+#: gui.odin:830
+msgid "Smallest"
+msgstr "最小"
+
+#: gui.odin:832
+msgid "The size of the largest map; smaller maps are enlarged."
+msgstr "最大贴图的尺寸；较小的贴图会被放大。"
+
+#: gui.odin:833
+msgid "The size of the smallest map; larger maps are reduced."
+msgstr "最小贴图的尺寸；较大的贴图会被缩小。"
+
+#: gui.odin:835
+msgid "8-bit"
+msgstr "8 位"
+
+#: gui.odin:835
+msgid "16-bit"
+msgstr "16 位"
+
+#: gui.odin:837
+msgid "8 bits per channel: what game engines usually import."
+msgstr "每通道 8 位：游戏引擎通常导入的格式。"
+
+#: gui.odin:838
+msgid "16 bits per channel: for height and other maps that need the precision. Larger files."
+msgstr "每通道 16 位：用于需要精度的高度图等。文件更大。"
+
+#: gui.odin:840
+msgid "Linear"
+msgstr "线性"
+
+#: gui.odin:840
+msgid "sRGB"
+msgstr "sRGB"
+
+#: gui.odin:842
+msgid "Import the packed file with sRGB off: every channel is data (ORM, masks, normals). Shown as a reminder; the pixels are written as they are."
+msgstr "以关闭 sRGB 的方式导入打包文件：每个通道都是数据（ORM、遮罩、法线）。仅作提示；像素按原样写入。"
+
+#: gui.odin:843
+msgid "Import with sRGB on: RGB is colour, A stays linear data in every GPU format. Shown as a reminder; the pixels are written as they are."
+msgstr "以开启 sRGB 的方式导入：RGB 是颜色，A 在任何 GPU 格式中仍是线性数据。仅作提示；像素按原样写入。"
+
+#: gui.odin:845
+msgid "None"
+msgstr "无"
+
+#: gui.odin:845
+msgid "Multiply"
+msgstr "相乘"
+
+#: gui.odin:845
+msgid "Min"
+msgstr "最小"
+
+#: gui.odin:845
+msgid "Max"
+msgstr "最大"
+
+#: gui.odin:845
+msgid "Add"
+msgstr "相加"
+
+#: gui.odin:845
+msgid "Average"
+msgstr "平均"
+
+#: gui.odin:845
+msgid "Bits"
+msgstr "位"
+
+#: gui.odin:847
+msgid "Only the first map."
+msgstr "只用第一张贴图。"
+
+#: gui.odin:848
+msgid "First map times the second (AO times cavity)."
+msgstr "第一张乘以第二张（AO 乘以凹陷）。"
+
+#: gui.odin:849
+msgid "The darker of the two."
+msgstr "两者中较暗的。"
+
+#: gui.odin:850
+msgid "The brighter of the two."
+msgstr "两者中较亮的。"
+
+#: gui.odin:851
+msgid "Their sum, up to white."
+msgstr "两者之和，最多到白色。"
+
+#: gui.odin:852
+msgid "Their average."
+msgstr "两者的平均值。"
+
+#: gui.odin:853
+msgid "Two maps in one channel: the first in the high bits, the second in the low bits (4 + 4 bits at 8-bit, 8 + 8 at 16-bit). Your shader splits them again."
+msgstr "一个通道放两张贴图：第一张在高位，第二张在低位（8 位时 4 + 4，16 位时 8 + 8）。由你的着色器再拆开。"
+
+#: gui.odin:855
+msgid "Channels"
+msgstr "通道"
+
+#: gui.odin:855 gui.odin:1077
+msgid "Result"
+msgstr "结果"
+
+#: gui.odin:857
+msgid "The four channels, each as grey (Tab switches)."
+msgstr "四个通道，各以灰度显示（Tab 切换）。"
+
+#: gui.odin:858
+msgid "The packed texture (Tab switches)."
+msgstr "打包后的纹理（Tab 切换）。"
+
+#: gui.odin:862
+msgid "The packed texture's colour (R, G and B together)."
+msgstr "打包纹理的颜色（R、G、B 合在一起）。"
+
+#: gui.odin:863
+msgid "Only R, as grey."
+msgstr "只看 R，灰度。"
+
+#: gui.odin:864
+msgid "Only G, as grey."
+msgstr "只看 G，灰度。"
+
+#: gui.odin:865
+msgid "Only B, as grey."
+msgstr "只看 B，灰度。"
+
+#: gui.odin:866
+msgid "Only A, as grey."
+msgstr "只看 A，灰度。"
+
+#: gui.odin:869
+msgid "The channel layout. Your own: change anything and Save preset. Page Up / Page Down step through them."
+msgstr "通道布局。你自己的：随意修改后点“保存预设”。Page Up / Page Down 逐个切换。"
+
+#: gui.odin:870
+msgid "The map this channel wants. A dropped material set fills each channel with the map named so (Bricks_Roughness.png...)."
+msgstr "此通道需要的贴图。拖入的材质组会用同名贴图填充各通道（Bricks_Roughness.png...）。"
+
+#: gui.odin:871
+msgid "The map combined with the first one."
+msgstr "与第一张组合的贴图。"
+
+#: gui.odin:934
+msgid "PRESET"
+msgstr "预设"
+
+#: gui.odin:935 gui.odin:1138
+msgid "Preset"
+msgstr "预设"
+
+#: gui.odin:941 gui.odin:1127
+msgid "Save preset..."
+msgstr "保存预设..."
+
+#: gui.odin:941
+msgid "Save the layout and output settings as a preset of your own (a small file in the presets folder)."
+msgstr "把布局和输出设置保存为你自己的预设（预设文件夹中的一个小文件）。"
+
+#: gui.odin:942
+msgid "Revert"
+msgstr "还原"
+
+#: gui.odin:942
+msgid "Undo your changes to this preset."
+msgstr "撤销你对此预设的修改。"
+
+#: gui.odin:943
+msgid "built-in presets stay"
+msgstr "内置预设保留"
+
+#: gui.odin:945
+msgid "Really delete?"
+msgstr "确定删除？"
+
+#: gui.odin:945
+msgid "Delete"
+msgstr "删除"
+
+#: gui.odin:945
+msgid "Delete this preset of yours (click twice)."
+msgstr "删除这个你自己的预设（点击两次）。"
+
+#: gui.odin:948
+msgid "FILE"
+msgstr "文件"
+
+#: gui.odin:949
+msgid "Maps"
+msgstr "贴图"
+
+#: gui.odin:949
+msgid "Open the maps to pack."
+msgstr "打开要打包的贴图。"
+
+#: gui.odin:950 gui.odin:972 gui.odin:1012 gui.odin:1110
+msgid "Open..."
+msgstr "打开..."
+
+#: gui.odin:950
+msgid "Open maps (Ctrl+O): one map brings the rest of its material set by name, or pick several. Dropping files into the window works too."
+msgstr "打开贴图 (Ctrl+O)：一张贴图会按名称带上其材质组的其余贴图，也可多选。也可以把文件拖入窗口。"
+
+#: gui.odin:951 gui.odin:1113
+msgid "Clear all"
+msgstr "全部清空"
+
+#: gui.odin:951
+msgid "Empty every channel and forget the loaded maps."
+msgstr "清空所有通道并忘记已加载的贴图。"
+
+#: gui.odin:952
+msgid "Packed"
+msgstr "打包结果"
+
+#: gui.odin:952
+msgid "Save the packed texture."
+msgstr "保存打包后的纹理。"
+
+#: gui.odin:953
+msgid "no maps yet"
+msgstr "还没有贴图"
+
+#: gui.odin:954 gui.odin:1111
+msgid "Save"
+msgstr "保存"
+
+#: gui.odin:954
+msgid "Save next to the maps as <material><suffix>.png (Ctrl+S)."
+msgstr "保存在贴图旁边，名为 <材质><后缀>.png (Ctrl+S)。"
+
+#: gui.odin:955 gui.odin:1112
+msgid "Save as..."
+msgstr "另存为..."
+
+#: gui.odin:955 gui.odin:1112
+msgid "Choose where to save the packed texture."
+msgstr "选择打包纹理的保存位置。"
+
+#: gui.odin:957
+msgid "Saves as"
+msgstr "保存为"
+
+#: gui.odin:964
+msgid "CHANNEL"
+msgstr "通道"
+
+#: gui.odin:965
+msgid "Map"
+msgstr "贴图"
+
+#: gui.odin:971 gui.odin:1137 ui/themefile.odin:74
+msgid "File"
+msgstr "文件"
+
+#: gui.odin:971
+msgid "The map in this channel."
+msgstr "此通道中的贴图。"
+
+#: gui.odin:972
+msgid "Open a map for this channel (or drop one onto its tile)."
+msgstr "为此通道打开贴图（或拖到它的格子上）。"
+
+#: gui.odin:973 gui.odin:990 gui.odin:994 gui.odin:1000
+msgid "no map in this channel"
+msgstr "此通道没有贴图"
+
+#: gui.odin:979
+msgid "Write 1 - value."
+msgstr "写入 1 - 值。"
+
+#: gui.odin:981 gui.odin:1019
+msgid "1 - value"
+msgstr "1 - 值"
+
+#: gui.odin:983
+msgid "The value this channel writes where it has no map, and under the map's transparent parts (0 black, 1 white)."
+msgstr "此通道在没有贴图时写入的值，也用于贴图的透明部分之下（0 黑，1 白）。"
+
+#: gui.odin:984
+msgid "Empty value"
+msgstr "空值"
+
+#: gui.odin:986
+#, c-format
+msgid "How strongly the map's transparent parts take the empty value (0%: not at all, 100%: fully)."
+msgstr "贴图透明部分取空值的程度（0%: 完全不取，100%: 完全取）。"
+
+#: gui.odin:988
+msgid "the map has no transparent parts"
+msgstr "贴图没有透明部分"
+
+#: gui.odin:989
+msgid "the channel takes the alpha itself"
+msgstr "该通道本身使用 alpha"
+
+#: gui.odin:991
+msgid "Fill"
+msgstr "填充"
+
+#: gui.odin:993
+#, c-format
+msgid "Mix the whole map towards the empty value (0%: the map as it is, 100%: only the empty value)."
+msgstr "将整张贴图向空值混合（0%: 贴图原样，100%: 只有空值）。"
+
+#: gui.odin:995
+msgid "Mix"
+msgstr "混合"
+
+#: gui.odin:998
+msgid "Combine the map with a second one, or put two maps into this one channel (Bits)."
+msgstr "把贴图与第二张组合，或把两张贴图放进这一个通道（位）。"
+
+#: gui.odin:999
+msgid "Combine"
+msgstr "组合"
+
+#: gui.odin:1005
+msgid "Second map"
+msgstr "第二张贴图"
+
+#: gui.odin:1011
+msgid "Second file"
+msgstr "第二个文件"
+
+#: gui.odin:1012
+msgid "Open the second map (or Shift + drop one onto the tile)."
+msgstr "打开第二张贴图（或按住 Shift 拖到格子上）。"
+
+#: gui.odin:1013
+msgid "Remove the second map."
+msgstr "移除第二张贴图。"
+
+#: gui.odin:1015
+msgid "Second from"
+msgstr "第二张来源"
+
+#: gui.odin:1015
+msgid "Which value of the second map is taken."
+msgstr "取第二张贴图的哪个值。"
+
+#: gui.odin:1019
+msgid "Invert the second map before combining."
+msgstr "组合前反转第二张贴图。"
+
+#: gui.odin:1023
+msgid "OUTPUT"
+msgstr "输出"
+
+#: gui.odin:1024
+msgid "Added to the material's name: Bricks + _ORM = Bricks_ORM.png."
+msgstr "加在材质名后：Bricks + _ORM = Bricks_ORM.png。"
+
+#: gui.odin:1025
+msgid "Suffix"
+msgstr "后缀"
+
+#: gui.odin:1030
+msgid "The packed texture's size. Maps of other sizes are resized (smoothly when reduced)."
+msgstr "打包纹理的尺寸。其他尺寸的贴图会被缩放（缩小时平滑）。"
+
+#: gui.odin:1031
+msgid "Size"
+msgstr "尺寸"
+
+#: gui.odin:1037
+msgid "The packed texture's long side in pixels, for odd and custom sizes; the other side keeps the maps' aspect. Drag or type a size, or pick Largest or Smallest again."
+msgstr "打包纹理的长边（像素），用于特殊或自定义尺寸；另一边保持贴图的宽高比。拖动或输入尺寸，或重新选择最大或最小。"
+
+#: gui.odin:1047
+msgid "Long side"
+msgstr "长边"
+
+#: gui.odin:1050
+msgid "Depth"
+msgstr "位深"
+
+#: gui.odin:1050
+msgid "Bits per channel of the saved file."
+msgstr "保存文件每通道的位数。"
+
+#: gui.odin:1054
+msgid "Alpha"
+msgstr "Alpha"
+
+#: gui.odin:1054 gui.odin:1055
+msgid "Write an alpha channel (RGBA), or only RGB."
+msgstr "写入 Alpha 通道 (RGBA)，或只写 RGB。"
+
+#: gui.odin:1055
+msgid "Write alpha"
+msgstr "写入 Alpha"
+
+#: gui.odin:1056
+msgid "Import as"
+msgstr "导入方式"
+
+#: gui.odin:1056
+msgid "How the packed file should be imported in your engine."
+msgstr "打包文件在你的引擎中应如何导入。"
+
+#: gui.odin:1061
+msgid "BATCH"
+msgstr "批处理"
+
+#: gui.odin:1062
+msgid "Folder"
+msgstr "文件夹"
+
+#: gui.odin:1062
+msgid "Pack every material in a folder with this preset; each is saved next to its maps."
+msgstr "用此预设打包文件夹中的每个材质；各自保存在其贴图旁边。"
+
+#: gui.odin:1063
+msgid "Choose..."
+msgstr "选择..."
+
+#: gui.odin:1063
+msgid "Choose the folder (pick any texture in it), or drop the folder into the window."
+msgstr "选择文件夹（任选其中一张纹理），或把文件夹拖入窗口。"
+
+#: gui.odin:1064
+msgid "no folder chosen"
+msgstr "未选择文件夹"
+
+#: gui.odin:1065 gui.odin:1116
+msgid "Pack folder"
+msgstr "打包文件夹"
+
+#: gui.odin:1065
+msgid "Pack every material in the folder with this preset."
+msgstr "用此预设打包文件夹中的每个材质。"
+
+#: gui.odin:1069
+msgid "Subfolders"
+msgstr "子文件夹"
+
+#: gui.odin:1069
+msgid "Also pack the materials in subfolders."
+msgstr "也打包子文件夹中的材质。"
+
+#: gui.odin:1070
+msgid "Overwrite"
+msgstr "覆盖"
+
+#: gui.odin:1070
+msgid "Replace packed files that are there already (else they are skipped)."
+msgstr "替换已存在的打包文件（否则跳过）。"
+
+#: gui.odin:1072
+msgid "VIEW"
+msgstr "视图"
+
+#: gui.odin:1073
+msgid "Show"
+msgstr "显示"
+
+#: gui.odin:1073
+msgid "The four channels, or the packed texture."
+msgstr "四个通道，或打包后的纹理。"
+
+#: gui.odin:1076
+msgid "Show is Channels"
+msgstr "“显示”为通道"
+
+#: gui.odin:1077
+msgid "What the result view shows."
+msgstr "结果视图显示什么。"
+
+#: gui.odin:1081
+msgid "TOOLS"
+msgstr "工具"
+
+#: gui.odin:1082
+msgid "Unpack"
+msgstr "解包"
+
+#: gui.odin:1082
+msgid "The other way round."
+msgstr "反过来。"
+
+#: gui.odin:1083 gui.odin:1117
+msgid "Split channels..."
+msgstr "拆分通道..."
+
+#: gui.odin:1083
+msgid "Write each channel of a packed texture as a greyscale PNG next to it (_R, _G, _B, _A) and load them. When the name tells the kind (Bricks_ORM: ORM), that preset is chosen, so another preset repacks the maps at once."
+msgstr "将打包纹理的每个通道写为灰度 PNG 放在旁边（_R、_G、_B、_A）并加载。若名称表明类型（Bricks_ORM: ORM），则选择该预设，这样换一个预设即可立即重新打包。"
+
+#: gui.odin:1085
+msgid "Import with sRGB on: RGB is colour; A stays linear data."
+msgstr "以开启 sRGB 导入：RGB 是颜色；A 仍是线性数据。"
+
+#: gui.odin:1086
+msgid "Import with sRGB off (linear): the channels are data."
+msgstr "以关闭 sRGB（线性）导入：各通道都是数据。"
+
+#: gui.odin:1110
+msgid "Open maps: one brings the rest of its material set by name."
+msgstr "打开贴图：一张会按名称带上材质组的其余贴图。"
+
+#: gui.odin:1111
+msgid "Save next to the maps as <material><suffix>.png."
+msgstr "保存在贴图旁边，名为 <材质><后缀>.png。"
+
+#: gui.odin:1113
+msgid "Empty every channel."
+msgstr "清空所有通道。"
+
+#: gui.odin:1115
+msgid "Batch folder..."
+msgstr "批处理文件夹..."
+
+#: gui.odin:1115
+msgid "Choose a folder to pack every material in."
+msgstr "选择要打包其中每个材质的文件夹。"
+
+#: gui.odin:1116
+msgid "Pack every material in the batch folder."
+msgstr "打包批处理文件夹中的每个材质。"
+
+#: gui.odin:1117
+msgid "Write each channel of a packed texture as a greyscale PNG and load them."
+msgstr "将打包纹理的每个通道写为灰度 PNG 并加载。"
+
+#: gui.odin:1119
+msgid "Quit"
+msgstr "退出"
+
+#: gui.odin:1127
+msgid "Save the current layout as a preset of your own."
+msgstr "把当前布局保存为你自己的预设。"
+
+#: gui.odin:1128
+msgid "Import preset..."
+msgstr "导入预设..."
+
+#: gui.odin:1128
+msgid "Add a preset file someone shared with you."
+msgstr "添加别人分享给你的预设文件。"
+
+#: gui.odin:1129
+msgid "Open presets folder"
+msgstr "打开预设文件夹"
+
+#: gui.odin:1129
+msgid "Where your presets are kept, one .ini file each."
+msgstr "你的预设存放处，每个一个 .ini 文件。"
+
+#: gui.odin:1139
+msgid "Theme"
+msgstr "主题"
+
+#: gui.odin:1140
+msgid "Language"
+msgstr "语言"
+
+#: gui.odin:1141
+msgid "Layout"
+msgstr "布局"
+
+#: gui.odin:1207
+#, c-format
+msgid "Batch folder: %s - press Pack folder"
+msgstr "批处理文件夹：%s - 请点击“打包文件夹”"
+
+#: gui.odin:1248
+msgid "Drop the maps of a material into the window, or one map onto a channel"
+msgstr "把一个材质的贴图拖入窗口，或把一张贴图拖到某个通道"
+
+#: gui.odin:1249 ui/menubar.odin:153 ui/menubar.odin:154 ui/menubar.odin:156
+#, c-format
+msgid "Theme: %s"
+msgstr "主题：%s"
+
+#: gui.odin:1362
+msgid "Saving..."
+msgstr "正在保存..."
+
+#: gui.odin:1366
+msgid "Packing the folder..."
+msgstr "正在打包文件夹..."
+
+#: pack.odin:56 presets.odin:280
+msgid "Custom"
+msgstr "自定义"
+
+#: pack.odin:57
+msgid "Albedo"
+msgstr "反照率"
+
+#: pack.odin:58
+msgid "Normal"
+msgstr "法线"
+
+#: pack.odin:59
+msgid "Ambient occlusion"
+msgstr "环境光遮蔽"
+
+#: pack.odin:60
+msgid "Roughness"
+msgstr "粗糙度"
+
+#: pack.odin:61
+msgid "Smoothness"
+msgstr "光滑度"
+
+#: pack.odin:62
+msgid "Metallic"
+msgstr "金属度"
+
+#: pack.odin:63
+msgid "Height"
+msgstr "高度"
+
+#: pack.odin:64
+msgid "Opacity"
+msgstr "不透明度"
+
+#: pack.odin:65
+msgid "Specular"
+msgstr "高光"
+
+#: pack.odin:66
+msgid "Emissive"
+msgstr "自发光"
+
+#: pack.odin:67
+msgid "Cavity"
+msgstr "凹陷"
+
+#: pack.odin:68
+msgid "Curvature"
+msgstr "曲率"
+
+#: pack.odin:69
+msgid "Thickness"
+msgstr "厚度"
+
+#: pack.odin:70
+msgid "Mask"
+msgstr "遮罩"
+
+#: presets.odin:277
+msgid "ORM (glTF, Unreal)"
+msgstr "ORM (glTF, Unreal)"
+
+#: presets.odin:277
+msgid "RMA"
+msgstr "RMA"
+
+#: presets.odin:277
+msgid "Unity HDRP mask map"
+msgstr "Unity HDRP 遮罩图"
+
+#: presets.odin:277
+msgid "Unity metallic + smoothness"
+msgstr "Unity 金属度 + 光滑度"
+
+#: presets.odin:278
+msgid "Colour + roughness (A)"
+msgstr "颜色 + 粗糙度 (A)"
+
+#: presets.odin:278
+msgid "Colour + opacity (A)"
+msgstr "颜色 + 不透明度 (A)"
+
+#: presets.odin:278
+msgid "Colour + height (A)"
+msgstr "颜色 + 高度 (A)"
+
+#: presets.odin:279
+msgid "NOH: normal XY, AO, height"
+msgstr "NOH：法线 XY、AO、高度"
+
+#: presets.odin:279
+msgid "Normal XY + roughness + AO"
+msgstr "法线 XY + 粗糙度 + AO"
+
+#: presets.odin:279
+msgid "Specular + gloss (A)"
+msgstr "高光 + 光泽 (A)"
+
+#: presets.odin:280
+msgid "Gothic: FX (specular)"
+msgstr "Gothic：FX（高光）"
+
+#: presets.odin:280
+msgid "Gothic: ORM (DX12)"
+msgstr "Gothic：ORM（DX12）"
+
+#: presets.odin:280
+msgid "Gothic: OR (DX12)"
+msgstr "Gothic：OR（DX12）"
+
+#: ui/layout.odin:14
+msgid "Mirror layout: automatic (by language)"
+msgstr "镜像布局：自动（按语言）"
+
+#: ui/layout.odin:14
+msgid "Left to right"
+msgstr "从左到右"
+
+#: ui/layout.odin:14
+msgid "Right to left (mirrored)"
+msgstr "从右到左（镜像）"
+
+#: ui/layout.odin:16
+msgid "Lay the window out from the right for a right-to-left language (Arabic, Hebrew), from the left otherwise."
+msgstr "对从右向左书写的语言（阿拉伯语、希伯来语）从右侧排布窗口，否则从左侧。"
+
+#: ui/layout.odin:17
+msgid "Always lay the window out from the left."
+msgstr "总是从左侧排布窗口。"
+
+#: ui/layout.odin:18
+msgid "Always lay the window out from the right, mirrored."
+msgstr "总是从右侧镜像排布窗口。"
+
+#: ui/menubar.odin:71 ui/themefile.odin:74
+msgid "Dark"
+msgstr "深色"
+
+#: ui/menubar.odin:71
+msgid "The built-in dark theme."
+msgstr "内置的深色主题。"
+
+#: ui/menubar.odin:72 ui/themefile.odin:74
+msgid "Light"
+msgstr "浅色"
+
+#: ui/menubar.odin:72
+msgid "The built-in light theme."
+msgstr "内置的浅色主题。"
+
+#: ui/menubar.odin:75
+msgid "A theme file: colours and sizes over the dark or light theme."
+msgstr "主题文件：在深色或浅色主题之上的颜色和尺寸。"
+
+#: ui/menubar.odin:76
+msgid "File (theme.ini)"
+msgstr "文件（theme.ini）"
+
+#: ui/menubar.odin:85
+msgid "Load theme file..."
+msgstr "载入主题文件..."
+
+#: ui/menubar.odin:85
+msgid "Use a theme file from anywhere (.ini)."
+msgstr "使用任意位置的主题文件（.ini）。"
+
+#: ui/menubar.odin:86
+msgid "Open themes folder"
+msgstr "打开主题文件夹"
+
+#: ui/menubar.odin:86
+msgid "Opens the folder for your theme files, with an example to copy. Each .ini there shows in this menu."
+msgstr "打开存放你的主题文件的文件夹，附带一个可复制的示例。那里的每个 .ini 都会出现在此菜单中。"
+
+#: ui/menubar.odin:93
+msgid "English"
+msgstr "English"
+
+#: ui/menubar.odin:95
+msgid "Add a language..."
+msgstr "添加语言..."
+
+#: ui/menubar.odin:95
+msgid "Makes a new language file from the template and opens its folder."
+msgstr "从模板创建新的语言文件并打开其文件夹。"
+
+#: ui/menubar.odin:132
+#, c-format
+msgid "Themes folder: %s. Each .ini there shows in the Theme menu; my_theme.ini is the Dark theme with every key, to copy and change."
+msgstr "主题文件夹：%s。那里的每个 .ini 都会出现在“主题”菜单中；my_theme.ini 是包含全部键的深色主题，可复制后修改。"
+
+#: ui/menubar.odin:133
+msgid "Couldn't make the themes folder in the settings folder."
+msgstr "无法在设置文件夹中创建主题文件夹。"
+
+#: ui/menubar.odin:138
+#, c-format
+msgid "A new language: %s is opened. Rename it to <code>.po (pt_BR.po...), fill in its name and translations; it then shows in this menu. docs/translating.md has the details."
+msgstr "新语言：已打开 %s。将其重命名为 <code>.po（pt_BR.po...），填写语言名称和译文；之后它就会出现在此菜单中。详见 docs/translating.md。"
+
+#: ui/menubar.odin:139
+msgid "Couldn't make a language file in the settings folder."
+msgstr "无法在设置文件夹中创建语言文件。"
+
+#: ui/menubar.odin:172 ui/menubar.odin:173
+#, c-format
+msgid "Language: %s"
+msgstr "语言：%s"
+
+#: ui/panel.odin:243 ui/panel.odin:256
+msgid "Click the number to type one."
+msgstr "点击数字即可输入。"
+
+#: ui/panel.odin:413
+msgid "Off"
+msgstr "关"
